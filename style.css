@@ -405,12 +405,12 @@ body {
 .roaming-monkey svg { width: 105px; height: 78px; }
 .roaming-dolphin svg { width: 125px; height: 72px; }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .roaming-elephant svg { width: 110px; height: 82px; }
   .roaming-cat svg { width: 100px; height: 64px; }
   .roaming-bear svg { width: 105px; height: 72px; }
   .roaming-pig svg { width: 75px; height: 54px; }
-  .roaming-monkey svg { width: 85px; height: 62px; }
+  .roaming-monkey svg { width: 75px; height: 54px; }
   .roaming-dolphin svg { width: 95px; height: 56px; }
 }
 
@@ -654,12 +654,32 @@ body {
    ======================================================== */
 .floating-fun-controls {
   position: fixed;
-  top: 16px;
-  right: 16px;
+  top: 14px;
+  right: 14px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   z-index: 100;
+}
+
+@media (max-width: 768px) {
+  .floating-fun-controls {
+    top: 10px;
+    right: 10px;
+    flex-direction: row; /* Compact horizontal row on mobile to prevent canopy/monkey collision */
+    gap: 8px;
+    align-items: center;
+  }
+
+  .fab-btn {
+    padding: 5px 11px;
+    font-size: 0.78rem;
+    gap: 4px;
+  }
+
+  .fab-btn .fab-icon {
+    font-size: 0.95rem;
+  }
 }
 
 .fab-btn {
@@ -708,9 +728,15 @@ body {
   position: relative;
   z-index: 35;
   text-align: center;
-  padding: 28px 16px 20px;
+  padding: 32px 16px 20px;
   max-width: 740px;
   margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .hero-header {
+    padding-top: 50px; /* Leaves clear breathing space for canopy & monkey above title */
+  }
 }
 
 .top-announcement {
@@ -873,41 +899,43 @@ body {
   transform: translateY(-2px);
 }
 
-/* Real Photo Spotlight Frame */
+/* Real Photo Spotlight Frame (Snug Frame with No Excess Side Space) */
 .photo-spotlight-wrapper {
   margin: 16px auto 10px;
-  max-width: 420px;
+  display: flex;
+  justify-content: center;
 }
 
 .spotlight-frame {
+  display: inline-block;
   position: relative;
   background: var(--white);
   border: 4px solid var(--jungle-primary);
   border-radius: var(--radius-lg);
-  padding: 18px;
+  padding: 10px;
   box-shadow: var(--shadow-md);
   text-align: center;
 }
 
 .frame-leaves-decor {
   position: absolute;
-  font-size: 2.2rem;
-  top: -16px;
+  font-size: 2rem;
+  top: -14px;
   pointer-events: none;
 }
 
-.leaf-left { left: -10px; transform: rotate(-25deg); }
-.leaf-right { right: -10px; transform: rotate(15deg); }
+.leaf-left { left: -8px; transform: rotate(-25deg); }
+.leaf-right { right: -8px; transform: rotate(15deg); }
 
 .photo-display-box {
-  width: 200px;
-  height: 250px;
+  width: 220px;
+  height: 220px;
   margin: 0 auto;
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 4px solid var(--sun-yellow);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  border: 3.5px solid var(--sun-yellow);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
   background: var(--jungle-light);
 }
 
@@ -915,7 +943,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center;
   display: block;
 }
 

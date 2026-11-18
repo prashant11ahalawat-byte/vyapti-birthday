@@ -478,8 +478,9 @@ function createRoamingAnimal(stage, config) {
     height = el.offsetHeight || 90;
     width = el.offsetWidth || 140;
     if (config.habitat === 'canopy') {
-      // Anchored in top jungle tree canopy
-      y = Math.max(15, Math.min(window.innerHeight * 0.05, 45));
+      // Anchored strictly along top canopy border so it never overlaps hero title on mobile
+      const isMobile = window.innerWidth <= 768;
+      y = isMobile ? 4 : Math.max(10, Math.min(window.innerHeight * 0.035, 25));
     } else {
       // Anchored to savanna grassy ground at the bottom
       const bottomOffset = config.bottomOffset || 45;
@@ -511,11 +512,15 @@ function createRoamingAnimal(stage, config) {
 
       const screenWidth = window.innerWidth;
       const boundMargin = width * 0.6;
+      const isMobile = screenWidth <= 768;
 
-      // Turn around smoothly when hitting screen edge
-      if (dir === 1 && x > screenWidth - boundMargin) {
+      // Turn around smoothly: canopy monkey turns around before top-right buttons
+      const rightMargin = (config.habitat === 'canopy') ? (isMobile ? 180 : 190) : boundMargin;
+      const leftMargin = (config.habitat === 'canopy') ? 8 : -width * 0.25;
+
+      if (dir === 1 && x > screenWidth - rightMargin) {
         dir = -1;
-      } else if (dir === -1 && x < -width * 0.25) {
+      } else if (dir === -1 && x < leftMargin) {
         dir = 1;
       }
 
