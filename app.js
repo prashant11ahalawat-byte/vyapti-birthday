@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSoundToggle();
   initCountdown();
   initFullBodyRoamingAnimals();
+  initDolphinLagoonInteraction();
   initPoppableBalloons();
   initPartyPopper();
   initFormInteractions();
@@ -436,12 +437,13 @@ function initFullBodyRoamingAnimals() {
   if (!stage) return;
 
   const animalsConfig = [
-    { type: 'elephant', topPercent: 82, speed: 0.8, direction: 1, startXPercent: 5 },
-    { type: 'cat',      topPercent: 64, speed: 1.3, direction: -1, startXPercent: 85 },
-    { type: 'bear',     topPercent: 44, speed: 0.9, direction: 1, startXPercent: 40 },
-    { type: 'pig',      topPercent: 28, speed: 1.4, direction: -1, startXPercent: 70 },
-    { type: 'monkey',   topPercent: 14, speed: 1.6, direction: 1, startXPercent: 15 },
-    { type: 'dolphin',  topPercent: 3,  speed: 1.1, direction: -1, startXPercent: 50 }
+    // Monkey climbing & swinging across the top tree canopy
+    { type: 'monkey',   habitat: 'canopy', speed: 1.5, direction: 1,  startXPercent: 12 },
+    // Land animals roaming along the bottom grassy savanna bank
+    { type: 'elephant', habitat: 'ground', bottomOffset: 38, speed: 0.85, direction: 1,  startXPercent: 8 },
+    { type: 'bear',     habitat: 'ground', bottomOffset: 62, speed: 0.95, direction: -1, startXPercent: 78 },
+    { type: 'cat',      habitat: 'ground', bottomOffset: 82, speed: 1.35, direction: 1,  startXPercent: 35 },
+    { type: 'pig',      habitat: 'ground', bottomOffset: 48, speed: 1.45, direction: -1, startXPercent: 62 }
   ];
 
   animalsConfig.forEach(item => {
@@ -454,31 +456,46 @@ function createRoamingAnimal(stage, config) {
   el.className = `roaming-animal roaming-${config.type}`;
   el.setAttribute('data-animal', config.type);
   el.setAttribute('title', `Tap ${config.type} to hear sound!`);
-  el.innerHTML = ANIMAL_SVGS[config.type] || '';
+  el.innerHTML = `<div class="animal-sprite">${ANIMAL_SVGS[config.type] || ''}</div>`;
 
   stage.appendChild(el);
 
   // Position & physics state
-  let x = (window.innerWidth * config.startXPercent) / 100;
-  let y = (window.innerHeight * config.topPercent) / 100;
-  let dir = config.direction; // 1 = right, -1 = left
-  let speed = config.speed * (0.8 + Math.random() * 0.4);
-  let isPaused = false;
   let width = 140;
+  let height = 90;
+  let x = (window.innerWidth * config.startXPercent) / 100;
+  let y = 0;
+  let dir = config.direction; // 1 = right, -1 = left
+  let speed = config.speed * (0.85 + Math.random() * 0.3);
+  let isPaused = false;
+
+  function calcY() {
+    height = el.offsetHeight || 90;
+    width = el.offsetWidth || 140;
+    if (config.habitat === 'canopy') {
+      // Anchored in top jungle tree canopy
+      y = Math.max(15, Math.min(window.innerHeight * 0.05, 45));
+    } else {
+      // Anchored to savanna grassy ground at the bottom
+      const bottomOffset = config.bottomOffset || 45;
+      y = Math.max(10, window.innerHeight - bottomOffset - height);
+    }
+  }
+
+  calcY();
 
   function updateTransform() {
     el.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${dir})`;
   }
 
   function handleResize() {
-    y = (window.innerHeight * config.topPercent) / 100;
-    width = el.offsetWidth || 140;
+    calcY();
   }
 
   window.addEventListener('resize', handleResize);
-  setTimeout(handleResize, 100);
+  setTimeout(handleResize, 150);
 
-  // Main Walking Cycle Loop
+  // Main Walking / Roaming Cycle Loop
   function step() {
     if (!isPaused) {
       x += speed * dir;
@@ -489,7 +506,7 @@ function createRoamingAnimal(stage, config) {
       // Turn around smoothly when hitting screen edge
       if (dir === 1 && x > screenWidth - boundMargin) {
         dir = -1;
-      } else if (dir === -1 && x < -width * 0.3) {
+      } else if (dir === -1 && x < -width * 0.25) {
         dir = 1;
       }
 
@@ -531,6 +548,43 @@ function createRoamingAnimal(stage, config) {
 
   el.addEventListener('click', handleAnimalTap);
   el.addEventListener('touchstart', handleAnimalTap, { passive: true });
+}
+
+/* Dolphin Lagoon Pond Tap & Splash Interaction */
+function initDolphinLagoonInteraction() {
+  const dolphinActor = document.getElementById('pondDolphinActor');
+  if (!dolphinActor) return;
+
+  let isReacting = false;
+
+  function handleDolphinTap(e) {
+    e.stopPropagation();
+    if (isReacting) return;
+
+    isReacting = true;
+    dolphinActor.classList.add('reacting');
+
+    playAnimalSound('dolphin');
+    triggerConfetti(35);
+
+    // Sound bubble above the lagoon pond
+    const bubble = document.createElement('div');
+    bubble.className = 'animal-sound-bubble';
+    bubble.textContent = SOUND_BUBBLES.dolphin;
+    dolphinActor.appendChild(bubble);
+
+    setTimeout(() => {
+      if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
+    }, 1600);
+
+    setTimeout(() => {
+      dolphinActor.classList.remove('reacting');
+      isReacting = false;
+    }, 1500);
+  }
+
+  dolphinActor.addEventListener('click', handleDolphinTap);
+  dolphinActor.addEventListener('touchstart', handleDolphinTap, { passive: true });
 }
 
 /* ========================================================

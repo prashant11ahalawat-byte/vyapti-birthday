@@ -1,6 +1,6 @@
 /* ========================================================
-   VYAPTI AHALAWAT'S 2ND BIRTHDAY - "TWO WILD" JUNGLE SAFARI
-   Full-Body Roaming Animals, Walking Cycles & Sound Synthesis
+   VYAPTI AHALAWAT'S 2ND BIRTHDAY - CARTOONY SAFARI LANDSCAPE
+   Layered Scenery, Tree Canopy, Lagoon Pond & Habitat Animals
    ======================================================== */
 
 :root {
@@ -9,18 +9,18 @@
   --jungle-leaf: #40916c;
   --jungle-accent: #52b788;
   --jungle-light: #d8f3dc;
-  --safari-cream: #fefae0;
-  --safari-sand: #faedcd;
-  --safari-gold: #f4a261;
-  --safari-orange: #e76f51;
-  --sun-yellow: #ffb703;
-  --berry-pink: #ff70a6;
-  --sky-blue: #3a86ff;
+  --safari-cream: #fffbeb;
+  --safari-sand: #fef3c7;
+  --safari-gold: #f59e0b;
+  --safari-orange: #ea580c;
+  --sun-yellow: #facc15;
+  --water-blue: #0284c7;
+  --water-light: #38bdf8;
   --white: #ffffff;
-  --dark-text: #212529;
-  --gray-subtext: #495057;
-  --gray-border: #e9ecef;
-  --card-bg: #ffffff;
+  --dark-text: #1e293b;
+  --gray-subtext: #475569;
+  --gray-border: #e2e8f0;
+  --card-bg: rgba(255, 255, 255, 0.96);
   
   --font-heading: 'Fredoka', cursive, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -33,7 +33,6 @@
   --shadow-sm: 0 4px 12px rgba(45, 106, 79, 0.08);
   --shadow-md: 0 8px 24px rgba(45, 106, 79, 0.12);
   --shadow-lg: 0 16px 36px rgba(45, 106, 79, 0.16);
-  --shadow-float: 0 12px 28px rgba(0, 0, 0, 0.1);
 }
 
 *, *::before, *::after {
@@ -52,20 +51,17 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--dark-text);
-  background-color: var(--safari-cream);
-  background-image: 
-    radial-gradient(#d8f3dc 1.5px, transparent 1.5px),
-    radial-gradient(#faedcd 1.5px, var(--safari-cream) 1.5px);
-  background-size: 40px 40px;
-  background-position: 0 0, 20px 20px;
+  background-color: #fef08a;
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
-  padding-bottom: 75px; /* Space for mobile sticky bar */
+  padding-bottom: 75px;
 }
 
-/* ----------------- Background Tropical Decorations ----------------- */
-.tropical-decorations {
+/* ========================================================
+   1. CARTOONY SAFARI & JUNGLE LANDSCAPE ENVIRONMENT
+   ======================================================== */
+.safari-landscape-bg {
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -73,6 +69,275 @@ body {
   overflow: hidden;
 }
 
+/* Warm Safari Sky */
+.safari-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60vh;
+  background: linear-gradient(180deg, #fdba74 0%, #fde047 35%, #fef08a 70%, #dcfce7 100%);
+}
+
+.safari-sun {
+  position: absolute;
+  top: 24px;
+  right: 12%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef08a 20%, #f59e0b 80%, #ea580c 100%);
+  box-shadow: 0 0 45px rgba(245, 158, 11, 0.55);
+  animation: sunGlow 4s infinite alternate ease-in-out;
+}
+
+@keyframes sunGlow {
+  0% { transform: scale(1); filter: drop-shadow(0 0 20px #f59e0b); }
+  100% { transform: scale(1.08); filter: drop-shadow(0 0 35px #ea580c); }
+}
+
+/* Drifting Safari Clouds */
+.safari-cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 50px;
+  filter: blur(1px);
+  animation: driftCloud linear infinite;
+}
+
+.safari-cloud::before,
+.safari-cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  width: 120px;
+  height: 40px;
+  top: 40px;
+  left: -140px;
+  animation-duration: 42s;
+}
+.cloud-1::before { width: 50px; height: 50px; top: -22px; left: 20px; }
+.cloud-1::after { width: 40px; height: 40px; top: -16px; left: 60px; }
+
+.cloud-2 {
+  width: 150px;
+  height: 46px;
+  top: 100px;
+  left: -180px;
+  animation-duration: 55s;
+  animation-delay: 15s;
+}
+.cloud-2::before { width: 65px; height: 65px; top: -28px; left: 28px; }
+.cloud-2::after { width: 50px; height: 50px; top: -20px; left: 80px; }
+
+.cloud-3 {
+  width: 100px;
+  height: 35px;
+  top: 160px;
+  left: -120px;
+  animation-duration: 38s;
+  animation-delay: 8s;
+}
+.cloud-3::before { width: 42px; height: 42px; top: -18px; left: 16px; }
+.cloud-3::after { width: 34px; height: 34px; top: -12px; left: 48px; }
+
+@keyframes driftCloud {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 240px)); }
+}
+
+/* Distant Jungle Hills */
+.landscape-hills-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 320px;
+  pointer-events: none;
+}
+
+.landscape-hills {
+  width: 100%;
+  height: 100%;
+}
+
+/* Jungle Tree Canopy (Top / Branches / Vines) */
+.jungle-canopy-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 180px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.canopy-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
+}
+
+/* Safari Lagoon Pond (Dolphin Habitat) */
+.safari-lagoon-pond {
+  position: absolute;
+  bottom: 80px;
+  right: 4%;
+  width: 320px;
+  height: 160px;
+  pointer-events: auto; /* Clickable dolphin and pond ripples */
+  z-index: 28;
+  filter: drop-shadow(0 8px 16px rgba(2, 132, 199, 0.28));
+}
+
+@media (max-width: 600px) {
+  .safari-lagoon-pond {
+    width: 230px;
+    height: 115px;
+    bottom: 70px;
+    right: 2%;
+  }
+}
+
+.lagoon-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pond-ripple {
+  animation: pondPulse 2.8s infinite ease-in-out;
+}
+
+.ripple-delay {
+  animation-delay: 1.4s;
+}
+
+@keyframes pondPulse {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.06); opacity: 0.3; }
+  100% { transform: scale(0.9); opacity: 0.8; }
+}
+
+/* Dolphin Swimming, Diving & Splashing inside the Lagoon */
+.pond-dolphin-actor {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 22;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.pond-dolphin-actor svg {
+  width: 130px;
+  height: 76px;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .pond-dolphin-actor svg {
+    width: 95px;
+    height: 56px;
+  }
+}
+
+.dolphin-swim-sprite {
+  animation: dolphinArcDive 4.2s infinite cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 6px 14px rgba(2, 132, 199, 0.5));
+  will-change: transform;
+}
+
+@keyframes dolphinArcDive {
+  0% {
+    transform: translate(-35px, 18px) rotate(-18deg) scale(0.92);
+    opacity: 0.75;
+  }
+  25% {
+    transform: translate(0px, -38px) rotate(14deg) scale(1.15);
+    opacity: 1;
+    filter: drop-shadow(0 14px 22px #38bdf8);
+  }
+  50% {
+    transform: translate(32px, 20px) rotate(30deg) scale(0.92);
+    opacity: 0.75;
+  }
+  75% {
+    transform: translate(0px, -30px) rotate(-14deg) scale(1.05) scaleX(-1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-35px, 18px) rotate(-18deg) scale(0.92);
+    opacity: 0.75;
+  }
+}
+
+.dolphin-water-splash {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  animation: splashSpray 4.2s infinite ease-in-out;
+}
+
+@keyframes splashSpray {
+  0%, 18%, 34%, 100% { opacity: 0; transform: translate(-50%, 15px) scale(0.4); }
+  25% { opacity: 1; transform: translate(-50%, -26px) scale(1.3); }
+}
+
+.pond-dolphin-actor.reacting .dolphin-swim-sprite {
+  animation: dolphinSuperSplash 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+@keyframes dolphinSuperSplash {
+  0% { transform: scale(1) translateY(0); }
+  40% { transform: scale(1.35) translateY(-55px) rotate(-20deg); filter: drop-shadow(0 18px 25px #0284c7); }
+  70% { transform: scale(1.2) translateY(-25px) rotate(22deg); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.pond-label {
+  position: absolute;
+  bottom: 6px;
+  right: 18px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0369a1;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid #7dd3fc;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+
+/* Savanna Grassy Ground Level (Bottom) */
+.safari-ground-grass {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 90px;
+  z-index: 12;
+}
+
+.grass-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 -4px 8px rgba(0,0,0,0.08));
+}
+
+/* Floating Tropical Leaf Accents */
 .floating-leaf {
   position: absolute;
   font-size: 2rem;
@@ -81,27 +346,27 @@ body {
   animation: floatLeaf 8s ease-in-out infinite alternate;
 }
 
-.leaf-1 { top: 6%; left: 3%; animation-delay: 0s; font-size: 2.4rem; }
-.leaf-2 { top: 22%; right: 4%; animation-delay: 1.5s; font-size: 2.6rem; }
-.leaf-3 { top: 50%; left: 2%; animation-delay: 3s; font-size: 2.2rem; }
-.leaf-4 { top: 72%; right: 3%; animation-delay: 2s; font-size: 2rem; }
-.leaf-5 { top: 88%; left: 5%; animation-delay: 4s; font-size: 2.2rem; }
-.leaf-6 { top: 38%; right: 6%; animation-delay: 2.5s; font-size: 2rem; }
+.leaf-1 { top: 12%; left: 3%; animation-delay: 0s; font-size: 2.2rem; }
+.leaf-2 { top: 26%; right: 4%; animation-delay: 1.5s; font-size: 2.4rem; }
+.leaf-3 { top: 52%; left: 2%; animation-delay: 3s; font-size: 2rem; }
+.leaf-4 { top: 70%; right: 3%; animation-delay: 2s; font-size: 1.8rem; }
+.leaf-5 { top: 86%; left: 5%; animation-delay: 4s; font-size: 2rem; }
+.leaf-6 { top: 38%; right: 6%; animation-delay: 2.5s; font-size: 1.8rem; }
 
 @keyframes floatLeaf {
   0% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-15px) rotate(8deg); }
-  100% { transform: translateY(-25px) rotate(-6deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+  100% { transform: translateY(-20px) rotate(-6deg); }
 }
 
 /* ========================================================
-   FULL-BODY ROAMING SAFARI ANIMALS & WALKING SIMULATION
+   2. HABITAT ANIMALS (MONKEY IN TREES, DOLPHIN IN POND, LAND ANIMALS ON GRASS)
    ======================================================== */
 .safari-roaming-stage {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 25; /* Above background, under modals/forms */
+  z-index: 30; /* Interactive animal layer */
   overflow: hidden;
 }
 
@@ -111,37 +376,56 @@ body {
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
-  filter: drop-shadow(0 8px 14px rgba(0,0,0,0.18));
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,0.22));
   transition: transform 0.2s ease, filter 0.2s ease;
   will-change: transform, left, top;
 }
 
 .roaming-animal:hover {
-  filter: drop-shadow(0 12px 20px rgba(0,0,0,0.28)) brightness(1.08);
+  filter: drop-shadow(0 12px 22px rgba(0,0,0,0.32)) brightness(1.1);
 }
 
 .roaming-animal svg {
   display: block;
 }
 
-/* Individual Animal Scaling */
-.roaming-elephant svg { width: 150px; height: 110px; }
-.roaming-cat svg { width: 135px; height: 85px; }
-.roaming-bear svg { width: 140px; height: 95px; }
-.roaming-pig svg { width: 95px; height: 68px; }
-.roaming-monkey svg { width: 110px; height: 80px; }
-.roaming-dolphin svg { width: 130px; height: 75px; }
+/* Animal Sizes */
+.roaming-elephant svg { width: 145px; height: 108px; }
+.roaming-cat svg { width: 130px; height: 82px; }
+.roaming-bear svg { width: 135px; height: 92px; }
+.roaming-pig svg { width: 90px; height: 65px; }
+.roaming-monkey svg { width: 105px; height: 78px; }
+.roaming-dolphin svg { width: 125px; height: 72px; }
 
 @media (max-width: 600px) {
-  .roaming-elephant svg { width: 115px; height: 85px; }
-  .roaming-cat svg { width: 105px; height: 68px; }
-  .roaming-bear svg { width: 110px; height: 75px; }
-  .roaming-pig svg { width: 80px; height: 58px; }
-  .roaming-monkey svg { width: 90px; height: 65px; }
-  .roaming-dolphin svg { width: 100px; height: 60px; }
+  .roaming-elephant svg { width: 110px; height: 82px; }
+  .roaming-cat svg { width: 100px; height: 64px; }
+  .roaming-bear svg { width: 105px; height: 72px; }
+  .roaming-pig svg { width: 75px; height: 54px; }
+  .roaming-monkey svg { width: 85px; height: 62px; }
+  .roaming-dolphin svg { width: 95px; height: 56px; }
 }
 
-/* Walking Cycle Animations - Natural Quadruped Gaits */
+/* Animal Sprite Inner Wrapper for Smooth Multi-Layer Animation */
+.animal-sprite {
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* Monkey Swinging in the Canopy Animation */
+.roaming-monkey .animal-sprite {
+  transform-origin: 50% 0%;
+  animation: monkeyVineSwing 2.4s infinite ease-in-out;
+}
+
+@keyframes monkeyVineSwing {
+  0% { transform: translateY(0) rotate(-16deg); }
+  50% { transform: translateY(10px) rotate(16deg); }
+  100% { transform: translateY(0) rotate(-16deg); }
+}
+
+/* Walking Gaits for Land Animals */
 .leg {
   transform-origin: 50% 10%;
   animation-duration: 0.75s;
@@ -149,44 +433,37 @@ body {
   animation-timing-function: ease-in-out;
 }
 
-/* Quadruped diagonal gait: Front-Left & Back-Right move together; Front-Right & Back-Left move together */
-.leg-fl, .leg-br {
-  animation-name: walkLegSwingA;
-}
+.leg-fl, .leg-br { animation-name: walkLegA; }
+.leg-fr, .leg-bl { animation-name: walkLegB; }
 
-.leg-fr, .leg-bl {
-  animation-name: walkLegSwingB;
-}
-
-@keyframes walkLegSwingA {
+@keyframes walkLegA {
   0% { transform: rotate(-22deg); }
   50% { transform: rotate(20deg); }
   100% { transform: rotate(-22deg); }
 }
 
-@keyframes walkLegSwingB {
+@keyframes walkLegB {
   0% { transform: rotate(20deg); }
   50% { transform: rotate(-22deg); }
   100% { transform: rotate(20deg); }
 }
 
-/* Natural Torso Body Sway / Bob */
 .animal-torso {
   animation: torsoBob 0.75s infinite ease-in-out;
 }
 
 @keyframes torsoBob {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3.5px); }
+  50% { transform: translateY(-3px); }
 }
 
-/* Elephant Trunk & Ears */
+/* Animal Details (Ears, Trunk, Tail) */
 .elephant-trunk {
   transform-origin: 130px 52px;
-  animation: elephantTrunkWave 3s infinite ease-in-out;
+  animation: trunkSwing 3s infinite ease-in-out;
 }
 
-@keyframes elephantTrunkWave {
+@keyframes trunkSwing {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(14deg); }
 }
@@ -201,84 +478,43 @@ body {
   50% { transform: scaleX(0.85); }
 }
 
-/* Cat Tail & Bear Walking */
 .cat-tail {
   transform-origin: 22px 52px;
-  animation: catTailSway 2s infinite ease-in-out;
+  animation: catTail 2s infinite ease-in-out;
 }
 
-@keyframes catTailSway {
+@keyframes catTail {
   0%, 100% { transform: rotate(-8deg); }
   50% { transform: rotate(12deg); }
 }
 
-/* Piggy Snout & Curly Tail */
 .pig-tail {
   transform-origin: 18px 46px;
-  animation: pigTailTwitch 1.2s infinite ease-in-out;
+  animation: pigTail 1.2s infinite ease-in-out;
 }
 
-@keyframes pigTailTwitch {
+@keyframes pigTail {
   0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(20deg) scale(1.1); }
+  50% { transform: rotate(20deg); }
 }
 
-/* Monkey Tail & Arms */
-.monkey-tail {
-  transform-origin: 22px 55px;
-  animation: monkeyTailSwing 1.8s infinite ease-in-out;
-}
-
-@keyframes monkeyTailSwing {
-  0%, 100% { transform: rotate(-10deg); }
-  50% { transform: rotate(15deg); }
-}
-
-/* Dolphin Swimming Cycle (Sinusoidal Body Wave & Flukes) */
-.dolphin-body {
-  animation: dolphinWave 1.4s infinite ease-in-out;
-}
-
-.dolphin-tail {
-  transform-origin: 30px 50px;
-  animation: dolphinTailFlutter 0.7s infinite ease-in-out;
-}
-
-.dolphin-flipper {
-  transform-origin: 95px 48px;
-  animation: flipperGlide 1.4s infinite ease-in-out;
-}
-
-@keyframes dolphinWave {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-8px) rotate(4deg); }
-}
-
-@keyframes dolphinTailFlutter {
-  0%, 100% { transform: rotate(-12deg); }
-  50% { transform: rotate(14deg); }
-}
-
-@keyframes flipperGlide {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-16deg); }
-}
-
-/* Interactive Tap Reaction on Animal */
+/* Tap Reaction */
 .roaming-animal.reacting {
-  animation: animalTapJoy 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-  filter: drop-shadow(0 14px 24px rgba(255, 183, 3, 0.6)) brightness(1.2) !important;
+  filter: drop-shadow(0 14px 24px rgba(255, 183, 3, 0.7)) brightness(1.2) !important;
 }
 
-@keyframes animalTapJoy {
+.roaming-animal.reacting .animal-sprite {
+  animation: animalTapJump 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+@keyframes animalTapJump {
   0% { transform: translateY(0) scale(1); }
-  35% { transform: translateY(-28px) scale(1.25); }
-  60% { transform: translateY(-16px) scale(1.2) rotate(8deg); }
-  85% { transform: translateY(-4px) scale(1.1) rotate(-6deg); }
+  35% { transform: translateY(-34px) scale(1.22); }
+  60% { transform: translateY(-18px) scale(1.18) rotate(10deg); }
+  85% { transform: translateY(-6px) scale(1.08) rotate(-6deg); }
   100% { transform: translateY(0) scale(1); }
 }
 
-/* Floating Sound Bubble above animal when tapped */
 .animal-sound-bubble {
   position: absolute;
   top: -36px;
@@ -305,7 +541,9 @@ body {
   100% { opacity: 0; transform: translateX(-50%) translateY(-24px) scale(0.8); }
 }
 
-/* ----------------- Poppable Floating Balloons Layer ----------------- */
+/* ========================================================
+   3. FLOATING POPPABLE BALLOONS
+   ======================================================== */
 .balloon-container {
   position: fixed;
   inset: 0;
@@ -374,23 +612,11 @@ body {
 }
 
 @keyframes floatUpward {
-  0% {
-    transform: translateY(110vh) translateX(0) rotate(0deg);
-    opacity: 0.95;
-  }
-  25% {
-    transform: translateY(80vh) translateX(25px) rotate(6deg);
-  }
-  50% {
-    transform: translateY(50vh) translateX(-20px) rotate(-6deg);
-  }
-  75% {
-    transform: translateY(20vh) translateX(20px) rotate(4deg);
-  }
-  100% {
-    transform: translateY(-120px) translateX(0) rotate(0deg);
-    opacity: 0;
-  }
+  0% { transform: translateY(110vh) translateX(0) rotate(0deg); opacity: 0.95; }
+  25% { transform: translateY(80vh) translateX(25px) rotate(6deg); }
+  50% { transform: translateY(50vh) translateX(-20px) rotate(-6deg); }
+  75% { transform: translateY(20vh) translateX(20px) rotate(4deg); }
+  100% { transform: translateY(-120px) translateX(0) rotate(0deg); opacity: 0; }
 }
 
 @keyframes popExplode {
@@ -399,7 +625,9 @@ body {
   100% { transform: scale(2.2); opacity: 0; }
 }
 
-/* ----------------- Floating Fun Controls (Sound & Popper) ----------------- */
+/* ========================================================
+   4. QUICK FAB CONTROLS (POPPER & SOUND)
+   ======================================================== */
 .floating-fun-controls {
   position: fixed;
   top: 16px;
@@ -449,10 +677,12 @@ body {
   background: linear-gradient(135deg, #fb8500, #e76f51);
 }
 
-/* ----------------- Hero Header ----------------- */
+/* ========================================================
+   5. HERO HEADER & PHOTO SPOTLIGHT
+   ======================================================== */
 .hero-header {
   position: relative;
-  z-index: 1;
+  z-index: 35;
   text-align: center;
   padding: 28px 16px 20px;
   max-width: 740px;
@@ -497,28 +727,15 @@ body {
   font-size: 1.1rem;
 }
 
-.safari-roam-hint {
-  margin: 18px auto 0;
-  max-width: 520px;
-}
-
-.safari-roam-hint span {
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--jungle-dark);
-  font-family: var(--font-heading);
-  font-size: 0.88rem;
-  font-weight: 600;
-  padding: 6px 16px;
-  border-radius: var(--radius-full);
-  border: 1.5px dashed var(--jungle-accent);
-  box-shadow: 0 2px 8px rgba(45, 106, 79, 0.1);
-}
-
-/* ----------------- Hero Typography ----------------- */
 .hero-content {
   position: relative;
   margin-bottom: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px 20px;
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--safari-sand);
 }
 
 .chatterbox-pill {
@@ -632,9 +849,9 @@ body {
   transform: translateY(-2px);
 }
 
-/* ----------------- Real Photo Spotlight Frame ----------------- */
+/* Real Photo Spotlight Frame */
 .photo-spotlight-wrapper {
-  margin: 24px auto 10px;
+  margin: 16px auto 10px;
   max-width: 420px;
 }
 
@@ -691,10 +908,12 @@ body {
   padding: 4px 0;
 }
 
-/* ----------------- Live Countdown Section ----------------- */
+/* ========================================================
+   6. COUNTDOWN SECTION
+   ======================================================== */
 .countdown-section {
   position: relative;
-  z-index: 1;
+  z-index: 35;
   padding: 8px 16px 28px;
   max-width: 600px;
   margin: 0 auto;
@@ -786,7 +1005,9 @@ body {
   margin-top: 14px;
 }
 
-/* ----------------- Section Common Heading ----------------- */
+/* ========================================================
+   7. EVENT DETAILS SECTION
+   ======================================================== */
 .section-heading {
   text-align: center;
   margin-bottom: 24px;
@@ -820,10 +1041,9 @@ body {
   margin: 0 auto;
 }
 
-/* ----------------- Event Details Cards Grid ----------------- */
 .details-section {
   position: relative;
-  z-index: 1;
+  z-index: 35;
   padding: 16px 16px 36px;
   max-width: 760px;
   margin: 0 auto;
@@ -843,6 +1063,7 @@ body {
 
 .detail-card {
   background: var(--card-bg);
+  backdrop-filter: blur(8px);
   border-radius: var(--radius-md);
   padding: 20px;
   display: flex;
@@ -908,7 +1129,6 @@ body {
   margin-bottom: 8px;
 }
 
-/* Venue Map Button */
 .maps-btn {
   display: inline-flex;
   align-items: center;
@@ -951,7 +1171,6 @@ body {
   background: #b7e4c7;
 }
 
-/* Contact Actions Grid */
 .contact-actions-grid {
   display: flex;
   flex-direction: column;
@@ -1007,7 +1226,6 @@ body {
   background: #bbf7d0;
 }
 
-/* Full Width Cards */
 .venue-card,
 .host-card,
 .contact-card,
@@ -1016,7 +1234,7 @@ body {
 }
 
 .dress-code-card {
-  background: linear-gradient(to right, #fffaf3, #ffffff);
+  background: linear-gradient(to right, rgba(255, 250, 243, 0.95), rgba(255, 255, 255, 0.95));
   border: 2px dashed var(--safari-gold);
 }
 
@@ -1025,10 +1243,12 @@ body {
   font-size: 1.1rem !important;
 }
 
-/* ----------------- Interactive RSVP Form Section ----------------- */
+/* ========================================================
+   8. INTERACTIVE RSVP FORM SECTION
+   ======================================================== */
 .rsvp-section {
   position: relative;
-  z-index: 1;
+  z-index: 35;
   padding: 24px 16px 40px;
   max-width: 680px;
   margin: 0 auto;
@@ -1036,6 +1256,7 @@ body {
 
 .rsvp-container {
   background: var(--card-bg);
+  backdrop-filter: blur(10px);
   border-radius: var(--radius-lg);
   padding: 32px 24px;
   box-shadow: var(--shadow-lg);
@@ -1073,7 +1294,6 @@ body {
   font-size: 0.95rem;
 }
 
-/* Form Controls */
 .safari-form {
   display: flex;
   flex-direction: column;
@@ -1134,7 +1354,6 @@ body {
   display: block;
 }
 
-/* Attendance Toggle Pill */
 .attendance-options {
   display: flex;
   gap: 12px;
@@ -1171,7 +1390,6 @@ body {
   box-shadow: var(--shadow-sm);
 }
 
-/* Counter Stepper Row */
 .counter-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1246,7 +1464,6 @@ body {
   margin: 0;
 }
 
-/* Quick Birthday Wish Chips */
 .quick-wishes {
   display: flex;
   gap: 8px;
@@ -1272,7 +1489,6 @@ body {
   border-color: var(--safari-gold);
 }
 
-/* Submit Button */
 .submit-rsvp-btn {
   display: flex;
   align-items: center;
@@ -1304,7 +1520,6 @@ body {
   transform: scale(0.98);
 }
 
-/* Success Card */
 .success-card {
   text-align: center;
   padding: 24px 12px;
@@ -1396,10 +1611,12 @@ body {
   cursor: pointer;
 }
 
-/* ----------------- Public Birthday Wishes Guestbook Wall ----------------- */
+/* ========================================================
+   9. PUBLIC WISHES WALL
+   ======================================================== */
 .wishes-wall-section {
   position: relative;
-  z-index: 1;
+  z-index: 35;
   padding: 16px 16px 36px;
   max-width: 760px;
   margin: 0 auto;
@@ -1419,7 +1636,8 @@ body {
 
 .empty-wishes-placeholder {
   grid-column: 1 / -1;
-  background: var(--white);
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
   border-radius: var(--radius-md);
   padding: 32px 20px;
   text-align: center;
@@ -1439,7 +1657,8 @@ body {
 }
 
 .wish-card {
-  background: var(--white);
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
   border-radius: var(--radius-md);
   padding: 18px;
   box-shadow: var(--shadow-sm);
@@ -1491,10 +1710,12 @@ body {
   line-height: 1.5;
 }
 
-/* ----------------- Organizer Admin View (PIN Protected) ----------------- */
+/* ========================================================
+   10. PRIVATE ORGANIZER ADMIN VIEW (PIN PROTECTED)
+   ======================================================== */
 .organizer-drawer-section {
   position: relative;
-  z-index: 1;
+  z-index: 35;
   max-width: 820px;
   margin: 20px auto 40px;
   padding: 0 16px;
@@ -1535,7 +1756,6 @@ body {
   display: none;
 }
 
-/* PIN Gate Box */
 .admin-pin-gate {
   text-align: center;
   padding: 20px 10px;
@@ -1606,7 +1826,6 @@ body {
   display: none;
 }
 
-/* Private Content */
 .admin-private-content.hidden {
   display: none;
 }
@@ -1762,7 +1981,9 @@ body {
   cursor: pointer;
 }
 
-/* ----------------- Mobile Sticky RSVP Bottom Bar ----------------- */
+/* ========================================================
+   11. MOBILE STICKY RSVP BAR
+   ======================================================== */
 .mobile-sticky-bar {
   position: fixed;
   bottom: 0;
@@ -1809,12 +2030,19 @@ body {
   white-space: nowrap;
 }
 
-/* ----------------- Footer ----------------- */
+/* ========================================================
+   12. FOOTER & CONFETTI
+   ======================================================== */
 .safari-footer {
+  position: relative;
+  z-index: 35;
   text-align: center;
   padding: 24px 16px;
   color: var(--jungle-dark);
   font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
+  margin-top: 20px;
 }
 
 .safari-footer .copyright {
@@ -1823,7 +2051,6 @@ body {
   margin-top: 4px;
 }
 
-/* ----------------- Confetti Canvas Overlay ----------------- */
 .confetti-canvas {
   position: fixed;
   inset: 0;
