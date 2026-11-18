@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Vyapti Ahalawat is Turning TWO! 🎂 Jungle Safari Birthday RSVP</title>
+  <meta name="description" content="Celebrate Vyapti Ahalawat's 2nd Birthday Party on Wednesday, December 9, 2026! Our little chatterbox is turning two. RSVP here!">
+  <meta name="theme-color" content="#2D6A4F">
+
+  <!-- Open Graph for WhatsApp & Social Previews -->
+  <meta property="og:title" content="Vyapti Ahalawat is Turning TWO! 🌿🐾">
+  <meta property="og:description" content="Our little chatterbox is turning 2! Join us on Wednesday, Dec 9, 2026 for a wild safari adventure. RSVP now!">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Fredoka & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Tropical Background Elements -->
+  <div class="tropical-decorations" aria-hidden="true">
+    <div class="floating-leaf leaf-1">🍃</div>
+    <div class="floating-leaf leaf-2">🌿</div>
+    <div class="floating-leaf leaf-3">🌴</div>
+    <div class="floating-leaf leaf-4">✨</div>
+    <div class="floating-leaf leaf-5">🌸</div>
+    <div class="floating-leaf leaf-6">🍌</div>
+  </div>
+
+  <!-- Interactive Floating Balloons Layer -->
+  <div class="balloon-container" id="balloonContainer" aria-label="Interactive Poppable Balloons">
+    <!-- Balloons will be dynamically generated and floated -->
+  </div>
+
+  <!-- Floating Audio & Party Popper Quick Controls -->
+  <aside class="floating-fun-controls" aria-label="Interactive Sound and Party Popper Controls">
+    <button type="button" id="partyPopperFab" class="fab-btn popper-fab" title="Blast Confetti & Party Horn!">
+      <span class="fab-icon">🎉</span>
+      <span class="fab-label">Popper!</span>
+    </button>
+    <button type="button" id="soundToggleBtn" class="fab-btn sound-fab" title="Toggle Sound Effects" aria-pressed="true">
+      <span class="fab-icon" id="soundIcon">🔊</span>
+      <span class="fab-label" id="soundText">Sound ON</span>
+    </button>
+  </aside>
+
+  <!-- ================= HERO HEADER ================= -->
+  <header class="hero-header">
+    <div class="top-announcement">
+      <!-- Clickable CTA: Smooth scrolls to RSVP -->
+      <a href="#rsvp" class="badge-tag clickable-hero-badge" id="heroCtaBadge" title="Click to RSVP">
+        <span class="paw">🐾</span> Join The Safari Expedition <span class="paw">🐾</span>
+      </a>
+    </div>
+
+    <!-- Animal Soundboard Parade (6 Interactive Animals: Monkey, Elephant, Cat, Dolphin, Pig, Bear) -->
+    <div class="parade-instruction">
+      <span>👇 Tap the animals to hear their sounds! 🎵</span>
+    </div>
+
+    <div class="animal-parade" role="region" aria-label="Interactive Animal Soundboard">
+      
+      <!-- 1. Monkey -->
+      <button type="button" class="animal-avatar monkey" data-animal="monkey" title="Tap Milo the Monkey!">
+        <div class="svg-wrapper">
+          <svg viewBox="0 0 100 100" class="svg-animal" aria-hidden="true">
+            <circle cx="20" cy="50" r="14" fill="#8D5524"/>
+            <circle cx="20" cy="50" r="8" fill="#FFCBA4"/>
+            <circle cx="80" cy="50" r="14" fill="#8D5524"/>
+            <circle cx="80" cy="50" r="8" fill="#FFCBA4"/>
+            <circle cx="50" cy="52" r="30" fill="#8D5524"/>
+            <ellipse cx="40" cy="52" rx="14" ry="16" fill="#FFCBA4"/>
+            <ellipse cx="60" cy="52" rx="14" ry="16" fill="#FFCBA4"/>
+            <ellipse cx="50" cy="62" rx="18" ry="14" fill="#FFCBA4"/>
+            <circle cx="42" cy="48" r="3.5" fill="#2D2118"/>
+            <circle cx="58" cy="48" r="3.5" fill="#2D2118"/>
+            <circle cx="43.5" cy="46.5" r="1.2" fill="#FFFFFF"/>
+            <circle cx="59.5" cy="46.5" r="1.2" fill="#FFFFFF"/>
+            <ellipse cx="50" cy="57" rx="3" ry="2" fill="#6A3B14"/>
+            <path d="M44 63 Q50 69 56 63" stroke="#6A3B14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="36" cy="59" r="4" fill="#FF8A80" opacity="0.6"/>
+            <circle cx="64" cy="59" r="4" fill="#FF8A80" opacity="0.6"/>
+            <path d="M48 24 C50 14, 55 12, 60 14 C58 20, 54 22, 50 24 Z" fill="#4CAF50"/>
+          </svg>
+          <span class="tap-ripple"></span>
+        </div>
+        <span class="animal-label" id="label-monkey">Milo 🐵</span>
+      </button>
+
+      <!-- 2. Elephant -->
+      <button type="button" class="animal-avatar elephant" data-animal="elephant" title="Tap Ellie the Elephant!">
+        <div class="svg-wrapper">
+          <svg viewBox="0 0 100 100" class="svg-animal" aria-hidden="true">
+            <ellipse cx="18" cy="48" rx="16" ry="20" fill="#90A4AE"/>
+            <ellipse cx="18" cy="48" rx="10" ry="13" fill="#F8BBD0"/>
+            <ellipse cx="82" cy="48" rx="16" ry="20" fill="#90A4AE"/>
+            <ellipse cx="82" cy="48" rx="10" ry="13" fill="#F8BBD0"/>
+            <ellipse cx="50" cy="50" rx="27" ry="25" fill="#90A4AE"/>
+            <path d="M47 55 Q47 75 55 77 Q61 77 62 72 Q62 67 56 66 Q53 66 53 55 Z" fill="#90A4AE"/>
+            <ellipse cx="38" cy="45" rx="3.5" ry="4" fill="#263238"/>
+            <ellipse cx="62" cy="45" rx="3.5" ry="4" fill="#263238"/>
+            <circle cx="39.5" cy="43.5" r="1.2" fill="#FFFFFF"/>
+            <circle cx="63.5" cy="43.5" r="1.2" fill="#FFFFFF"/>
+            <circle cx="32" cy="54" r="4" fill="#FF8A80" opacity="0.6"/>
+            <circle cx="68" cy="54" r="4" fill="#FF8A80" opacity="0.6"/>
+            <polygon points="50,15 42,32 58,32" fill="#FFD54F"/>
+            <circle cx="50" cy="14" r="3" fill="#FF5252"/>
+          </svg>
+          <span class="tap-ripple"></span>
+        </div>
+        <span class="animal-label" id="label-elephant">Ellie 🐘</span>
+      </button>
+
+      <!-- 3. Jungle Cat / Leopard -->
+      <button type="button" class="animal-avatar cat" data-animal="cat" title="Tap Leo the Jungle Cat!">
+        <div class="svg-wrapper">
+          <svg viewBox="0 0 100 100" class="svg-animal" aria-hidden="true">
+            <polygon points="26,40 22,18 42,28" fill="#FFA726"/>
+            <polygon points="28,36 26,23 38,30" fill="#FFE082"/>
+            <polygon points="74,40 78,18 58,28" fill="#FFA726"/>
+            <polygon points="72,36 74,23 62,30" fill="#FFE082"/>
+            <ellipse cx="50" cy="52" rx="28" ry="25" fill="#FFA726"/>
+            <ellipse cx="44" cy="62" rx="8" ry="6" fill="#FFF8E1"/>
+            <ellipse cx="56" cy="62" rx="8" ry="6" fill="#FFF8E1"/>
+            <circle cx="36" cy="38" r="3" fill="#8D4004"/>
+            <circle cx="64" cy="38" r="3" fill="#8D4004"/>
+            <circle cx="50" cy="34" r="2.5" fill="#8D4004"/>
+            <ellipse cx="40" cy="47" rx="4" ry="4.5" fill="#1B5E20"/>
+            <ellipse cx="60" cy="47" rx="4" ry="4.5" fill="#1B5E20"/>
+            <circle cx="41.5" cy="45" r="1.5" fill="#FFFFFF"/>
+            <circle cx="61.5" cy="45" r="1.5" fill="#FFFFFF"/>
+            <polygon points="50,57 46,53 54,53" fill="#E91E63"/>
+            <line x1="34" y1="61" x2="22" y2="59" stroke="#5D4037" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="66" y1="61" x2="78" y2="59" stroke="#5D4037" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="32" cy="55" r="3.5" fill="#FF8A80" opacity="0.6"/>
+            <circle cx="68" cy="55" r="3.5" fill="#FF8A80" opacity="0.6"/>
+          </svg>
+          <span class="tap-ripple"></span>
+        </div>
+        <span class="animal-label" id="label-cat">Leo 🐆</span>
+      </button>
+
+      <!-- 4. Dolphin -->
+      <button type="button" class="animal-avatar dolphin" data-animal="dolphin" title="Tap Pip the Dolphin!">
+        <div class="svg-wrapper">
+          <svg viewBox="0 0 100 100" class="svg-animal" aria-hidden="true">
+            <path d="M22 65 C16 45, 32 25, 60 25 C75 25, 84 35, 85 45 C86 52, 78 57, 65 57 C52 57, 44 68, 30 72 Z" fill="#29B6F6"/>
+            <path d="M30 67 C36 57, 48 53, 62 53 C70 53, 76 56, 78 52 C70 47, 50 48, 38 58 Z" fill="#E1F5FE"/>
+            <path d="M82 43 C88 44, 92 48, 86 51 C83 52, 79 50, 78 47 Z" fill="#29B6F6"/>
+            <path d="M50 25 C52 14, 60 17, 63 25 Z" fill="#0288D1"/>
+            <circle cx="73" cy="38" r="3.5" fill="#01579B"/>
+            <circle cx="74.5" cy="36.5" r="1.2" fill="#FFFFFF"/>
+            <path d="M72 45 Q77 47 80 44" stroke="#01579B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="68" cy="43" r="3.5" fill="#FF8A80" opacity="0.6"/>
+            <circle cx="82" cy="22" r="2.5" fill="#81D4FA"/>
+            <circle cx="89" cy="30" r="1.8" fill="#81D4FA"/>
+          </svg>
+          <span class="tap-ripple"></span>
+        </div>
+        <span class="animal-label" id="label-dolphin">Pip 🐬</span>
+      </button>
+
+      <!-- 5. Pig -->
+      <button type="button" class="animal-avatar pig" data-animal="pig" title="Tap Penny the Pig!">
+        <div class="svg-wrapper">
+          <svg viewBox="0 0 100 100" class="svg-animal" aria-hidden="true">
+            <polygon points="26,38 20,20 38,28" fill="#F48FB1"/>
+            <polygon points="74,38 80,20 62,28" fill="#F48FB1"/>
+            <circle cx="50" cy="52" r="28" fill="#F8BBD0"/>
+            <ellipse cx="50" cy="57" rx="13" ry="9" fill="#F06292"/>
+            <ellipse cx="45" cy="57" rx="2.2" ry="3.5" fill="#880E4F"/>
+            <ellipse cx="55" cy="57" rx="2.2" ry="3.5" fill="#880E4F"/>
+            <circle cx="38" cy="45" r="3.5" fill="#3E2723"/>
+            <circle cx="62" cy="45" r="3.5" fill="#3E2723"/>
+            <circle cx="39.5" cy="43.5" r="1.2" fill="#FFFFFF"/>
+            <circle cx="63.5" cy="43.5" r="1.2" fill="#FFFFFF"/>
+            <circle cx="30" cy="54" r="4.5" fill="#FF4081" opacity="0.5"/>
+            <circle cx="70" cy="54" r="4.5" fill="#FF4081" opacity="0.5"/>
+            <circle cx="32" cy="24" r="4" fill="#FFEB3B"/>
+          </svg>
+          <span class="tap-ripple"></span>
+        </div>
+        <span class="animal-label" id="label-pig">Penny 🐷</span>
+      </button>
+
+      <!-- 6. Bear -->
+      <button type="button" class="animal-avatar bear" data-animal="bear" title="Tap Barnaby the Bear!">
+        <div class="svg-wrapper">
+          <svg viewBox="0 0 100 100" class="svg-animal" aria-hidden="true">
+            <circle cx="25" cy="30" r="12" fill="#6D4C41"/>
+            <circle cx="25" cy="30" r="6" fill="#D7CCC8"/>
+            <circle cx="75" cy="30" r="12" fill="#6D4C41"/>
+            <circle cx="75" cy="30" r="6" fill="#D7CCC8"/>
+            <circle cx="50" cy="52" r="28" fill="#6D4C41"/>
+            <ellipse cx="50" cy="60" rx="14" ry="11" fill="#D7CCC8"/>
+            <ellipse cx="50" cy="55" rx="5" ry="3.5" fill="#3E2723"/>
+            <path d="M46 62 Q50 66 54 62" stroke="#3E2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="39" cy="47" r="3.5" fill="#263238"/>
+            <circle cx="61" cy="47" r="3.5" fill="#263238"/>
+            <circle cx="40.5" cy="45.5" r="1.2" fill="#FFFFFF"/>
+            <circle cx="62.5" cy="45.5" r="1.2" fill="#FFFFFF"/>
+            <circle cx="32" cy="56" r="3.5" fill="#FF8A80" opacity="0.6"/>
+            <circle cx="68" cy="56" r="3.5" fill="#FF8A80" opacity="0.6"/>
+          </svg>
+          <span class="tap-ripple"></span>
+        </div>
+        <span class="animal-label" id="label-bear">Barnaby 🐻</span>
+      </button>
+
+    </div>
+
+    <!-- Hero Content & Playful Tagline -->
+    <div class="hero-content">
+      <div class="chatterbox-pill">
+        🗣️ Non-Stop Giggles & Sweet Mischief! 💕
+      </div>
+
+      <h1 class="main-title">
+        OUR NAUGHTY LITTLE CHATTERBOX IS <span class="highlight-two">TURNING TWO!</span>
+      </h1>
+
+      <p class="celebrant-name">
+        Join us in celebrating <strong>Vyapti Ahalawat</strong>'s 2nd Birthday 🎈
+      </p>
+
+      <p class="hero-description">
+        Two years of running around the house, talking non-stop, asking a million cute questions, and melting everyone's hearts! Get ready for a joyful jungle safari celebration!
+      </p>
+
+      <div class="hero-buttons-group">
+        <a href="#rsvp" class="cta-primary-btn">
+          <span>🐾 RSVP Now</span>
+        </a>
+        <button type="button" class="cta-popper-btn" id="heroPopperBtn">
+          <span>🎉 Pop Balloons & Confetti!</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Vyapti's Birthday Photo Spotlight Frame with Upload Placeholder -->
+    <div class="photo-spotlight-wrapper">
+      <div class="spotlight-frame">
+        <div class="frame-leaves-decor leaf-left">🌿</div>
+        <div class="frame-leaves-decor leaf-right">🦜</div>
+        
+        <div class="photo-display-box" id="photoDisplayBox">
+          <img 
+            src="vyapti-photo.jpg" 
+            alt="Vyapti Ahalawat" 
+            id="vyaptiPhotoImg" 
+            class="toddler-photo"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'><rect width=\'200\' height=\'200\' fill=\'%23d8f3dc\'/><circle cx=\'100\' cy=\'95\' r=\'55\' fill=\'%23ffd8be\'/><circle cx=\'80\' cy=\'88\' r=\'7\' fill=\'%232b2d42\'/><circle cx=\'120\' cy=\'88\' r=\'7\' fill=\'%232b2d42\'/><circle cx=\'82\' cy=\'85\' r=\'2.5\' fill=\'%23ffffff\'/><circle cx=\'122\' cy=\'85\' r=\'2.5\' fill=\'%23ffffff\'/><ellipse cx=\'100\' cy=\'102\' rx=\'5\' ry=\'3\' fill=\'%23e76f51\'/><path d=\'M88 114 Q100 128 112 114\' stroke=\'%23e76f51\' stroke-width=\'4\' fill=\'none\' stroke-linecap=\'round\'/><circle cx=\'70\' cy=\'104\' r=\'8\' fill=\'%23ff85a1\' opacity=\'0.6\'/><circle cx=\'130\' cy=\'104\' r=\'8\' fill=\'%23ff85a1\' opacity=\'0.6\'/><path d=\'M60 55 C70 25, 130 25, 140 55 C125 45, 75 45, 60 55 Z\' fill=\'%234a2810\'/><text x=\'100\' y=\'175\' font-family=\'sans-serif\' font-size=\'13\' font-weight=\'bold\' fill=\'%231b4332\' text-anchor=\'middle\'>👑 Vyapti Ahalawat</text></svg>';"
+          >
+          <div class="photo-badge">🎂 Naughty 2!</div>
+        </div>
+
+        <!-- Easy Photo Upload Tool for Parents -->
+        <div class="photo-upload-actions">
+          <label for="photoUploadInput" class="upload-photo-label" title="Upload Vyapti's photo">
+            📷 Click to Upload / Change Vyapti's Photo
+          </label>
+          <input type="file" id="photoUploadInput" accept="image/*" class="hidden-input">
+          <p class="photo-hint">Saved automatically on your device! Or simply drop <code>vyapti-photo.jpg</code> in the folder.</p>
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ================= LIVE COUNTDOWN ================= -->
+  <section class="countdown-section" aria-label="Countdown to Birthday">
+    <div class="countdown-card">
+      <div class="countdown-title">
+        <span class="clock-icon">⏳</span>
+        <h3>The Big Birthday Countdown:</h3>
+      </div>
+      <div class="timer-grid" id="timerGrid">
+        <div class="timer-box">
+          <span class="timer-number" id="days">--</span>
+          <span class="timer-label">DAYS</span>
+        </div>
+        <div class="timer-divider">:</div>
+        <div class="timer-box">
+          <span class="timer-number" id="hours">--</span>
+          <span class="timer-label">HOURS</span>
+        </div>
+        <div class="timer-divider">:</div>
+        <div class="timer-box">
+          <span class="timer-number" id="minutes">--</span>
+          <span class="timer-label">MINS</span>
+        </div>
+        <div class="timer-divider">:</div>
+        <div class="timer-box">
+          <span class="timer-number" id="seconds">--</span>
+          <span class="timer-label">SECS</span>
+        </div>
+      </div>
+      <p class="timer-footnote" id="timerFootnote">Counting down to Wednesday, Dec 9, 2026 • 5:00 PM IST</p>
+    </div>
+  </section>
+
+  <!-- ================= EVENT DETAILS ================= -->
+  <section class="details-section" id="details">
+    <div class="section-heading">
+      <span class="pill-badge">📍 Expedition Itinerary</span>
+      <h2>Party Details</h2>
+      <p>Join us for music, toddler games, balloon twisting, and lots of giggles!</p>
+    </div>
+
+    <div class="details-cards-grid">
+      <!-- Date Card -->
+      <div class="detail-card">
+        <div class="detail-icon-circle date-bg">📅</div>
+        <div class="detail-text">
+          <h4>When</h4>
+          <p class="primary-detail">Wednesday, Dec 9, 2026</p>
+          <p class="secondary-detail">Save the date on your phone!</p>
+          <a href="#calendar" class="calendar-btn" id="addToCalendarBtn">
+            🗓️ Add to Google Calendar
+          </a>
+        </div>
+      </div>
+
+      <!-- Time Card -->
+      <div class="detail-card">
+        <div class="detail-icon-circle time-bg">⏰</div>
+        <div class="detail-text">
+          <h4>Time</h4>
+          <p class="primary-detail">5:00 PM – 8:30 PM</p>
+          <p class="secondary-detail">Cake Cutting @ 6:45 PM • Dinner Follows</p>
+        </div>
+      </div>
+
+      <!-- Venue Card -->
+      <div class="detail-card">
+        <div class="detail-icon-circle venue-bg">🏡</div>
+        <div class="detail-text">
+          <h4>Where</h4>
+          <p class="primary-detail">[Apartment Clubhouse / Party Lawn]</p>
+          <p class="secondary-detail">[Insert Venue Address / Society Landmark]</p>
+          <span class="venue-hint">🗺️ Exact Google Maps location will be shared on WhatsApp!</span>
+        </div>
+      </div>
+
+      <!-- Dress Code Card -->
+      <div class="detail-card">
+        <div class="detail-icon-circle dress-bg">🐆</div>
+        <div class="detail-text">
+          <h4>Dress Code</h4>
+          <p class="primary-detail dress-highlight">Safari / Jungle Chic 🌿🐾</p>
+          <p class="secondary-detail">Earthy tones, khakis, greens, florals, or fun animal prints! (Comfy shoes for chasing toddlers!)</p>
+        </div>
+      </div>
+
+      <!-- All-Vegetarian Menu Feature Card -->
+      <div class="detail-card veg-menu-card">
+        <div class="detail-icon-circle veg-bg">🌱</div>
+        <div class="detail-text">
+          <h4>Food & Refreshments</h4>
+          <p class="primary-detail veg-highlight">100% Pure Vegetarian Feast 🥗</p>
+          <p class="secondary-detail">A delicious, parent-approved & toddler-friendly pure vegetarian spread with live counters, snacks, beverages, and dinner.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE BALLOON POPPING GAME ================= -->
+  <section class="balloon-game-banner">
+    <div class="balloon-game-inner">
+      <span class="game-emoji">🎈</span>
+      <div class="game-text">
+        <h4>Interactive Fun: Floating Balloons!</h4>
+        <p>Watch the colorful balloons floating on your screen — tap or click them to pop them with real sound effects!</p>
+      </div>
+      <button type="button" class="spawn-balloons-btn" id="spawnBalloonsBtn">
+        🎈 Spawn 5 More Balloons
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE RSVP FORM ================= -->
+  <section class="rsvp-section" id="rsvp">
+    <div class="rsvp-container">
+      <div class="rsvp-header">
+        <div class="leaf-banner">🦁 RSVP TO THE SAFARI</div>
+        <h2>Will You Be Joining The Fun?</h2>
+        <p>Please let us know by <strong>December 5, 2026</strong> so we can ensure wonderful arrangements for your family!</p>
+      </div>
+
+      <form id="rsvpForm" class="safari-form" novalidate>
+        
+        <!-- Attendance Toggle -->
+        <div class="form-group attendance-group">
+          <label class="group-label">Are you attending? *</label>
+          <div class="attendance-options">
+            <label class="radio-pill active" id="pillYes">
+              <input type="radio" name="attendance" value="Yes" checked>
+              <span>🎉 YAY! We'll Be There!</span>
+            </label>
+            <label class="radio-pill" id="pillNo">
+              <input type="radio" name="attendance" value="Regretfully No">
+              <span>💌 Celebrating from afar</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Attending Fields Container -->
+        <div id="attendingFields">
+          <!-- Guest Name -->
+          <div class="form-group">
+            <label for="guestName">Family / Guest Name(s) *</label>
+            <input 
+              type="text" 
+              id="guestName" 
+              name="guestName" 
+              placeholder="e.g. Rahul & Priya Sharma" 
+              required
+              autocomplete="name"
+            >
+            <span class="field-error" id="nameError">Please enter your family name</span>
+          </div>
+
+          <!-- Phone Number (WhatsApp) -->
+          <div class="form-group">
+            <label for="guestPhone">WhatsApp / Mobile Number</label>
+            <input 
+              type="tel" 
+              id="guestPhone" 
+              name="guestPhone" 
+              placeholder="e.g. +91 98765 43210" 
+              autocomplete="tel"
+            >
+          </div>
+
+          <!-- Guest Count Steppers (Sub-text removed cleanly) -->
+          <div class="counter-row">
+            <!-- Kids Counter -->
+            <div class="form-group counter-group">
+              <label for="kidsCount">👶 Number of Kids</label>
+              <div class="stepper-controls">
+                <button type="button" class="stepper-btn minus" data-target="kidsCount" aria-label="Decrease kids count">−</button>
+                <input type="number" id="kidsCount" name="kidsCount" value="1" min="0" max="10" readonly>
+                <button type="button" class="stepper-btn plus" data-target="kidsCount" aria-label="Increase kids count">+</button>
+              </div>
+            </div>
+
+            <!-- Adults Counter -->
+            <div class="form-group counter-group">
+              <label for="adultsCount">🧑 Number of Adults *</label>
+              <div class="stepper-controls">
+                <button type="button" class="stepper-btn minus" data-target="adultsCount" aria-label="Decrease adults count">−</button>
+                <input type="number" id="adultsCount" name="adultsCount" value="2" min="1" max="10" readonly>
+                <button type="button" class="stepper-btn plus" data-target="adultsCount" aria-label="Increase adults count">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pure Vegetarian Reminder Badge -->
+          <div class="veg-badge-notice">
+            🌱 Menu Note: All delicious food & snacks served are 100% Pure Vegetarian!
+          </div>
+        </div>
+
+        <!-- Birthday Wish for Vyapti Ahalawat (With Chatterbox & Naughty Chips) -->
+        <div class="form-group">
+          <label for="birthdayWish">💌 Birthday Wish for Vyapti</label>
+          <div class="quick-wishes" aria-label="Quick wish recommendations">
+            <button type="button" class="wish-chip" data-wish="Happy 2nd Birthday Vyapti! Keep chatting and spreading smiles! 🗣️✨">🗣️ Keep Chatting & Giggling</button>
+            <button type="button" class="wish-chip" data-wish="Happy Birthday little mischief queen! Stay sweet & naughty! 💕👑">👑 Sweet & Naughty</button>
+            <button type="button" class="wish-chip" data-wish="Lots of hugs, laughter, and toys for dear Vyapti! 🎂🎈">🎈 Lots of Hugs & Joy</button>
+            <button type="button" class="wish-chip" data-wish="Happy 2nd Birthday Vyapti! May you grow up blessed and bright! 🌟">🌟 May You Shine Bright</button>
+          </div>
+          <textarea 
+            id="birthdayWish" 
+            name="birthdayWish" 
+            rows="3" 
+            placeholder="Write a loving blessing or funny wish for our little chatterbox..."
+          ></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-rsvp-btn" id="submitBtn">
+          <span class="btn-text">🎉 Send My RSVP</span>
+          <span class="btn-icon">➡️</span>
+        </button>
+      </form>
+
+      <!-- Success Confirmation Card -->
+      <div id="rsvpSuccessCard" class="success-card hidden" role="alert">
+        <div class="success-badge">🎊 RSVP CONFIRMED! 🎊</div>
+        <h3>Woohoo! You're on the Safari List! 🐾</h3>
+        <p class="success-message" id="successMessageText">Thank you! We can't wait to celebrate Vyapti's 2nd birthday with your family!</p>
+
+        <div class="summary-box" id="rsvpSummaryBox">
+          <!-- Injected via app.js -->
+        </div>
+
+        <div class="share-actions">
+          <button type="button" id="whatsappShareBtn" class="whatsapp-btn">
+            💬 Send Confirmation via WhatsApp to Parents
+          </button>
+          <button type="button" id="editRsvpBtn" class="secondary-btn">
+            ✏️ Submit Another or Update RSVP
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PUBLIC BIRTHDAY WISHES GUESTBOOK WALL ================= -->
+  <section class="wishes-wall-section" id="wishesWall">
+    <div class="section-heading">
+      <span class="pill-badge">💌 Public Guestbook</span>
+      <h2>Birthday Wishes for Vyapti</h2>
+      <p>Loving blessings and cheerful notes from friends and family!</p>
+    </div>
+
+    <div class="wishes-grid" id="wishesGrid">
+      <!-- Dynamically populated from public wishes in app.js -->
+    </div>
+  </section>
+
+  <!-- ================= PRIVATE ORGANIZER DASHBOARD (PIN PROTECTED) ================= -->
+  <section class="organizer-drawer-section">
+    <div class="organizer-toggle-wrap">
+      <button type="button" id="toggleDashboardBtn" class="organizer-btn" aria-expanded="false">
+        🔒 Organizer Admin View (<span id="rsvpTotalCount">0</span>)
+      </button>
+    </div>
+
+    <div id="organizerDashboard" class="organizer-dashboard hidden">
+      <!-- PIN Unlock Gate -->
+      <div id="adminPinGate" class="admin-pin-gate">
+        <div class="pin-card">
+          <span class="pin-icon">🔐</span>
+          <h4>Organizer Access Only</h4>
+          <p>This section is private to protect guest contact details and headcount numbers.</p>
+          <div class="pin-input-group">
+            <input type="password" id="adminPinInput" placeholder="Enter PIN (Default: 2026)" maxlength="8">
+            <button type="button" id="adminPinSubmitBtn" class="pin-unlock-btn">Unlock</button>
+          </div>
+          <span id="pinErrorMsg" class="pin-error-msg hidden">Incorrect PIN. Try again!</span>
+        </div>
+      </div>
+
+      <!-- Private Admin Content (Shown only after unlock) -->
+      <div id="adminPrivateContent" class="admin-private-content hidden">
+        <div class="dashboard-header">
+          <div class="header-with-badge">
+            <h3>📋 Private RSVP Guest List (Vyapti's Birthday)</h3>
+            <span class="admin-badge">Admin Mode Active</span>
+          </div>
+          <p>Real-time guest list and catering counts.</p>
+        </div>
+
+        <div class="stats-pills">
+          <div class="stat-pill"><span id="statTotalRSVPs">0</span> Families</div>
+          <div class="stat-pill"><span id="statTotalAdults">0</span> Adults 🧑</div>
+          <div class="stat-pill"><span id="statTotalKids">0</span> Kids 👶</div>
+          <div class="stat-pill"><span id="statVegOnly">100%</span> Pure Veg 🌱</div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="rsvp-table" id="rsvpTable">
+            <thead>
+              <tr>
+                <th>Family Name</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Kids</th>
+                <th>Adults</th>
+                <th>Wish</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="rsvpTableBody">
+              <tr><td colspan="7" class="empty-state">No RSVPs recorded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cloud-sync-info">
+          <span class="cloud-icon">☁️</span>
+          <div class="cloud-text">
+            <strong>Cloud Storage Ready:</strong> To automatically send every RSVP to your personal Google Sheet, see the 2-minute setup in <code>google-sheets-script.js</code>.
+          </div>
+        </div>
+
+        <div class="dashboard-actions">
+          <button type="button" id="exportCsvBtn" class="export-btn">📥 Export Guest List (CSV / Excel)</button>
+          <button type="button" id="clearAllRsvpsBtn" class="clear-btn">⚠️ Clear Local Cache</button>
+          <button type="button" id="lockDashboardBtn" class="lock-btn">🔒 Lock View</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MOBILE STICKY RSVP BAR ================= -->
+  <div class="mobile-sticky-bar" id="stickyBar">
+    <div class="sticky-info">
+      <span class="sticky-title">Vyapti's 2nd Birthday 🎂</span>
+      <span class="sticky-date">Wednesday, Dec 9, 2026</span>
+    </div>
+    <a href="#rsvp" class="sticky-btn">RSVP Now 🐾</a>
+  </div>
+
+  <footer class="safari-footer">
+    <p>With Lots of Love from <strong>Vyapti Ahalawat, Mom & Dad</strong> ❤️</p>
+    <p class="copyright">Can't wait to see you on Wednesday, December 9, 2026! 🐾</p>
+  </footer>
+
+  <!-- Canvas for Celebration Confetti -->
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
