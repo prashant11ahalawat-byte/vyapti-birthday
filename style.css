@@ -1,6 +1,6 @@
 /* ========================================================
    VYAPTI AHALAWAT'S 2ND BIRTHDAY - "TWO WILD" JUNGLE SAFARI
-   Interactive Audio, Poppable Balloons, Guestbook & Admin
+   Full-Body Roaming Animals, Walking Cycles & Sound Synthesis
    ======================================================== */
 
 :root {
@@ -92,6 +92,217 @@ body {
   0% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-15px) rotate(8deg); }
   100% { transform: translateY(-25px) rotate(-6deg); }
+}
+
+/* ========================================================
+   FULL-BODY ROAMING SAFARI ANIMALS & WALKING SIMULATION
+   ======================================================== */
+.safari-roaming-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25; /* Above background, under modals/forms */
+  overflow: hidden;
+}
+
+.roaming-animal {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,0.18));
+  transition: transform 0.2s ease, filter 0.2s ease;
+  will-change: transform, left, top;
+}
+
+.roaming-animal:hover {
+  filter: drop-shadow(0 12px 20px rgba(0,0,0,0.28)) brightness(1.08);
+}
+
+.roaming-animal svg {
+  display: block;
+}
+
+/* Individual Animal Scaling */
+.roaming-elephant svg { width: 150px; height: 110px; }
+.roaming-cat svg { width: 135px; height: 85px; }
+.roaming-bear svg { width: 140px; height: 95px; }
+.roaming-pig svg { width: 95px; height: 68px; }
+.roaming-monkey svg { width: 110px; height: 80px; }
+.roaming-dolphin svg { width: 130px; height: 75px; }
+
+@media (max-width: 600px) {
+  .roaming-elephant svg { width: 115px; height: 85px; }
+  .roaming-cat svg { width: 105px; height: 68px; }
+  .roaming-bear svg { width: 110px; height: 75px; }
+  .roaming-pig svg { width: 80px; height: 58px; }
+  .roaming-monkey svg { width: 90px; height: 65px; }
+  .roaming-dolphin svg { width: 100px; height: 60px; }
+}
+
+/* Walking Cycle Animations - Natural Quadruped Gaits */
+.leg {
+  transform-origin: 50% 10%;
+  animation-duration: 0.75s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+/* Quadruped diagonal gait: Front-Left & Back-Right move together; Front-Right & Back-Left move together */
+.leg-fl, .leg-br {
+  animation-name: walkLegSwingA;
+}
+
+.leg-fr, .leg-bl {
+  animation-name: walkLegSwingB;
+}
+
+@keyframes walkLegSwingA {
+  0% { transform: rotate(-22deg); }
+  50% { transform: rotate(20deg); }
+  100% { transform: rotate(-22deg); }
+}
+
+@keyframes walkLegSwingB {
+  0% { transform: rotate(20deg); }
+  50% { transform: rotate(-22deg); }
+  100% { transform: rotate(20deg); }
+}
+
+/* Natural Torso Body Sway / Bob */
+.animal-torso {
+  animation: torsoBob 0.75s infinite ease-in-out;
+}
+
+@keyframes torsoBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5px); }
+}
+
+/* Elephant Trunk & Ears */
+.elephant-trunk {
+  transform-origin: 130px 52px;
+  animation: elephantTrunkWave 3s infinite ease-in-out;
+}
+
+@keyframes elephantTrunkWave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+
+.elephant-ear {
+  transform-origin: 108px 46px;
+  animation: earFlap 1.8s infinite ease-in-out;
+}
+
+@keyframes earFlap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.85); }
+}
+
+/* Cat Tail & Bear Walking */
+.cat-tail {
+  transform-origin: 22px 52px;
+  animation: catTailSway 2s infinite ease-in-out;
+}
+
+@keyframes catTailSway {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(12deg); }
+}
+
+/* Piggy Snout & Curly Tail */
+.pig-tail {
+  transform-origin: 18px 46px;
+  animation: pigTailTwitch 1.2s infinite ease-in-out;
+}
+
+@keyframes pigTailTwitch {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(20deg) scale(1.1); }
+}
+
+/* Monkey Tail & Arms */
+.monkey-tail {
+  transform-origin: 22px 55px;
+  animation: monkeyTailSwing 1.8s infinite ease-in-out;
+}
+
+@keyframes monkeyTailSwing {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(15deg); }
+}
+
+/* Dolphin Swimming Cycle (Sinusoidal Body Wave & Flukes) */
+.dolphin-body {
+  animation: dolphinWave 1.4s infinite ease-in-out;
+}
+
+.dolphin-tail {
+  transform-origin: 30px 50px;
+  animation: dolphinTailFlutter 0.7s infinite ease-in-out;
+}
+
+.dolphin-flipper {
+  transform-origin: 95px 48px;
+  animation: flipperGlide 1.4s infinite ease-in-out;
+}
+
+@keyframes dolphinWave {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
+}
+
+@keyframes dolphinTailFlutter {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@keyframes flipperGlide {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-16deg); }
+}
+
+/* Interactive Tap Reaction on Animal */
+.roaming-animal.reacting {
+  animation: animalTapJoy 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  filter: drop-shadow(0 14px 24px rgba(255, 183, 3, 0.6)) brightness(1.2) !important;
+}
+
+@keyframes animalTapJoy {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-28px) scale(1.25); }
+  60% { transform: translateY(-16px) scale(1.2) rotate(8deg); }
+  85% { transform: translateY(-4px) scale(1.1) rotate(-6deg); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Floating Sound Bubble above animal when tapped */
+.animal-sound-bubble {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--sun-yellow);
+  color: var(--jungle-dark);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: bubblePopFade 1.6s forwards;
+  z-index: 50;
+}
+
+@keyframes bubblePopFade {
+  0% { opacity: 0; transform: translateX(-50%) translateY(8px) scale(0.6); }
+  20% { opacity: 1; transform: translateX(-50%) translateY(-6px) scale(1.1); }
+  75% { opacity: 1; transform: translateX(-50%) translateY(-14px) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-24px) scale(0.8); }
 }
 
 /* ----------------- Poppable Floating Balloons Layer ----------------- */
@@ -286,99 +497,22 @@ body {
   font-size: 1.1rem;
 }
 
-/* ----------------- Animal Soundboard Parade ----------------- */
-.parade-instruction {
-  margin-bottom: 8px;
+.safari-roam-hint {
+  margin: 18px auto 0;
+  max-width: 520px;
 }
 
-.parade-instruction span {
-  font-family: var(--font-heading);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--jungle-leaf);
-  background: rgba(255, 255, 255, 0.85);
-  padding: 4px 14px;
-  border-radius: var(--radius-full);
-  border: 1px dashed var(--jungle-accent);
-}
-
-.animal-parade {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin: 12px 0 20px;
-  flex-wrap: wrap;
-}
-
-.animal-avatar {
-  background: transparent;
-  border: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-  outline: none;
-  touch-action: manipulation;
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.animal-avatar:hover,
-.animal-avatar:focus-visible {
-  transform: translateY(-6px) scale(1.1);
-}
-
-.animal-avatar:active {
-  transform: scale(0.92);
-}
-
-.svg-wrapper {
-  position: relative;
+.safari-roam-hint span {
   display: inline-block;
-}
-
-.svg-animal {
-  width: 58px;
-  height: 58px;
-  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
-  background: var(--white);
-  border-radius: 50%;
-  padding: 4px;
-  border: 3px solid #f1faee;
-  box-shadow: 0 4px 12px rgba(45, 106, 79, 0.15);
-  transition: all 0.2s ease;
-}
-
-.animal-avatar:hover .svg-animal {
-  border-color: var(--sun-yellow);
-  box-shadow: 0 8px 18px rgba(255, 183, 3, 0.4);
-}
-
-.animal-avatar.bouncing .svg-animal {
-  animation: animalJiggle 0.5s ease-in-out;
-  border-color: var(--safari-orange) !important;
-}
-
-@keyframes animalJiggle {
-  0% { transform: scale(1) rotate(0deg); }
-  25% { transform: scale(1.25) rotate(-12deg); }
-  50% { transform: scale(1.2) rotate(12deg); }
-  75% { transform: scale(1.1) rotate(-6deg); }
-  100% { transform: scale(1) rotate(0deg); }
-}
-
-.animal-label {
-  font-family: var(--font-heading);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--jungle-dark);
-  margin-top: 4px;
   background: rgba(255, 255, 255, 0.9);
-  padding: 2px 10px;
+  color: var(--jungle-dark);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 16px;
   border-radius: var(--radius-full);
-  border: 1px solid var(--jungle-light);
-  white-space: nowrap;
-  transition: background 0.2s, color 0.2s;
+  border: 1.5px dashed var(--jungle-accent);
+  box-shadow: 0 2px 8px rgba(45, 106, 79, 0.1);
 }
 
 /* ----------------- Hero Typography ----------------- */

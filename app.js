@@ -1,6 +1,10 @@
 /**
  * Vyapti Ahalawat's 2nd Birthday - "TWO WILD" Safari RSVP Application
- * Fully client-side + Google Sheets Cloud Webhook Integration
+ * Features:
+ * - Full-body roaming animals with authentic walking/swimming cycles
+ * - Interactive synthesized animal sounds, balloon pops & party horn
+ * - Google Sheets cloud webhook sync & WhatsApp RSVP confirmations
+ * - PIN-protected organizer dashboard
  */
 
 const CONFIG = {
@@ -24,7 +28,7 @@ const INITIAL_PUBLIC_WISHES = [];
 document.addEventListener('DOMContentLoaded', () => {
   initSoundToggle();
   initCountdown();
-  initAnimalSoundboard();
+  initFullBodyRoamingAnimals();
   initPoppableBalloons();
   initPartyPopper();
   initFormInteractions();
@@ -84,7 +88,6 @@ function playBalloonPopSound() {
 
   const now = ctx.currentTime;
   
-  // Noise burst for rubber rupture
   const bufferSize = ctx.sampleRate * 0.06;
   const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const output = buffer.getChannelData(0);
@@ -110,7 +113,6 @@ function playBalloonPopSound() {
 
   whiteNoise.start(now);
 
-  // Low frequency air punch
   const osc = ctx.createOscillator();
   const oscGain = ctx.createGain();
   osc.type = 'triangle';
@@ -133,7 +135,7 @@ function playPartyHornSound() {
   if (!ctx) return;
 
   const now = ctx.currentTime;
-  const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+  const notes = [523.25, 659.25, 783.99, 1046.50];
 
   notes.forEach((freq, idx) => {
     const osc = ctx.createOscillator();
@@ -309,43 +311,226 @@ function playAnimalSound(animal) {
 }
 
 /* ========================================================
-   2. ANIMAL SOUNDBOARD MASCOTS
+   2. FULL-BODY ROAMING SAFARI ANIMALS ENGINE
+   Animals freely walk and roam across the screen with natural walk cycles.
    ======================================================== */
-function initAnimalSoundboard() {
-  const mascots = document.querySelectorAll('.animal-avatar');
-  const speechBubbles = {
-    monkey: '🐵 Ooh-ooh-aah!',
-    elephant: '🐘 Paooo-trumpet!',
-    cat: '🐆 Purr & Rawr!',
-    dolphin: '🐬 Click & Splash!',
-    pig: '🐷 Oink oink!',
-    bear: '🐻 Grrr-bear hug!'
-  };
+const ANIMAL_SVGS = {
+  elephant: `
+    <svg viewBox="0 0 160 120" class="animal-svg">
+      <path d="M22 65 Q14 75 16 90" stroke="#78909c" stroke-width="3.5" fill="none"/>
+      <rect x="26" y="65" width="16" height="42" rx="6" fill="#607d8b" class="leg leg-bl"/>
+      <rect x="40" y="65" width="16" height="44" rx="6" fill="#78909c" class="leg leg-br"/>
+      <rect x="88" y="65" width="16" height="42" rx="6" fill="#607d8b" class="leg leg-fl"/>
+      <rect x="104" y="65" width="16" height="44" rx="6" fill="#78909c" class="leg leg-fr"/>
+      <ellipse cx="68" cy="58" rx="46" ry="34" fill="#78909c" class="animal-torso"/>
+      <circle cx="118" cy="46" r="24" fill="#78909c" class="animal-head"/>
+      <circle cx="124" cy="42" r="3.5" fill="#263238"/>
+      <circle cx="125" cy="40.5" r="1.2" fill="#fff"/>
+      <ellipse cx="108" cy="46" rx="16" ry="20" fill="#90a4ae" class="elephant-ear"/>
+      <ellipse cx="108" cy="46" rx="10" ry="13" fill="#f8bbd0"/>
+      <path d="M130 52 Q144 65 142 82 Q142 90 148 90 Q152 86 148 76 Q145 60 134 46" fill="#78909c" class="elephant-trunk"/>
+      <path d="M126 58 Q138 65 142 60" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  `,
+  cat: `
+    <svg viewBox="0 0 160 100" class="animal-svg">
+      <path d="M20 52 Q5 40 10 22 Q14 18 18 25 Q14 38 25 50" fill="#e67e22" class="cat-tail"/>
+      <path d="M30 55 L25 86 L34 86 L38 58" fill="#d35400" class="leg leg-bl"/>
+      <path d="M42 55 L38 88 L47 88 L50 58" fill="#e67e22" class="leg leg-br"/>
+      <path d="M102 55 L96 86 L105 86 L110 58" fill="#d35400" class="leg leg-fl"/>
+      <path d="M115 55 L112 88 L121 88 L124 58" fill="#e67e22" class="leg leg-fr"/>
+      <ellipse cx="75" cy="52" rx="42" ry="20" fill="#f39c12" class="animal-torso"/>
+      <circle cx="55" cy="48" r="3.5" fill="#7e3e08"/>
+      <circle cx="70" cy="44" r="3" fill="#7e3e08"/>
+      <circle cx="85" cy="48" r="3.5" fill="#7e3e08"/>
+      <circle cx="62" cy="58" r="2.8" fill="#7e3e08"/>
+      <circle cx="80" cy="56" r="3" fill="#7e3e08"/>
+      <path d="M110 48 L124 35 L130 46 L118 58 Z" fill="#f39c12"/>
+      <ellipse cx="132" cy="38" rx="16" ry="13" fill="#f39c12" class="animal-head"/>
+      <polygon points="126,27 132,18 136,27" fill="#d35400"/>
+      <ellipse cx="137" cy="35" rx="3" ry="3.5" fill="#27ae60"/>
+      <circle cx="138" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="143" cy="42" rx="5" ry="4" fill="#fef9e7"/>
+      <polygon points="144,39 146,42 142,42" fill="#e74c3c"/>
+    </svg>
+  `,
+  bear: `
+    <svg viewBox="0 0 160 110" class="animal-svg">
+      <circle cx="18" cy="55" r="7" fill="#4e342e"/>
+      <rect x="25" y="60" width="16" height="38" rx="6" fill="#3e2723" class="leg leg-bl"/>
+      <rect x="40" y="60" width="18" height="40" rx="6" fill="#5d4037" class="leg leg-br"/>
+      <rect x="90" y="60" width="16" height="38" rx="6" fill="#3e2723" class="leg leg-fl"/>
+      <rect x="105" y="60" width="18" height="40" rx="6" fill="#5d4037" class="leg leg-fr"/>
+      <ellipse cx="70" cy="55" rx="46" ry="30" fill="#5d4037" class="animal-torso"/>
+      <ellipse cx="122" cy="45" rx="19" ry="17" fill="#5d4037" class="animal-head"/>
+      <circle cx="114" cy="30" r="7" fill="#4e342e"/>
+      <circle cx="114" cy="30" r="3.5" fill="#8d6e63"/>
+      <ellipse cx="135" cy="50" rx="10" ry="8" fill="#8d6e63"/>
+      <ellipse cx="138" cy="47" rx="4" ry="2.5" fill="#1b120c"/>
+      <circle cx="126" cy="41" r="3" fill="#1b120c"/>
+      <circle cx="127" cy="40" r="1" fill="#fff"/>
+    </svg>
+  `,
+  pig: `
+    <svg viewBox="0 0 130 90" class="animal-svg">
+      <path d="M16 48 C6 44 8 32 18 36 C22 38 20 45 14 43" stroke="#f48fb1" stroke-width="3" fill="none" class="pig-tail"/>
+      <rect x="24" y="50" width="11" height="28" rx="4" fill="#ec407a" class="leg leg-bl"/>
+      <rect x="36" y="50" width="12" height="30" rx="4" fill="#f06292" class="leg leg-br"/>
+      <rect x="74" y="50" width="11" height="28" rx="4" fill="#ec407a" class="leg leg-fl"/>
+      <rect x="86" y="50" width="12" height="30" rx="4" fill="#f06292" class="leg leg-fr"/>
+      <ellipse cx="58" cy="46" rx="36" ry="24" fill="#f8bbd0" class="animal-torso"/>
+      <circle cx="96" cy="40" r="18" fill="#f8bbd0" class="animal-head"/>
+      <polygon points="86,28 92,12 102,24" fill="#f48fb1"/>
+      <ellipse cx="112" cy="43" rx="9" ry="7" fill="#f06292"/>
+      <circle cx="110" cy="43" r="1.8" fill="#880e4f"/>
+      <circle cx="114" cy="43" r="1.8" fill="#880e4f"/>
+      <circle cx="100" cy="35" r="3" fill="#3e2723"/>
+      <circle cx="101" cy="34" r="1" fill="#fff"/>
+    </svg>
+  `,
+  monkey: `
+    <svg viewBox="0 0 140 100" class="animal-svg">
+      <path d="M22 55 C6 50 4 20 22 18 C32 16 32 30 20 28" stroke="#8d5524" stroke-width="4.5" fill="none" stroke-linecap="round" class="monkey-tail"/>
+      <path d="M36 58 Q28 72 26 86" stroke="#6a3b14" stroke-width="6" stroke-linecap="round" fill="none" class="leg leg-bl"/>
+      <path d="M46 58 Q40 72 40 88" stroke="#8d5524" stroke-width="6" stroke-linecap="round" fill="none" class="leg leg-br"/>
+      <path d="M82 58 Q88 74 92 86" stroke="#6a3b14" stroke-width="5" stroke-linecap="round" fill="none" class="leg leg-fl"/>
+      <path d="M92 58 Q100 74 106 88" stroke="#8d5524" stroke-width="5" stroke-linecap="round" fill="none" class="leg leg-fr"/>
+      <ellipse cx="62" cy="54" rx="28" ry="18" fill="#8d5524" class="animal-torso"/>
+      <circle cx="98" cy="42" r="16" fill="#8d5524" class="animal-head"/>
+      <ellipse cx="94" cy="42" rx="7" ry="9" fill="#ffcba4"/>
+      <ellipse cx="104" cy="42" rx="7" ry="9" fill="#ffcba4"/>
+      <circle cx="86" cy="38" r="6" fill="#8d5524"/>
+      <circle cx="86" cy="38" r="3.5" fill="#ffcba4"/>
+      <circle cx="96" cy="39" r="2.2" fill="#2d2118"/>
+      <circle cx="103" cy="39" r="2.2" fill="#2d2118"/>
+      <path d="M96 46 Q100 50 104 46" stroke="#6a3b14" stroke-width="1.8" fill="none"/>
+    </svg>
+  `,
+  dolphin: `
+    <svg viewBox="0 0 160 90" class="animal-svg">
+      <path d="M25 50 C40 38 75 22 120 28 C145 32 155 45 152 50 C146 56 128 58 100 58 C70 58 45 68 25 50 Z" fill="#29b6f6" class="dolphin-body"/>
+      <path d="M45 52 C65 48 95 46 125 48 C140 50 148 53 145 52 C132 45 105 44 75 48 C55 52 48 55 45 52 Z" fill="#e1f5fe"/>
+      <path d="M85 24 Q95 8 108 26 Z" fill="#0288d1"/>
+      <path d="M90 48 Q98 64 112 55 Z" fill="#0288d1" class="dolphin-flipper"/>
+      <path d="M25 50 Q10 40 8 46 Q14 49 22 51 Q14 53 8 56 Q10 62 25 50 Z" fill="#0288d1" class="dolphin-tail"/>
+      <path d="M148 44 Q158 46 156 50 Q150 51 146 48" fill="#29b6f6"/>
+      <circle cx="134" cy="38" r="3" fill="#01579b"/>
+      <circle cx="135" cy="37" r="1" fill="#fff"/>
+      <circle cx="14" cy="38" r="2.5" fill="#81d4fa" opacity="0.7"/>
+      <circle cx="6" cy="48" r="1.8" fill="#81d4fa" opacity="0.6"/>
+    </svg>
+  `
+};
 
-  mascots.forEach(avatar => {
-    avatar.addEventListener('click', () => {
-      const animal = avatar.getAttribute('data-animal');
-      playAnimalSound(animal);
+const SOUND_BUBBLES = {
+  elephant: '🐘 Paoooo-trumpet!',
+  cat: '🐆 Rawr & Meow!',
+  bear: '🐻 Friendly Bear Hug!',
+  pig: '🐷 Oink oink-snort!',
+  monkey: '🐵 Ooh-ooh-aah!',
+  dolphin: '🐬 Splash & Chitter!'
+};
 
-      avatar.classList.add('bouncing');
-      setTimeout(() => avatar.classList.remove('bouncing'), 550);
+function initFullBodyRoamingAnimals() {
+  const stage = document.getElementById('safariRoamingStage');
+  if (!stage) return;
 
-      triggerConfetti(25);
+  const animalsConfig = [
+    { type: 'elephant', topPercent: 82, speed: 0.8, direction: 1, startXPercent: 5 },
+    { type: 'cat',      topPercent: 64, speed: 1.3, direction: -1, startXPercent: 85 },
+    { type: 'bear',     topPercent: 44, speed: 0.9, direction: 1, startXPercent: 40 },
+    { type: 'pig',      topPercent: 28, speed: 1.4, direction: -1, startXPercent: 70 },
+    { type: 'monkey',   topPercent: 14, speed: 1.6, direction: 1, startXPercent: 15 },
+    { type: 'dolphin',  topPercent: 3,  speed: 1.1, direction: -1, startXPercent: 50 }
+  ];
 
-      const label = document.getElementById(`label-${animal}`);
-      if (label && speechBubbles[animal]) {
-        const originalText = label.textContent;
-        label.textContent = speechBubbles[animal];
-        label.style.background = '#ffb703';
-        label.style.color = '#1b4332';
-        setTimeout(() => {
-          label.textContent = originalText;
-          label.style.background = '';
-          label.style.color = '';
-        }, 1500);
-      }
-    });
+  animalsConfig.forEach(item => {
+    createRoamingAnimal(stage, item);
   });
+}
+
+function createRoamingAnimal(stage, config) {
+  const el = document.createElement('div');
+  el.className = `roaming-animal roaming-${config.type}`;
+  el.setAttribute('data-animal', config.type);
+  el.setAttribute('title', `Tap ${config.type} to hear sound!`);
+  el.innerHTML = ANIMAL_SVGS[config.type] || '';
+
+  stage.appendChild(el);
+
+  // Position & physics state
+  let x = (window.innerWidth * config.startXPercent) / 100;
+  let y = (window.innerHeight * config.topPercent) / 100;
+  let dir = config.direction; // 1 = right, -1 = left
+  let speed = config.speed * (0.8 + Math.random() * 0.4);
+  let isPaused = false;
+  let width = 140;
+
+  function updateTransform() {
+    el.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${dir})`;
+  }
+
+  function handleResize() {
+    y = (window.innerHeight * config.topPercent) / 100;
+    width = el.offsetWidth || 140;
+  }
+
+  window.addEventListener('resize', handleResize);
+  setTimeout(handleResize, 100);
+
+  // Main Walking Cycle Loop
+  function step() {
+    if (!isPaused) {
+      x += speed * dir;
+
+      const screenWidth = window.innerWidth;
+      const boundMargin = width * 0.6;
+
+      // Turn around smoothly when hitting screen edge
+      if (dir === 1 && x > screenWidth - boundMargin) {
+        dir = -1;
+      } else if (dir === -1 && x < -width * 0.3) {
+        dir = 1;
+      }
+
+      updateTransform();
+    }
+    requestAnimationFrame(step);
+  }
+
+  requestAnimationFrame(step);
+
+  // Tap Interaction on the Roaming Animal
+  function handleAnimalTap(e) {
+    e.stopPropagation();
+    if (isPaused) return;
+
+    isPaused = true;
+    el.classList.add('reacting');
+
+    // Play Sound & Confetti
+    playAnimalSound(config.type);
+    triggerConfetti(35);
+
+    // Show Speech Sound Bubble
+    const bubble = document.createElement('div');
+    bubble.className = 'animal-sound-bubble';
+    bubble.textContent = SOUND_BUBBLES[config.type] || '🎉 Yay!';
+    el.appendChild(bubble);
+
+    setTimeout(() => {
+      if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
+    }, 1600);
+
+    // Resume roaming after 1.5s
+    setTimeout(() => {
+      el.classList.remove('reacting');
+      isPaused = false;
+    }, 1500);
+  }
+
+  el.addEventListener('click', handleAnimalTap);
+  el.addEventListener('touchstart', handleAnimalTap, { passive: true });
 }
 
 /* ========================================================
@@ -403,12 +588,10 @@ function initPoppableBalloons() {
     container.appendChild(balloon);
   }
 
-  // Initial wave
   for (let i = 0; i < 4; i++) {
     setTimeout(createBalloon, i * 1600);
   }
 
-  // Continual gentle drift
   setInterval(createBalloon, 4200);
 }
 
@@ -621,7 +804,6 @@ function displaySuccess(rsvp) {
     `;
   }
 
-  // Pre-fill WhatsApp confirmation message for parents (sends to Prashant's WhatsApp)
   let waText = `Hi Anshu & Prashant! Here is our RSVP for Vyapti's 2nd Birthday Party (Dec 9 @ Hatha Coco Nest):\n\n`;
   waText += `*Family:* ${rsvp.guestName}\n`;
   waText += `*Status:* ${rsvp.attendance === 'Yes' ? 'Attending with joy! 🎉' : 'Regretfully cannot attend 💛'}\n`;
