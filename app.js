@@ -1,49 +1,25 @@
 /**
  * Vyapti Ahalawat's 2nd Birthday - "TWO WILD" Safari RSVP Application
- * Features:
- * - Web Audio API synthesizer (Animals, Balloon Pop, Party Popper)
- * - Poppable Floating Balloons System
- * - Clickable Hero CTA & Mascot Soundboard
- * - Photo Spotlight with Local/Mobile Upload
- * - Public Wishes Wall vs Private PIN-Protected Admin View
- * - Cloud Data Sync (Google Sheets & WhatsApp)
+ * Fully client-side + Google Sheets Cloud Webhook Integration
  */
 
-/* ========================================================
-   CONFIG & STATE
-   ======================================================== */
 const CONFIG = {
   TARGET_DATE_ISO: '2026-12-09T17:00:00+05:30',
-  DEFAULT_ADMIN_PIN: '2026',
-  LOCAL_STORAGE_RSVP_KEY: 'vyapti_birthday_rsvps_v2',
-  LOCAL_STORAGE_PHOTO_KEY: 'vyapti_custom_photo_v2',
-  LOCAL_STORAGE_SOUND_KEY: 'vyapti_sound_enabled_v2',
-  // OPTIONAL: Paste your deployed Google Apps Script Web App URL below
-  // to sync RSVPs automatically to your private Google Sheet!
+  ADMIN_PIN: '2026',
+  LOCAL_STORAGE_RSVP_KEY: 'vyapti_birthday_rsvps_v3',
+  LOCAL_STORAGE_SOUND_KEY: 'vyapti_sound_enabled_v3',
+  PRIMARY_PHONE: '919557046638',
+  SECONDARY_PHONE: '919096898002',
+  // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL HERE:
+  // e.g. 'https://script.google.com/macros/s/AKfycbx.../exec'
   GOOGLE_SHEETS_WEB_APP_URL: '' 
 };
 
 let soundEnabled = true;
 let audioCtx = null;
 
-// Initial starter wishes for the public guestbook wall
-const INITIAL_PUBLIC_WISHES = [
-  {
-    author: 'Dada & Dadi',
-    wish: 'Happy 2nd Birthday to our dearest Vyapti! May our sweet chatterbox always keep the home filled with laughter and blessings! 🌸💕',
-    date: 'Nov 18, 2026'
-  },
-  {
-    author: 'Nana & Nani',
-    wish: 'Lots of love, chocolates, and warm hugs for our naughty little princess Vyapti on turning two! 🎂👑',
-    date: 'Nov 17, 2026'
-  },
-  {
-    author: 'Chacha & Chachi',
-    wish: 'Happy 2nd Birthday Vyapti! Can’t wait to run around and play with you at the party! 🦁🎈',
-    date: 'Nov 16, 2026'
-  }
-];
+// Empty starter wishes so guestbook starts completely clean for real guests
+const INITIAL_PUBLIC_WISHES = [];
 
 document.addEventListener('DOMContentLoaded', () => {
   initSoundToggle();
@@ -51,7 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initAnimalSoundboard();
   initPoppableBalloons();
   initPartyPopper();
-  initPhotoUpload();
   initFormInteractions();
   initPublicWishesWall();
   initAdminDashboard();
@@ -60,7 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ========================================================
    1. WEB AUDIO API SYNTHESIZER
-   Zero external audio files needed! Works reliably on mobile Safari & Chrome.
    ======================================================== */
 function getAudioContext() {
   if (!audioCtx) {
@@ -103,7 +77,6 @@ function initSoundToggle() {
   });
 }
 
-// Synthesize Balloon Pop Sound (Burst + Sudden Decay)
 function playBalloonPopSound() {
   if (!soundEnabled) return;
   const ctx = getAudioContext();
@@ -111,8 +84,8 @@ function playBalloonPopSound() {
 
   const now = ctx.currentTime;
   
-  // 1. Noise burst for the rubber tear
-  const bufferSize = ctx.sampleRate * 0.06; // 60ms
+  // Noise burst for rubber rupture
+  const bufferSize = ctx.sampleRate * 0.06;
   const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const output = buffer.getChannelData(0);
   for (let i = 0; i < bufferSize; i++) {
@@ -137,7 +110,7 @@ function playBalloonPopSound() {
 
   whiteNoise.start(now);
 
-  // 2. Low-frequency punch for the air release thump
+  // Low frequency air punch
   const osc = ctx.createOscillator();
   const oscGain = ctx.createGain();
   osc.type = 'triangle';
@@ -154,7 +127,6 @@ function playBalloonPopSound() {
   osc.stop(now + 0.08);
 }
 
-// Synthesize Party Horn / Fanfare Chime
 function playPartyHornSound() {
   if (!soundEnabled) return;
   const ctx = getAudioContext();
@@ -182,7 +154,6 @@ function playPartyHornSound() {
   });
 }
 
-// Synthesize Distinct Animal Sounds
 function playAnimalSound(animal) {
   if (!soundEnabled) return;
   const ctx = getAudioContext();
@@ -192,13 +163,12 @@ function playAnimalSound(animal) {
 
   switch (animal) {
     case 'elephant': {
-      // Elephant trumpet: Brass harmonic sweep with rapid vibrato
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       const lfo = ctx.createOscillator();
       const lfoGain = ctx.createGain();
 
-      lfo.frequency.setValueAtTime(16, now); // vibrato
+      lfo.frequency.setValueAtTime(16, now);
       lfoGain.gain.setValueAtTime(25, now);
       lfo.connect(osc.frequency);
 
@@ -222,7 +192,6 @@ function playAnimalSound(animal) {
     }
 
     case 'monkey': {
-      // Monkey chatter: 3 rapid staccato chirps
       for (let i = 0; i < 3; i++) {
         const time = now + i * 0.12;
         const osc = ctx.createOscillator();
@@ -246,7 +215,6 @@ function playAnimalSound(animal) {
     }
 
     case 'cat': {
-      // Playful kitten meow: Gentle frequency glide up and down
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
 
@@ -268,7 +236,6 @@ function playAnimalSound(animal) {
     }
 
     case 'dolphin': {
-      // Dolphin high-pitch chirps & water clicks
       for (let i = 0; i < 4; i++) {
         const time = now + i * 0.08;
         const osc = ctx.createOscillator();
@@ -291,7 +258,6 @@ function playAnimalSound(animal) {
     }
 
     case 'pig': {
-      // Pig snort / oink: Double low resonant grunt
       for (let i = 0; i < 2; i++) {
         const time = now + i * 0.14;
         const osc = ctx.createOscillator();
@@ -314,7 +280,6 @@ function playAnimalSound(animal) {
     }
 
     case 'bear': {
-      // Friendly bear rumble: Low resonant vibrato growl
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       const lfo = ctx.createOscillator();
@@ -360,18 +325,13 @@ function initAnimalSoundboard() {
   mascots.forEach(avatar => {
     avatar.addEventListener('click', () => {
       const animal = avatar.getAttribute('data-animal');
-      
-      // Play sound
       playAnimalSound(animal);
 
-      // Animation & UI bounce
       avatar.classList.add('bouncing');
       setTimeout(() => avatar.classList.remove('bouncing'), 550);
 
-      // Mini confetti
       triggerConfetti(25);
 
-      // Temporary speech label
       const label = document.getElementById(`label-${animal}`);
       if (label && speechBubbles[animal]) {
         const originalText = label.textContent;
@@ -393,7 +353,6 @@ function initAnimalSoundboard() {
    ======================================================== */
 function initPoppableBalloons() {
   const container = document.getElementById('balloonContainer');
-  const spawnBtn = document.getElementById('spawnBalloonsBtn');
   if (!container) return;
 
   const colors = [
@@ -404,15 +363,12 @@ function initPoppableBalloons() {
     const balloon = document.createElement('div');
     balloon.className = 'floating-balloon';
     
-    // Random horizontal position (5% to 92%)
     const leftPercent = Math.random() * 85 + 5;
     balloon.style.left = `${leftPercent}%`;
 
-    // Random duration (9s to 16s)
     const duration = Math.random() * 7 + 9;
     balloon.style.animationDuration = `${duration}s`;
 
-    // Pick color
     const color = colors[Math.floor(Math.random() * colors.length)];
 
     balloon.innerHTML = `
@@ -422,7 +378,6 @@ function initPoppableBalloons() {
       </div>
     `;
 
-    // Tap to POP!
     function popBalloon(e) {
       e.stopPropagation();
       playBalloonPopSound();
@@ -439,7 +394,6 @@ function initPoppableBalloons() {
     balloon.addEventListener('click', popBalloon);
     balloon.addEventListener('touchstart', popBalloon, { passive: true });
 
-    // Clean up when animation ends
     balloon.addEventListener('animationend', () => {
       if (balloon.parentNode) {
         balloon.parentNode.removeChild(balloon);
@@ -449,21 +403,13 @@ function initPoppableBalloons() {
     container.appendChild(balloon);
   }
 
-  // Initial wave of balloons
+  // Initial wave
   for (let i = 0; i < 4; i++) {
     setTimeout(createBalloon, i * 1600);
   }
 
-  // Continual gentle spawning every 4.5 seconds
-  setInterval(createBalloon, 4500);
-
-  // Manual spawn button
-  spawnBtn?.addEventListener('click', () => {
-    playPartyHornSound();
-    for (let i = 0; i < 5; i++) {
-      setTimeout(createBalloon, i * 250);
-    }
-  });
+  // Continual gentle drift
+  setInterval(createBalloon, 4200);
 }
 
 /* ========================================================
@@ -484,48 +430,7 @@ function initPartyPopper() {
 }
 
 /* ========================================================
-   5. PHOTO UPLOAD & PREVIEW
-   Allows parents to select Vyapti's photo from mobile/laptop.
-   ======================================================== */
-function initPhotoUpload() {
-  const fileInput = document.getElementById('photoUploadInput');
-  const imgElement = document.getElementById('vyaptiPhotoImg');
-
-  // Load custom photo if saved in localStorage
-  const savedPhoto = localStorage.getItem(CONFIG.LOCAL_STORAGE_PHOTO_KEY);
-  if (savedPhoto && imgElement) {
-    imgElement.src = savedPhoto;
-  }
-
-  fileInput?.addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (!file.type.startsWith('image/')) {
-      alert('Please select an image file (PNG, JPG, etc.)');
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const base64Data = event.target?.result;
-      if (base64Data && imgElement) {
-        imgElement.src = base64Data;
-        try {
-          localStorage.setItem(CONFIG.LOCAL_STORAGE_PHOTO_KEY, base64Data);
-          triggerConfetti(40);
-        } catch (err) {
-          console.warn('Image too large for localStorage, showing in current session:', err);
-        }
-      }
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-/* ========================================================
-   6. LIVE COUNTDOWN TIMER
-   Target: Wednesday, December 9, 2026 @ 5:00 PM IST
+   5. LIVE COUNTDOWN TIMER
    ======================================================== */
 function initCountdown() {
   const daysEl = document.getElementById('days');
@@ -565,7 +470,7 @@ function initCountdown() {
 }
 
 /* ========================================================
-   7. INTERACTIVE RSVP FORM
+   6. INTERACTIVE RSVP FORM
    ======================================================== */
 function initFormInteractions() {
   const form = document.getElementById('rsvpForm');
@@ -655,18 +560,13 @@ function initFormInteractions() {
       guestPhone,
       kidsCount,
       adultsCount,
-      menu: 'Pure Vegetarian',
       wish,
       timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })
     };
 
-    // Save locally
     saveRsvp(rsvpData);
-
-    // Sync to Cloud (Google Sheets if URL provided)
     syncToCloud(rsvpData);
 
-    // If there is a wish, add it to public guestbook
     if (wish) {
       addPublicWish({
         author: guestName,
@@ -709,7 +609,7 @@ function displaySuccess(rsvp) {
       <div><strong>Guest / Family:</strong> ${escapeHtml(rsvp.guestName)}</div>
       <div><strong>Status:</strong> Attending with Joy! 🎉</div>
       <div><strong>Party Count:</strong> ${rsvp.adultsCount} Adult(s) + ${rsvp.kidsCount} Kid(s)</div>
-      <div><strong>Menu:</strong> 100% Pure Vegetarian Feast 🌱</div>
+      <div><strong>Venue:</strong> Party Hall, Hatha Coco Nest, Yamalur</div>
       ${rsvp.wish ? `<div><strong>Your Wish for Vyapti:</strong> <em>"${escapeHtml(rsvp.wish)}"</em></div>` : ''}
     `;
   } else {
@@ -721,14 +621,13 @@ function displaySuccess(rsvp) {
     `;
   }
 
-  // Pre-fill WhatsApp confirmation message for parents
-  let waText = `Hi! Here is our RSVP for Vyapti Ahalawat's 2nd Birthday Party (Two Wild Safari! 🌿):\n\n`;
+  // Pre-fill WhatsApp confirmation message for parents (sends to Prashant's WhatsApp)
+  let waText = `Hi Anshu & Prashant! Here is our RSVP for Vyapti's 2nd Birthday Party (Dec 9 @ Hatha Coco Nest):\n\n`;
   waText += `*Family:* ${rsvp.guestName}\n`;
   waText += `*Status:* ${rsvp.attendance === 'Yes' ? 'Attending with joy! 🎉' : 'Regretfully cannot attend 💛'}\n`;
   if (rsvp.attendance === 'Yes') {
     waText += `*Adults:* ${rsvp.adultsCount}\n`;
     waText += `*Kids:* ${rsvp.kidsCount}\n`;
-    waText += `*Food:* Pure Vegetarian Feast 🌱\n`;
   }
   if (rsvp.wish) {
     waText += `*Wish for Vyapti:* "${rsvp.wish}"\n`;
@@ -737,20 +636,19 @@ function displaySuccess(rsvp) {
 
   whatsappShareBtn.onclick = () => {
     const encoded = encodeURIComponent(waText);
-    window.open(`https://api.whatsapp.com/send?text=${encoded}`, '_blank');
+    window.open(`https://api.whatsapp.com/send?phone=${CONFIG.PRIMARY_PHONE}&text=${encoded}`, '_blank');
   };
 }
 
 /* ========================================================
-   8. PUBLIC BIRTHDAY WISHES WALL
+   7. PUBLIC BIRTHDAY WISHES WALL
    ======================================================== */
 function initPublicWishesWall() {
   const wishesGrid = document.getElementById('wishesGrid');
   if (!wishesGrid) return;
 
-  // Combine initial wishes + any wishes submitted in stored RSVPs
   const storedRsvps = getStoredRsvps();
-  const allWishes = [...INITIAL_PUBLIC_WISHES];
+  const allWishes = [];
 
   storedRsvps.forEach(r => {
     if (r.wish && r.wish.trim()) {
@@ -768,6 +666,16 @@ function initPublicWishesWall() {
 function renderWishesGrid(wishes) {
   const wishesGrid = document.getElementById('wishesGrid');
   if (!wishesGrid) return;
+
+  if (wishes.length === 0) {
+    wishesGrid.innerHTML = `
+      <div class="empty-wishes-placeholder">
+        <span class="empty-icon">✍️</span>
+        <p>No wishes posted yet — be the first to send a warm wish for Vyapti in the RSVP form above! 💌</p>
+      </div>
+    `;
+    return;
+  }
 
   const icons = ['🌸', '✨', '🎈', '🦁', '👑', '💖', '🍭', '⭐'];
 
@@ -789,6 +697,11 @@ function addPublicWish(newWish) {
   const wishesGrid = document.getElementById('wishesGrid');
   if (!wishesGrid) return;
 
+  const emptyNotice = document.querySelector('.empty-wishes-placeholder');
+  if (emptyNotice) {
+    emptyNotice.remove();
+  }
+
   const cardHtml = `
     <div class="wish-card" style="animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);">
       <div class="wish-card-header">
@@ -806,7 +719,7 @@ function addPublicWish(newWish) {
 }
 
 /* ========================================================
-   9. PRIVATE ORGANIZER ADMIN DASHBOARD (PIN PROTECTED)
+   8. PRIVATE ORGANIZER ADMIN DASHBOARD (PIN PROTECTED)
    ======================================================== */
 function initAdminDashboard() {
   const toggleBtn = document.getElementById('toggleDashboardBtn');
@@ -819,8 +732,6 @@ function initAdminDashboard() {
   const lockBtn = document.getElementById('lockDashboardBtn');
   const exportBtn = document.getElementById('exportCsvBtn');
   const clearBtn = document.getElementById('clearAllRsvpsBtn');
-
-  let isUnlocked = false;
 
   toggleBtn?.addEventListener('click', () => {
     const isHidden = dashboard.classList.contains('hidden');
@@ -835,8 +746,7 @@ function initAdminDashboard() {
 
   function unlockAdmin() {
     const enteredPin = (pinInput?.value || '').trim();
-    if (enteredPin === CONFIG.DEFAULT_ADMIN_PIN) {
-      isUnlocked = true;
+    if (enteredPin === CONFIG.ADMIN_PIN) {
       pinGate.classList.add('hidden');
       privateContent.classList.remove('hidden');
       pinErrorMsg.classList.add('hidden');
@@ -855,7 +765,6 @@ function initAdminDashboard() {
   });
 
   lockBtn?.addEventListener('click', () => {
-    isUnlocked = false;
     privateContent.classList.add('hidden');
     pinGate.classList.remove('hidden');
     if (pinInput) pinInput.value = '';
@@ -867,6 +776,7 @@ function initAdminDashboard() {
     if (confirm('Are you sure you want to clear cached RSVPs from this browser?')) {
       localStorage.removeItem(CONFIG.LOCAL_STORAGE_RSVP_KEY);
       renderAdminTable();
+      renderWishesGrid([]);
     }
   });
 
@@ -934,14 +844,13 @@ function exportToCsv() {
     return;
   }
 
-  const headers = ['Family Name', 'Phone', 'Attendance', 'Kids Count', 'Adults Count', 'Menu', 'Wish', 'Submission Time'];
+  const headers = ['Family Name', 'Phone', 'Attendance', 'Kids Count', 'Adults Count', 'Wish', 'Submission Time'];
   const rows = rsvps.map(r => [
     `"${(r.guestName || '').replace(/"/g, '""')}"`,
     `"${(r.guestPhone || '').replace(/"/g, '""')}"`,
     `"${r.attendance || ''}"`,
     r.kidsCount || 0,
     r.adultsCount || 0,
-    `"Pure Vegetarian"`,
     `"${(r.wish || '').replace(/"/g, '""')}"`,
     `"${r.timestamp || ''}"`
   ]);
@@ -957,7 +866,7 @@ function exportToCsv() {
 }
 
 /* ========================================================
-   10. LOCAL STORAGE & CLOUD SYNC
+   9. LOCAL STORAGE & CLOUD WEBHOOK SYNC
    ======================================================== */
 function getStoredRsvps() {
   try {
@@ -982,7 +891,7 @@ function saveRsvp(rsvp) {
 
 function syncToCloud(rsvpData) {
   if (!CONFIG.GOOGLE_SHEETS_WEB_APP_URL) {
-    // No endpoint specified yet; data remains safely cached locally + ready for WhatsApp send
+    console.log('No Google Sheets Web App URL provided; RSVP is safely cached locally and in WhatsApp message.');
     return;
   }
 
@@ -993,7 +902,7 @@ function syncToCloud(rsvpData) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(rsvpData)
     }).then(() => {
-      console.log('Successfully posted RSVP to Google Sheets cloud!');
+      console.log('Successfully posted RSVP to Google Sheet webhook!');
     }).catch(err => {
       console.warn('Cloud sync error:', err);
     });
@@ -1003,15 +912,15 @@ function syncToCloud(rsvpData) {
 }
 
 /* ========================================================
-   11. GOOGLE CALENDAR LINK
+   10. GOOGLE CALENDAR LINK
    ======================================================== */
 function initCalendarLink() {
   const calBtn = document.getElementById('addToCalendarBtn');
   if (!calBtn) return;
 
   const eventTitle = encodeURIComponent("🎂 Vyapti Ahalawat's 2nd Birthday Party - TWO WILD!");
-  const eventDetails = encodeURIComponent("Celebrate Vyapti Ahalawat's 2nd Birthday!\n\nTheme: Two Wild Jungle Safari 🌿\nDress Code: Safari / Jungle Chic\nCake Cutting: 6:45 PM\nMenu: 100% Pure Vegetarian Feast\nDinner & Fun Games!");
-  const eventLocation = encodeURIComponent("Apartment Clubhouse / Party Lawn");
+  const eventDetails = encodeURIComponent("Celebrate Vyapti Ahalawat's 2nd Birthday!\n\nTheme: Two Wild Jungle Safari 🌿\nDress Code: Safari / Jungle Chic\nCake Cutting: 6:45 PM\nHosted by Anshu & Prashant (A-307)");
+  const eventLocation = encodeURIComponent("Party Hall, Hatha Coco Nest, Kempapura Main Road, Yamalur, Bangalore - 560037");
   const startTime = "20261209T113000Z";
   const endTime = "20261209T150000Z";
 
@@ -1021,7 +930,7 @@ function initCalendarLink() {
 }
 
 /* ========================================================
-   12. LIGHTWEIGHT CANVAS CONFETTI
+   11. LIGHTWEIGHT CANVAS CONFETTI
    ======================================================== */
 function triggerConfetti(particleCount = 80) {
   const canvas = document.getElementById('confettiCanvas');

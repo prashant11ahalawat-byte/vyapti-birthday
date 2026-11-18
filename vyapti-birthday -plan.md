@@ -5,10 +5,12 @@
 * **Turning:** 2 Years Old
 * **Date:** Wednesday, December 9, 2026
 * **Time:** 5:00 PM – 8:30 PM (Cake Cutting @ 6:45 PM)
-* **Venue:** [Apartment Clubhouse / Party Lawn / Home]
+* **Venue:** Party Hall, Hatha Coco Nest, Kempapura Main Road, Yamalur, Bangalore, Karnataka - 560037
+* **Host Address:** Anshu & Prashant, A-307, Hatha Coco Nest, Kempapura Main Road, Yamalur, Bangalore - 560037
+* **Contact Numbers:** 9557046638 (Prashant) / 9096898002 (Anshu)
 * **Theme:** "Two Wild" Jungle Safari (Our Naughty Little Chatterbox Turning Two! 🦁🌿)
 * **Catering:** 100% Pure Vegetarian Feast 🌱
-* **Total Budget:** ₹[Insert Budget]
+* **Live RSVP Website:** https://prashant11ahalawat-byte.github.io/vyapti-birthday/
 
 ---
 
