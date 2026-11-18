@@ -456,7 +456,12 @@ function createRoamingAnimal(stage, config) {
   el.className = `roaming-animal roaming-${config.type}`;
   el.setAttribute('data-animal', config.type);
   el.setAttribute('title', `Tap ${config.type} to hear sound!`);
-  el.innerHTML = `<div class="animal-sprite">${ANIMAL_SVGS[config.type] || ''}</div>`;
+  // Three-layer architecture:
+  // Layer 1: el -> handles screen translation (x, y) & speech bubble anchor (NEVER flipped)
+  // Layer 2: animal-facing -> handles scaleX(dir) horizontal turnaround
+  // Layer 3: animal-sprite -> handles CSS keyframe walk cycles / swings / tap reactions
+  el.innerHTML = `<div class="animal-facing"><div class="animal-sprite">${ANIMAL_SVGS[config.type] || ''}</div></div>`;
+  const facingEl = el.querySelector('.animal-facing');
 
   stage.appendChild(el);
 
@@ -485,7 +490,11 @@ function createRoamingAnimal(stage, config) {
   calcY();
 
   function updateTransform() {
-    el.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${dir})`;
+    // el is ONLY translated, NEVER flipped with scaleX so speech bubbles stay un-mirrored
+    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    if (facingEl) {
+      facingEl.style.transform = `scaleX(${dir})`;
+    }
   }
 
   function handleResize() {

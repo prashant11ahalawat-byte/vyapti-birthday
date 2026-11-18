@@ -9,18 +9,20 @@
   --jungle-leaf: #40916c;
   --jungle-accent: #52b788;
   --jungle-light: #d8f3dc;
-  --safari-cream: #fffbeb;
-  --safari-sand: #fef3c7;
-  --safari-gold: #f59e0b;
-  --safari-orange: #ea580c;
-  --sun-yellow: #facc15;
+  --safari-cream: #fefae0;
+  --safari-sand: #faedcd;
+  --safari-gold: #f4a261;
+  --safari-orange: #e76f51;
+  --sun-yellow: #ffb703;
+  --berry-pink: #ff70a6;
+  --sky-blue: #3a86ff;
   --water-blue: #0284c7;
   --water-light: #38bdf8;
   --white: #ffffff;
-  --dark-text: #1e293b;
-  --gray-subtext: #475569;
-  --gray-border: #e2e8f0;
-  --card-bg: rgba(255, 255, 255, 0.96);
+  --dark-text: #212529;
+  --gray-subtext: #495057;
+  --gray-border: #e9ecef;
+  --card-bg: #ffffff;
   
   --font-heading: 'Fredoka', cursive, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -33,6 +35,7 @@
   --shadow-sm: 0 4px 12px rgba(45, 106, 79, 0.08);
   --shadow-md: 0 8px 24px rgba(45, 106, 79, 0.12);
   --shadow-lg: 0 16px 36px rgba(45, 106, 79, 0.16);
+  --shadow-float: 0 12px 28px rgba(0, 0, 0, 0.1);
 }
 
 *, *::before, *::after {
@@ -51,7 +54,12 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--dark-text);
-  background-color: #fef08a;
+  background-color: var(--safari-cream);
+  background-image: 
+    radial-gradient(#d8f3dc 1.5px, transparent 1.5px),
+    radial-gradient(#faedcd 1.5px, var(--safari-cream) 1.5px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
@@ -69,31 +77,31 @@ body {
   overflow: hidden;
 }
 
-/* Warm Safari Sky */
+/* Warm, Gentle Safari Sky Gradient */
 .safari-sky {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 60vh;
-  background: linear-gradient(180deg, #fdba74 0%, #fde047 35%, #fef08a 70%, #dcfce7 100%);
+  height: 48vh;
+  background: linear-gradient(180deg, rgba(250, 237, 205, 0.5) 0%, rgba(254, 250, 224, 0.2) 65%, transparent 100%);
 }
 
 .safari-sun {
   position: absolute;
   top: 24px;
   right: 12%;
-  width: 90px;
-  height: 90px;
+  width: 85px;
+  height: 85px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fef08a 20%, #f59e0b 80%, #ea580c 100%);
-  box-shadow: 0 0 45px rgba(245, 158, 11, 0.55);
+  background: radial-gradient(circle, #fefae0 25%, #f4a261 80%, #e76f51 100%);
+  box-shadow: 0 0 35px rgba(244, 162, 97, 0.35);
   animation: sunGlow 4s infinite alternate ease-in-out;
 }
 
 @keyframes sunGlow {
-  0% { transform: scale(1); filter: drop-shadow(0 0 20px #f59e0b); }
-  100% { transform: scale(1.08); filter: drop-shadow(0 0 35px #ea580c); }
+  0% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(244, 162, 97, 0.4)); }
+  100% { transform: scale(1.05); filter: drop-shadow(0 0 25px rgba(231, 111, 81, 0.45)); }
 }
 
 /* Drifting Safari Clouds */
@@ -406,6 +414,17 @@ body {
   .roaming-dolphin svg { width: 95px; height: 56px; }
 }
 
+/* Animal Facing Orientation (Flips only the animal SVG, never mirroring the speech bubble) */
+.animal-facing {
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.roaming-monkey .animal-facing {
+  transform-origin: 50% 0%;
+}
+
 /* Animal Sprite Inner Wrapper for Smooth Multi-Layer Animation */
 .animal-sprite {
   display: block;
@@ -517,9 +536,11 @@ body {
 
 .animal-sound-bubble {
   position: absolute;
-  top: -36px;
+  top: -38px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) !important;
+  direction: ltr !important;
+  unicode-bidi: isolate;
   background: var(--sun-yellow);
   color: var(--jungle-dark);
   font-family: var(--font-heading);
@@ -531,7 +552,7 @@ body {
   white-space: nowrap;
   pointer-events: none;
   animation: bubblePopFade 1.6s forwards;
-  z-index: 50;
+  z-index: 70;
 }
 
 @keyframes bubblePopFade {
@@ -542,36 +563,39 @@ body {
 }
 
 /* ========================================================
-   3. FLOATING POPPABLE BALLOONS
+   3. FLOATING POPPABLE BALLOONS (MOBILE-FRIENDLY FOREGROUND)
    ======================================================== */
 .balloon-container {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 20;
+  z-index: 60; /* Floats in foreground directly over cards & text */
   overflow: hidden;
 }
 
 .floating-balloon {
   position: absolute;
-  pointer-events: auto;
-  cursor: pointer;
+  pointer-events: none; /* Transparent area around string passes clicks through */
   user-select: none;
+  touch-action: manipulation;
   transform-origin: bottom center;
   animation: floatUpward 14s linear forwards;
   transition: transform 0.15s;
 }
 
 .floating-balloon:hover {
-  transform: scale(1.18);
+  transform: scale(1.15);
 }
 
 .balloon-body {
+  pointer-events: auto; /* Only the balloon itself intercepts taps/clicks to pop */
+  cursor: pointer;
   width: 52px;
   height: 64px;
   border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
   position: relative;
-  box-shadow: inset -4px -4px 8px rgba(0,0,0,0.18), 0 6px 12px rgba(0,0,0,0.15);
+  box-shadow: inset -4px -4px 8px rgba(0,0,0,0.18), 0 8px 16px rgba(0,0,0,0.2);
+  touch-action: manipulation;
 }
 
 .balloon-body::after {
