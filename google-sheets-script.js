@@ -42,13 +42,15 @@
  * Done! Every RSVP will now instantly create a new row in your personal Google Sheet!
  */
 
+var ORGANIZER_PIN = '2026';
+
 function doPost(e) {
   try {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
     var data = JSON.parse(e.postData.contents);
     
     sheet.appendRow([
-      data.timestamp || new Date().toLocaleString(),
+      data.timestamp || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
       data.guestName || '',
       data.guestPhone || '',
       data.attendance || '',
@@ -69,7 +71,63 @@ function doPost(e) {
 }
 
 function doGet(e) {
-  return ContentService
-    .createTextOutput("Vyapti 2nd Birthday RSVP Webhook is Active!")
-    .setMimeType(ContentService.MimeType.TEXT);
+  try {
+    var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : '';
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var rows = sheet.getDataRange().getValues();
+    
+    // Public Birthday Wishes only (no phone numbers or headcounts exposed)
+    if (action === 'wishes') {
+      var wishes = [];
+      for (var i = rows.length - 1; i >= 1; i--) {
+        var row = rows[i];
+        var wishText = row[6] ? String(row[6]).trim() : '';
+        if (wishText) {
+          wishes.push({
+            author: String(row[1] || 'Safari Friend'),
+            wish: wishText,
+            date: String(row[0] || '')
+          });
+        }
+      }
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "success", wishes: wishes }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    
+    // Private Organizer Admin data (requires matching PIN)
+    if (action === 'admin') {
+      var pin = (e && e.parameter && e.parameter.pin) ? String(e.parameter.pin) : '';
+      if (pin !== ORGANIZER_PIN) {
+        return ContentService
+          .createTextOutput(JSON.stringify({ status: "error", message: "Unauthorized" }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+      var rsvps = [];
+      for (var j = rows.length - 1; j >= 1; j--) {
+        var r = rows[j];
+        if (!r[1] && !r[3]) continue;
+        rsvps.push({
+          timestamp: String(r[0] || ''),
+          guestName: String(r[1] || ''),
+          guestPhone: String(r[2] || ''),
+          attendance: String(r[3] || ''),
+          kidsCount: Number(r[4] || 0),
+          adultsCount: Number(r[5] || 0),
+          wish: String(r[6] || '')
+        });
+      }
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "success", rsvps: rsvps }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService
+      .createTextOutput("Vyapti 2nd Birthday RSVP Webhook is Active!")
+      .setMimeType(ContentService.MimeType.TEXT);
+  } catch (error) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
 }

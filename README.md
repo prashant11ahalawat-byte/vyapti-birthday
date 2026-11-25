@@ -6,26 +6,23 @@ A colorful, interactive, mobile-friendly digital RSVP website for Vyapti Ahalawa
 
 1. **Identity & Copy Updates:**
    - Exclusively dedicated to **Vyapti Ahalawat**.
-   - Custom playful theme: *"Our Naughty Little Chatterbox is Turning Two!"*
-   - Interactive Photo Spotlight frame with 1-click photo upload directly from mobile/laptop.
+   - Custom playful theme blended with **Jungle Safari & PVR Play House** accents: *"Our Naughty Little Chatterbox is Turning Two!"*
+   - Cropped birthday star portrait of Vyapti inside a jungle-and-playhouse framed spotlight.
 
 2. **Interactive Animations & Real Sound Effects (Web Audio API):**
    - **Clickable Hero CTA:** *"Join The Safari Expedition"* smoothly scrolls directly to the RSVP form.
-   - **Animal Soundboard (6 Animals):** Tap Milo the Monkey 🐵, Ellie the Elephant 🐘, Leo the Jungle Cat 🐆, Pip the Dolphin 🐬, Penny the Pig 🐷, or Barnaby the Bear 🐻 to hear their unique synthesized sounds and watch them bounce!
-   - **Poppable Floating Balloons:** Colorful balloons float up the screen. Tap/click any balloon to pop it with real rubber pop sounds and confetti!
-   - **Party Popper Button:** Tap anytime to blast confetti and celebratory fanfare horns.
-   - **Sound Toggle:** Floating mute/unmute button.
+   - **Full-Body Roaming & Habitat Animals + Playhouse Slide:** Tap Milo the Monkey swinging on the top vines 🐵, Pip the Dolphin splashing in the Safari Lagoon 🐬, Ellie the Elephant 🐘, Leo the Jungle Cat 🐆, Penny the Pig 🐷, Barnaby the Bear 🐻, or the PVR Play House Rainbow Slide 🛝 to hear synthesized sound effects and trigger localized confetti!
+   - **Foreground Poppable Balloons:** Colorful balloons drift in front of the cards so guests can tap any balloon on mobile or desktop to pop it right in place with confetti!
+   - **Party Popper & Sound Toggle:** Quick top-right controls to blast party confetti/fanfare or mute sound.
 
 3. **Cleaned Up RSVP Form:**
-   - 100% Pure Vegetarian menu note (no complicated diet radio buttons).
-   - Removed all helper subtexts ("for return gifts & game spots", etc.).
-   - Completely removed return gift boxes.
-   - Stepper counters for kids and adults.
+   - Fixed **100% Pure Vegetarian Menu** note cleanly highlighted in the RSVP header.
+   - Clean stepper counters for kids and adults without extra subtext clutter.
    - Chatterbox-themed quick wishes + custom blessing box.
 
-4. **Public Guestbook vs Private Admin Split:**
-   - **Public Birthday Wishes Wall:** Everyone can read the loving blessings and wishes left for Vyapti!
-   - **Private Organizer View (PIN Protected):** Headcounts, guest contact numbers, and CSV export are locked behind a PIN (`2026` by default) so private guest details remain safe.
+4. **Public Guestbook vs Private Admin Split (Two-Way Google Sheets Sync):**
+   - **Public Birthday Wishes Wall:** Loads everyone's wishes cleanly across phones once your Google Apps Script URL is connected in `CONFIG.GOOGLE_SHEETS_WEB_APP_URL`.
+   - **Private Organizer View (PIN Protected):** Headcounts, guest contact numbers, live cloud sync status, and CSV export stay locked behind the Organizer PIN.
 
 5. **Cloud Sync (Google Sheets & WhatsApp):**
    - Includes `google-sheets-script.js` for free, 2-minute setup to stream all RSVPs straight into your personal Google Sheet!

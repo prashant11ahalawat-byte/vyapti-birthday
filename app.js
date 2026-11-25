@@ -30,12 +30,14 @@ document.addEventListener('DOMContentLoaded', () => {
   initCountdown();
   initFullBodyRoamingAnimals();
   initDolphinLagoonInteraction();
+  initPlayhouseSlideInteraction();
   initPoppableBalloons();
   initPartyPopper();
   initFormInteractions();
   initPublicWishesWall();
   initAdminDashboard();
   initCalendarLink();
+  updateCloudStatusBanner();
 });
 
 /* ========================================================
@@ -308,6 +310,27 @@ function playAnimalSound(animal) {
       osc.stop(now + 0.45);
       break;
     }
+
+    case 'slide': {
+      // Cheerful PVR Play House slide whistle "Wheee!"
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(580, now);
+      osc.frequency.exponentialRampToValueAtTime(1280, now + 0.16);
+      osc.frequency.exponentialRampToValueAtTime(420, now + 0.48);
+
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.linearRampToValueAtTime(0.32, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.52);
+      break;
+    }
   }
 }
 
@@ -429,8 +452,49 @@ const SOUND_BUBBLES = {
   bear: '🐻 Friendly Bear Hug!',
   pig: '🐷 Oink oink-snort!',
   monkey: '🐵 Ooh-ooh-aah!',
-  dolphin: '🐬 Splash & Chitter!'
+  dolphin: '🐬 Splash & Chitter!',
+  slide: '🛝 Wheee! Slide Time!'
 };
+
+/** Bind accessible click and Enter/Space keyboard activation onto an interactive actor. */
+function bindAccessibleActivation(el, handler) {
+  el.addEventListener('click', handler);
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handler(e);
+    }
+  });
+}
+
+/** Play reaction jump, sound, speech bubble, and coordinate-targeted confetti on any habitat actor. */
+function triggerActorReaction({ el, soundType, event, durationMs = 1500, onFinish }) {
+  el.classList.add('reacting');
+  playAnimalSound(soundType);
+
+  const rect = el.getBoundingClientRect();
+  const originX = (event && typeof event.clientX === 'number' && event.clientX > 0)
+    ? event.clientX
+    : rect.left + rect.width / 2;
+  const originY = (event && typeof event.clientY === 'number' && event.clientY > 0)
+    ? event.clientY
+    : rect.top + rect.height / 2;
+  triggerConfetti(34, originX, originY);
+
+  const bubble = document.createElement('div');
+  bubble.className = 'animal-sound-bubble';
+  bubble.textContent = SOUND_BUBBLES[soundType] || '🎉 Yay!';
+  el.appendChild(bubble);
+
+  setTimeout(() => {
+    if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
+  }, 1600);
+
+  setTimeout(() => {
+    el.classList.remove('reacting');
+    if (typeof onFinish === 'function') onFinish();
+  }, durationMs);
+}
 
 function initFullBodyRoamingAnimals() {
   const stage = document.getElementById('safariRoamingStage');
@@ -440,10 +504,10 @@ function initFullBodyRoamingAnimals() {
     // Monkey climbing & swinging across the top tree canopy
     { type: 'monkey',   habitat: 'canopy', speed: 1.5, direction: 1,  startXPercent: 12 },
     // Land animals roaming along the bottom grassy savanna bank
-    { type: 'elephant', habitat: 'ground', bottomOffset: 38, speed: 0.85, direction: 1,  startXPercent: 8 },
-    { type: 'bear',     habitat: 'ground', bottomOffset: 62, speed: 0.95, direction: -1, startXPercent: 78 },
-    { type: 'cat',      habitat: 'ground', bottomOffset: 82, speed: 1.35, direction: 1,  startXPercent: 35 },
-    { type: 'pig',      habitat: 'ground', bottomOffset: 48, speed: 1.45, direction: -1, startXPercent: 62 }
+    { type: 'elephant', habitat: 'ground', bottomOffset: 24, speed: 0.85, direction: 1,  startXPercent: 8 },
+    { type: 'bear',     habitat: 'ground', bottomOffset: 44, speed: 0.95, direction: -1, startXPercent: 78 },
+    { type: 'cat',      habitat: 'ground', bottomOffset: 62, speed: 1.35, direction: 1,  startXPercent: 35 },
+    { type: 'pig',      habitat: 'ground', bottomOffset: 30, speed: 1.45, direction: -1, startXPercent: 62 }
   ];
 
   animalsConfig.forEach(item => {
@@ -455,6 +519,9 @@ function createRoamingAnimal(stage, config) {
   const el = document.createElement('div');
   el.className = `roaming-animal roaming-${config.type}`;
   el.setAttribute('data-animal', config.type);
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('aria-label', `Tap ${config.type} to hear sound`);
   el.setAttribute('title', `Tap ${config.type} to hear sound!`);
   // Three-layer architecture:
   // Layer 1: el -> handles screen translation (x, y) & speech bubble anchor (NEVER flipped)
@@ -477,13 +544,13 @@ function createRoamingAnimal(stage, config) {
   function calcY() {
     height = el.offsetHeight || 90;
     width = el.offsetWidth || 140;
+    const isMobile = window.innerWidth <= 768;
     if (config.habitat === 'canopy') {
       // Anchored strictly along top canopy border so it never overlaps hero title on mobile
-      const isMobile = window.innerWidth <= 768;
       y = isMobile ? 4 : Math.max(10, Math.min(window.innerHeight * 0.035, 25));
     } else {
-      // Anchored to savanna grassy ground at the bottom
-      const bottomOffset = config.bottomOffset || 45;
+      // Lifted on mobile above the 62px sticky RSVP bar so grass & walking feet remain visible
+      const bottomOffset = (config.bottomOffset || 36) + (isMobile ? 54 : 0);
       y = Math.max(10, window.innerHeight - bottomOffset - height);
     }
   }
@@ -531,74 +598,45 @@ function createRoamingAnimal(stage, config) {
 
   requestAnimationFrame(step);
 
-  // Tap Interaction on the Roaming Animal
-  function handleAnimalTap(e) {
+  bindAccessibleActivation(el, (e) => {
     e.stopPropagation();
     if (isPaused) return;
 
     isPaused = true;
-    el.classList.add('reacting');
-
-    // Play Sound & Confetti
-    playAnimalSound(config.type);
-    triggerConfetti(35);
-
-    // Show Speech Sound Bubble
-    const bubble = document.createElement('div');
-    bubble.className = 'animal-sound-bubble';
-    bubble.textContent = SOUND_BUBBLES[config.type] || '🎉 Yay!';
-    el.appendChild(bubble);
-
-    setTimeout(() => {
-      if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
-    }, 1600);
-
-    // Resume roaming after 1.5s
-    setTimeout(() => {
-      el.classList.remove('reacting');
-      isPaused = false;
-    }, 1500);
-  }
-
-  el.addEventListener('click', handleAnimalTap);
-  el.addEventListener('touchstart', handleAnimalTap, { passive: true });
+    triggerActorReaction({
+      el,
+      soundType: config.type,
+      event: e,
+      onFinish: () => { isPaused = false; }
+    });
+  });
 }
 
-/* Dolphin Lagoon Pond Tap & Splash Interaction */
-function initDolphinLagoonInteraction() {
-  const dolphinActor = document.getElementById('pondDolphinActor');
-  if (!dolphinActor) return;
+function initStaticHabitatActor(elementId, soundType) {
+  const actor = document.getElementById(elementId);
+  if (!actor) return;
 
   let isReacting = false;
-
-  function handleDolphinTap(e) {
+  bindAccessibleActivation(actor, (e) => {
     e.stopPropagation();
     if (isReacting) return;
 
     isReacting = true;
-    dolphinActor.classList.add('reacting');
+    triggerActorReaction({
+      el: actor,
+      soundType,
+      event: e,
+      onFinish: () => { isReacting = false; }
+    });
+  });
+}
 
-    playAnimalSound('dolphin');
-    triggerConfetti(35);
+function initDolphinLagoonInteraction() {
+  initStaticHabitatActor('pondDolphinActor', 'dolphin');
+}
 
-    // Sound bubble above the lagoon pond
-    const bubble = document.createElement('div');
-    bubble.className = 'animal-sound-bubble';
-    bubble.textContent = SOUND_BUBBLES.dolphin;
-    dolphinActor.appendChild(bubble);
-
-    setTimeout(() => {
-      if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
-    }, 1600);
-
-    setTimeout(() => {
-      dolphinActor.classList.remove('reacting');
-      isReacting = false;
-    }, 1500);
-  }
-
-  dolphinActor.addEventListener('click', handleDolphinTap);
-  dolphinActor.addEventListener('touchstart', handleDolphinTap, { passive: true });
+function initPlayhouseSlideInteraction() {
+  initStaticHabitatActor('playhouseSlideActor', 'slide');
 }
 
 /* ========================================================
@@ -609,46 +647,55 @@ function initPoppableBalloons() {
   if (!container) return;
 
   const colors = [
-    '#ff70a6', '#ffb703', '#52b788', '#29b6f6', '#f4a261', '#e76f51', '#a7c957', '#9d4edd'
+    '#e63946', '#ffb703', '#52b788', '#219ebc', '#fb8500', '#ff70a6', '#8ac926', '#9d4edd'
   ];
 
   function createBalloon() {
     const balloon = document.createElement('div');
     balloon.className = 'floating-balloon';
     
-    const leftPercent = Math.random() * 85 + 5;
+    const leftPercent = Math.random() * 82 + 6;
     balloon.style.left = `${leftPercent}%`;
 
-    const duration = Math.random() * 7 + 9;
+    const duration = Math.random() * 6 + 9;
     balloon.style.animationDuration = `${duration}s`;
 
     const color = colors[Math.floor(Math.random() * colors.length)];
 
     balloon.innerHTML = `
-      <div class="balloon-body" style="background:${color};">
+      <div class="balloon-body" style="background:${color};" role="button" aria-label="Pop floating balloon">
         <div class="balloon-knot"></div>
         <div class="balloon-string"></div>
       </div>
     `;
 
+    const balloonBody = balloon.querySelector('.balloon-body');
+    let isPopped = false;
+
     function popBalloon(e) {
       e.stopPropagation();
+      if (isPopped) return;
+      isPopped = true;
+
+      const rect = balloonBody.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+
       playBalloonPopSound();
-      triggerConfetti(35);
+      triggerConfetti(32, originX, originY);
 
       balloon.classList.add('balloon-popping');
       setTimeout(() => {
         if (balloon.parentNode) {
           balloon.parentNode.removeChild(balloon);
         }
-      }, 250);
+      }, 260);
     }
 
-    balloon.addEventListener('click', popBalloon);
-    balloon.addEventListener('touchstart', popBalloon, { passive: true });
+    balloonBody?.addEventListener('click', popBalloon);
 
-    balloon.addEventListener('animationend', () => {
-      if (balloon.parentNode) {
+    balloon.addEventListener('animationend', (e) => {
+      if (e.target === balloon && balloon.parentNode) {
         balloon.parentNode.removeChild(balloon);
       }
     });
@@ -818,6 +865,12 @@ function initFormInteractions() {
     saveRsvp(rsvpData);
     syncToCloud(rsvpData);
 
+    // Refresh admin table immediately if currently unlocked
+    const adminContent = document.getElementById('adminPrivateContent');
+    if (adminContent && !adminContent.classList.contains('hidden')) {
+      renderAdminTable();
+    }
+
     if (wish) {
       addPublicWish({
         author: guestName,
@@ -893,24 +946,46 @@ function displaySuccess(rsvp) {
 /* ========================================================
    7. PUBLIC BIRTHDAY WISHES WALL
    ======================================================== */
+function mergeLocalAndCloudWishes(cloudWishes, localRsvps) {
+  const seen = new Set();
+  const combined = [];
+
+  function pushUnique(item) {
+    const key = `${(item.author || '').trim().toLowerCase()}::${(item.wish || '').trim().toLowerCase()}`;
+    if (!item.wish || seen.has(key)) return;
+    seen.add(key);
+    combined.push(item);
+  }
+
+  localRsvps.forEach(r => {
+    if (r.wish && r.wish.trim()) {
+      pushUnique({ author: r.guestName, wish: r.wish, date: r.timestamp || 'Recently' });
+    }
+  });
+  cloudWishes.forEach(w => pushUnique(w));
+  return combined;
+}
+
 function initPublicWishesWall() {
   const wishesGrid = document.getElementById('wishesGrid');
   if (!wishesGrid) return;
 
   const storedRsvps = getStoredRsvps();
-  const allWishes = [];
+  const localWishes = mergeLocalAndCloudWishes([], storedRsvps);
+  renderWishesGrid(localWishes);
 
-  storedRsvps.forEach(r => {
-    if (r.wish && r.wish.trim()) {
-      allWishes.unshift({
-        author: r.guestName,
-        wish: r.wish,
-        date: r.timestamp || 'Recently'
-      });
-    }
-  });
+  const cloudUrl = (CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim();
+  if (!cloudUrl) return;
 
-  renderWishesGrid(allWishes);
+  const sep = cloudUrl.includes('?') ? '&' : '?';
+  fetch(`${cloudUrl}${sep}action=wishes`)
+    .then(res => res.json())
+    .then(payload => {
+      if (payload && payload.status === 'success' && Array.isArray(payload.wishes)) {
+        renderWishesGrid(mergeLocalAndCloudWishes(payload.wishes, getStoredRsvps()));
+      }
+    })
+    .catch(err => console.warn('Could not load cloud wishes:', err));
 }
 
 function renderWishesGrid(wishes) {
@@ -971,6 +1046,48 @@ function addPublicWish(newWish) {
 /* ========================================================
    8. PRIVATE ORGANIZER ADMIN DASHBOARD (PIN PROTECTED)
    ======================================================== */
+let cloudAdminRsvpsCache = null;
+
+function unlockAndLoadAdmin(pinGate, privateContent, pinErrorMsg, enteredPin) {
+  pinGate.classList.add('hidden');
+  privateContent.classList.remove('hidden');
+  pinErrorMsg.classList.add('hidden');
+  renderAdminTable();
+  triggerConfetti(40);
+
+  const cloudUrl = (CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim();
+  if (!cloudUrl) return;
+
+  const sep = cloudUrl.includes('?') ? '&' : '?';
+  fetch(`${cloudUrl}${sep}action=admin&pin=${encodeURIComponent(enteredPin)}`)
+    .then(res => res.json())
+    .then(payload => {
+      if (payload && payload.status === 'success' && Array.isArray(payload.rsvps)) {
+        cloudAdminRsvpsCache = payload.rsvps;
+        renderAdminTable();
+      }
+    })
+    .catch(err => console.warn('Could not load cloud admin RSVPs:', err));
+}
+
+function getCombinedAdminRsvps() {
+  const local = getStoredRsvps();
+  if (!Array.isArray(cloudAdminRsvpsCache) || cloudAdminRsvpsCache.length === 0) {
+    return local;
+  }
+  const seen = new Set();
+  const merged = [];
+  function pushUnique(item) {
+    const key = `${(item.guestName || '').trim().toLowerCase()}::${(item.guestPhone || '').trim()}::${(item.timestamp || '').trim()}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    merged.push(item);
+  }
+  local.forEach(pushUnique);
+  cloudAdminRsvpsCache.forEach(pushUnique);
+  return merged;
+}
+
 function initAdminDashboard() {
   const toggleBtn = document.getElementById('toggleDashboardBtn');
   const dashboard = document.getElementById('organizerDashboard');
@@ -997,11 +1114,7 @@ function initAdminDashboard() {
   function unlockAdmin() {
     const enteredPin = (pinInput?.value || '').trim();
     if (enteredPin === CONFIG.ADMIN_PIN) {
-      pinGate.classList.add('hidden');
-      privateContent.classList.remove('hidden');
-      pinErrorMsg.classList.add('hidden');
-      renderAdminTable();
-      triggerConfetti(40);
+      unlockAndLoadAdmin(pinGate, privateContent, pinErrorMsg, enteredPin);
     } else {
       pinErrorMsg.classList.remove('hidden');
       pinInput.value = '';
@@ -1026,7 +1139,7 @@ function initAdminDashboard() {
     if (confirm('Are you sure you want to clear cached RSVPs from this browser?')) {
       localStorage.removeItem(CONFIG.LOCAL_STORAGE_RSVP_KEY);
       renderAdminTable();
-      renderWishesGrid([]);
+      renderWishesGrid(mergeLocalAndCloudWishes([], []));
     }
   });
 
@@ -1034,13 +1147,13 @@ function initAdminDashboard() {
 }
 
 function updateRsvpCounterBadge() {
-  const rsvps = getStoredRsvps();
+  const rsvps = getCombinedAdminRsvps();
   const counterEl = document.getElementById('rsvpTotalCount');
   if (counterEl) counterEl.textContent = rsvps.length;
 }
 
 function renderAdminTable() {
-  const rsvps = getStoredRsvps();
+  const rsvps = getCombinedAdminRsvps();
   const tableBody = document.getElementById('rsvpTableBody');
   const statTotalRSVPs = document.getElementById('statTotalRSVPs');
   const statTotalAdults = document.getElementById('statTotalAdults');
@@ -1088,7 +1201,7 @@ function renderAdminTable() {
 }
 
 function exportToCsv() {
-  const rsvps = getStoredRsvps();
+  const rsvps = getCombinedAdminRsvps();
   if (rsvps.length === 0) {
     alert('No RSVPs to export yet!');
     return;
@@ -1118,6 +1231,24 @@ function exportToCsv() {
 /* ========================================================
    9. LOCAL STORAGE & CLOUD WEBHOOK SYNC
    ======================================================== */
+function updateCloudStatusBanner() {
+  const box = document.getElementById('cloudSyncInfo');
+  const icon = document.getElementById('cloudSyncIcon');
+  const text = document.getElementById('cloudSyncText');
+  if (!box || !text) return;
+
+  const hasCloudUrl = Boolean((CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim());
+  if (hasCloudUrl) {
+    box.classList.add('is-connected');
+    if (icon) icon.textContent = '☁️';
+    text.innerHTML = '<strong>Google Sheet Connected:</strong> RSVPs & Birthday Wishes sync across devices automatically.';
+  } else {
+    box.classList.remove('is-connected');
+    if (icon) icon.textContent = '💾';
+    text.innerHTML = '<strong>Local Browser Mode:</strong> Currently saved in this browser only. Paste your Google Apps Script URL into <code>CONFIG.GOOGLE_SHEETS_WEB_APP_URL</code> in <code>app.js</code> (see <code>google-sheets-script.js</code>) to collect everyone\'s RSVPs across phones.';
+  }
+}
+
 function getStoredRsvps() {
   try {
     const raw = localStorage.getItem(CONFIG.LOCAL_STORAGE_RSVP_KEY);
@@ -1140,16 +1271,17 @@ function saveRsvp(rsvp) {
 }
 
 function syncToCloud(rsvpData) {
-  if (!CONFIG.GOOGLE_SHEETS_WEB_APP_URL) {
-    console.log('No Google Sheets Web App URL provided; RSVP is safely cached locally and in WhatsApp message.');
+  const cloudUrl = (CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim();
+  if (!cloudUrl) {
+    console.log('No Google Sheets Web App URL provided; RSVP is cached locally and ready via WhatsApp button.');
     return;
   }
 
   try {
-    fetch(CONFIG.GOOGLE_SHEETS_WEB_APP_URL, {
+    fetch(cloudUrl, {
       method: 'POST',
       mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(rsvpData)
     }).then(() => {
       console.log('Successfully posted RSVP to Google Sheet webhook!');
@@ -1169,7 +1301,7 @@ function initCalendarLink() {
   if (!calBtn) return;
 
   const eventTitle = encodeURIComponent("🎂 Vyapti Ahalawat's 2nd Birthday Party - TWO WILD!");
-  const eventDetails = encodeURIComponent("Celebrate Vyapti Ahalawat's 2nd Birthday!\n\nTheme: Two Wild Jungle Safari 🌿\nDress Code: Safari / Jungle Chic\nCake Cutting: 6:45 PM\nHosted by Anshu & Prashant (A-307)");
+  const eventDetails = encodeURIComponent("Celebrate Vyapti Ahalawat's 2nd Birthday!\n\nTheme: Jungle Safari Playhouse 🎬🌿\nMenu: 100% Pure Vegetarian Feast\nDress Code: Safari / Jungle Chic\nCake Cutting: 6:45 PM\nHosted by Anshu & Prashant (A-307)");
   const eventLocation = encodeURIComponent("Party Hall, Hatha Coco Nest, Kempapura Main Road, Yamalur, Bangalore - 560037");
   const startTime = "20261209T113000Z";
   const endTime = "20261209T150000Z";
@@ -1180,67 +1312,78 @@ function initCalendarLink() {
 }
 
 /* ========================================================
-   11. LIGHTWEIGHT CANVAS CONFETTI
+   11. LIGHTWEIGHT POOLED CANVAS CONFETTI
    ======================================================== */
-function triggerConfetti(particleCount = 80) {
+const confettiParticles = [];
+let confettiRafId = null;
+
+function triggerConfetti(particleCount = 80, originX = null, originY = null) {
   const canvas = document.getElementById('confettiCanvas');
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
 
-  const colors = ['#2d6a4f', '#52b788', '#ffb703', '#fb8500', '#ff70a6', '#29b6f6', '#f4a261'];
-  const particles = [];
+  const colors = ['#e63946', '#ffb703', '#52b788', '#219ebc', '#fb8500', '#ff70a6', '#f4a261'];
+  const cx = typeof originX === 'number' ? originX : window.innerWidth / 2;
+  const cy = typeof originY === 'number' ? originY : window.innerHeight * 0.35;
+  const spreadX = typeof originX === 'number' ? 40 : 220;
+  const spreadY = typeof originY === 'number' ? 30 : 120;
 
   for (let i = 0; i < particleCount; i++) {
-    particles.push({
-      x: window.innerWidth / 2 + (Math.random() - 0.5) * 220,
-      y: window.innerHeight * 0.35 + (Math.random() - 0.5) * 120,
-      r: Math.random() * 6 + 4,
+    confettiParticles.push({
+      x: cx + (Math.random() - 0.5) * spreadX,
+      y: cy + (Math.random() - 0.5) * spreadY,
+      r: Math.random() * 5 + 3.5,
       color: colors[Math.floor(Math.random() * colors.length)],
       tilt: Math.random() * 10,
       tiltSpeed: Math.random() * 0.1 + 0.05,
       vx: (Math.random() - 0.5) * 14,
-      vy: Math.random() * -12 - 4,
+      vy: Math.random() * -11 - 3,
       gravity: 0.35,
       opacity: 1
     });
   }
 
-  let animationFrame;
+  if (confettiRafId !== null) return;
+
   function updateConfetti() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    let active = 0;
 
-    particles.forEach(p => {
+    for (let i = confettiParticles.length - 1; i >= 0; i--) {
+      const p = confettiParticles[i];
       p.x += p.vx;
       p.y += p.vy;
       p.vy += p.gravity;
       p.tilt += p.tiltSpeed;
-      p.opacity -= 0.009;
+      p.opacity -= 0.011;
 
-      if (p.opacity > 0 && p.y < canvas.height + 20) {
-        active++;
-        ctx.save();
-        ctx.beginPath();
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = Math.max(0, p.opacity);
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, false);
-        ctx.fill();
-        ctx.restore();
+      if (p.opacity <= 0 || p.y >= canvas.height + 20) {
+        confettiParticles.splice(i, 1);
+        continue;
       }
-    });
 
-    if (active > 0) {
-      animationFrame = requestAnimationFrame(updateConfetti);
+      ctx.save();
+      ctx.beginPath();
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, p.opacity);
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, false);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    if (confettiParticles.length > 0) {
+      confettiRafId = requestAnimationFrame(updateConfetti);
     } else {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      cancelAnimationFrame(animationFrame);
+      confettiRafId = null;
     }
   }
 
-  updateConfetti();
+  confettiRafId = requestAnimationFrame(updateConfetti);
 }
 
 function escapeHtml(str) {

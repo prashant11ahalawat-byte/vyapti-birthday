@@ -71,6 +71,46 @@
       </svg>
     </div>
 
+    <!-- Grassy Ground Savanna Bank (Elephant, Cat, Pig, Bear Habitat) -->
+    <div class="safari-ground-grass">
+      <svg class="grass-svg" viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path d="M0,45 C240,25 480,55 720,38 C960,20 1200,48 1440,35 L1440,90 L0,90 Z" fill="#386641"/>
+        <path d="M0,58 C200,42 420,68 680,52 C940,38 1180,62 1440,50 L1440,90 L0,90 Z" fill="#2d6a4f"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Interactive Fixed Habitat Elements (Outside z-index:0 background so taps work cleanly) -->
+  <div class="interactive-habitats-layer" aria-label="Interactive Playhouse Slide and Lagoon Habitat">
+    <!-- Playhouse Treehouse Fort & Rainbow Tunnel Slide (PVR Play House Inspiration) -->
+    <div class="playhouse-slide-habitat" id="playhouseSlideHabitat">
+      <div class="playhouse-slide-actor" id="playhouseSlideActor" role="button" tabindex="0" aria-label="Tap the Rainbow Playhouse Slide" title="Tap the Playhouse Slide for a surprise!">
+        <svg class="slide-svg" viewBox="0 0 260 175" aria-hidden="true">
+          <!-- Play House Turret Roof -->
+          <polygon points="18,45 58,12 98,45" fill="#e63946" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="58" cy="12" r="5" fill="#ffb703"/>
+          <!-- House Tower Body with Playhouse Giant Buttons -->
+          <rect x="26" y="45" width="64" height="108" rx="6" fill="#f4a261" stroke="#b45309" stroke-width="2.5"/>
+          <rect x="42" y="54" width="32" height="28" rx="8" fill="#1d3557"/>
+          <!-- Giant PVR-style decorative buttons on playhouse wall -->
+          <circle cx="38" cy="100" r="6" fill="#ffb703"/>
+          <circle cx="76" cy="96" r="5.5" fill="#219ebc"/>
+          <circle cx="58" cy="118" r="6.5" fill="#e63946"/>
+          <circle cx="38" cy="134" r="5" fill="#52b788"/>
+          <!-- Rainbow Segmented Tunnel Slide (Orange -> Yellow -> Blue -> Red -> Yellow) -->
+          <path d="M72 68 Q112 72 135 95 L112 115 Q92 94 64 90 Z" fill="#fb8500"/>
+          <path d="M112 115 L135 95 Q162 118 182 130 L158 152 Q138 140 112 115 Z" fill="#ffb703"/>
+          <path d="M158 152 L182 130 Q204 142 224 145 L204 170 Q180 165 158 152 Z" fill="#0096c7"/>
+          <path d="M204 170 L224 145 Q240 147 250 142 L242 169 Q224 173 204 170 Z" fill="#e63946"/>
+          <!-- Tunnel Slide Glossy Highlight -->
+          <path d="M75 74 Q145 126 238 150" stroke="rgba(255,255,255,0.45)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Grass Patch Base -->
+          <ellipse cx="135" cy="166" rx="115" ry="10" fill="#2d6a4f" opacity="0.6"/>
+        </svg>
+        <div class="playhouse-label">🛝 Play House Slide</div>
+      </div>
+    </div>
+
     <!-- Safari Lagoon Pond (Dolphin's Swimming & Splashing Habitat) -->
     <div class="safari-lagoon-pond" id="safariLagoonPond" aria-label="Safari Lagoon Pond">
       <svg class="lagoon-svg" viewBox="0 0 340 160">
@@ -94,7 +134,7 @@
         <ellipse cx="305" cy="74" rx="3.5" ry="10" fill="#78350f"/>
       </svg>
       <!-- Dolphin Swimming & Splashing directly in the Lagoon -->
-      <div class="pond-dolphin-actor" id="pondDolphinActor" role="button" tabindex="0" title="Tap Pip the Dolphin to splash!">
+      <div class="pond-dolphin-actor" id="pondDolphinActor" role="button" tabindex="0" aria-label="Tap Pip the Dolphin to splash" title="Tap Pip the Dolphin to splash!">
         <div class="dolphin-water-splash" id="dolphinWaterSplash">💦</div>
         <div class="animal-sprite dolphin-swim-sprite">
           <svg viewBox="0 0 160 90" class="animal-svg">
@@ -112,14 +152,6 @@
         </div>
       </div>
       <div class="pond-label">🏝️ Safari Lagoon</div>
-    </div>
-
-    <!-- Grassy Ground Savanna Bank (Elephant, Cat, Pig, Bear Habitat) -->
-    <div class="safari-ground-grass">
-      <svg class="grass-svg" viewBox="0 0 1440 90" preserveAspectRatio="none">
-        <path d="M0,45 C240,25 480,55 720,38 C960,20 1200,48 1440,35 L1440,90 L0,90 Z" fill="#386641"/>
-        <path d="M0,58 C200,42 420,68 680,52 C940,38 1180,62 1440,50 L1440,90 L0,90 Z" fill="#2d6a4f"/>
-      </svg>
     </div>
   </div>
 
@@ -158,8 +190,20 @@
 
     <!-- Hero Content & Playful Tagline -->
     <div class="hero-content">
+      <!-- PVR Play House Inspired Oversized Corner Buttons -->
+      <div class="playhouse-buttons-cluster left-buttons" aria-hidden="true">
+        <span class="ph-btn ph-btn-red"></span>
+        <span class="ph-btn ph-btn-yellow"></span>
+        <span class="ph-btn ph-btn-blue"></span>
+      </div>
+      <div class="playhouse-buttons-cluster right-buttons" aria-hidden="true">
+        <span class="ph-btn ph-btn-green"></span>
+        <span class="ph-btn ph-btn-orange"></span>
+        <span class="ph-btn ph-btn-yellow"></span>
+      </div>
+
       <div class="chatterbox-pill">
-        🗣️ Non-Stop Giggles & Sweet Mischief! 💕
+        🎬 Playhouse Feature: Non-Stop Giggles & Sweet Mischief! 🍿
       </div>
 
       <h1 class="main-title">
@@ -171,7 +215,7 @@
       </p>
 
       <p class="hero-description">
-        Two years of running around the house, talking non-stop, asking a million cute questions, and melting everyone's hearts! Get ready for a joyful jungle safari celebration!
+        Two years of running around the house, talking non-stop, asking a million cute questions, and melting everyone's hearts! Get ready for a joyful jungle playhouse celebration!
       </p>
 
       <div class="hero-buttons-group">
@@ -197,8 +241,8 @@
             id="vyaptiPhotoImg" 
             class="toddler-photo"
           >
-          <div class="photo-badge">🎂 Naughty 2!</div>
         </div>
+        <div class="photo-badge-below">🎂 Our Little Birthday Star • Turning 2! 🌟</div>
       </div>
     </div>
 
@@ -207,27 +251,30 @@
   <!-- ================= LIVE COUNTDOWN ================= -->
   <section class="countdown-section" aria-label="Countdown to Birthday">
     <div class="countdown-card">
+      <div class="marquee-lights-row" aria-hidden="true">
+        <span class="m-bulb"></span><span class="m-bulb"></span><span class="m-bulb"></span><span class="m-bulb"></span><span class="m-bulb"></span><span class="m-bulb"></span><span class="m-bulb"></span><span class="m-bulb"></span><span class="m-bulb"></span>
+      </div>
       <div class="countdown-title">
-        <span class="clock-icon">⏳</span>
-        <h3>The Big Birthday Countdown:</h3>
+        <span class="clock-icon">🎬</span>
+        <h3>Showtime Countdown to Party Time:</h3>
       </div>
       <div class="timer-grid" id="timerGrid">
-        <div class="timer-box">
+        <div class="timer-box seat-red">
           <span class="timer-number" id="days">--</span>
           <span class="timer-label">DAYS</span>
         </div>
         <div class="timer-divider">:</div>
-        <div class="timer-box">
+        <div class="timer-box seat-yellow">
           <span class="timer-number" id="hours">--</span>
           <span class="timer-label">HOURS</span>
         </div>
         <div class="timer-divider">:</div>
-        <div class="timer-box">
+        <div class="timer-box seat-lime">
           <span class="timer-number" id="minutes">--</span>
           <span class="timer-label">MINS</span>
         </div>
         <div class="timer-divider">:</div>
-        <div class="timer-box">
+        <div class="timer-box seat-blue">
           <span class="timer-number" id="seconds">--</span>
           <span class="timer-label">SECS</span>
         </div>
@@ -323,9 +370,12 @@
   <section class="rsvp-section" id="rsvp">
     <div class="rsvp-container">
       <div class="rsvp-header">
-        <div class="leaf-banner">🦁 RSVP TO THE SAFARI</div>
+        <div class="leaf-banner">🎟️ RSVP TO THE PLAYHOUSE SAFARI</div>
         <h2>Will You Be Joining The Fun?</h2>
         <p>Please let us know by <strong>December 5, 2026</strong> so we can ensure wonderful arrangements for your family!</p>
+        <div class="veg-menu-note" aria-label="All-Vegetarian Menu">
+          <span>🌱</span> <strong>All-Vegetarian Menu:</strong> Pure veg snacks & dinner feast for kids and adults!
+        </div>
       </div>
 
       <form id="rsvpForm" class="safari-form" novalidate>
@@ -518,10 +568,10 @@
           </table>
         </div>
 
-        <div class="cloud-sync-info">
-          <span class="cloud-icon">☁️</span>
-          <div class="cloud-text">
-            <strong>Google Sheet Connected:</strong> All RSVPs are saved in your Google Sheet spreadsheet automatically.
+        <div class="cloud-sync-info" id="cloudSyncInfo">
+          <span class="cloud-icon" id="cloudSyncIcon">💾</span>
+          <div class="cloud-text" id="cloudSyncText">
+            <strong>Local Browser Storage:</strong> Link your Google Apps Script Web App URL in <code>app.js</code> to sync RSVPs across all guests' phones.
           </div>
         </div>
 

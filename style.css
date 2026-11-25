@@ -18,6 +18,13 @@
   --sky-blue: #3a86ff;
   --water-blue: #0284c7;
   --water-light: #38bdf8;
+  /* PVR Play House Theatre Accent Palette */
+  --playhouse-red: #e63946;
+  --playhouse-yellow: #ffb703;
+  --playhouse-blue: #219ebc;
+  --playhouse-lime: #70e000;
+  --playhouse-orange: #fb8500;
+  --playhouse-navy: #1d3557;
   --white: #ffffff;
   --dark-text: #212529;
   --gray-subtext: #495057;
@@ -55,15 +62,24 @@ body {
   line-height: 1.6;
   color: var(--dark-text);
   background-color: var(--safari-cream);
+  /* Subtle multi-color PVR Play House confetti polka-dot pattern on warm cream */
   background-image: 
-    radial-gradient(#d8f3dc 1.5px, transparent 1.5px),
-    radial-gradient(#faedcd 1.5px, var(--safari-cream) 1.5px);
-  background-size: 40px 40px;
-  background-position: 0 0, 20px 20px;
+    radial-gradient(rgba(230, 57, 70, 0.16) 2px, transparent 2px),
+    radial-gradient(rgba(255, 183, 3, 0.22) 2px, transparent 2px),
+    radial-gradient(rgba(33, 158, 188, 0.16) 2px, transparent 2px),
+    radial-gradient(rgba(82, 183, 136, 0.2) 2px, var(--safari-cream) 2px);
+  background-size: 56px 56px;
+  background-position: 0 0, 28px 14px, 14px 36px, 42px 42px;
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
-  padding-bottom: 75px;
+  padding-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 92px; /* Space above mobile sticky bar */
+  }
 }
 
 /* ========================================================
@@ -190,24 +206,104 @@ body {
   filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
 }
 
+/* Interactive Habitat Layer (Outside z-index:0 background so taps never get trapped) */
+.interactive-habitats-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 28;
+  overflow: hidden;
+}
+
+/* Playhouse Treehouse & Rainbow Tunnel Slide (PVR Play House Inspiration) */
+.playhouse-slide-habitat {
+  position: absolute;
+  bottom: 36px;
+  left: 2.5%;
+  width: 240px;
+  height: 162px;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(29, 53, 87, 0.2));
+}
+
+.playhouse-slide-actor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.slide-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.playhouse-slide-actor:hover .slide-svg {
+  transform: scale(1.04);
+}
+
+.playhouse-slide-actor.reacting .slide-svg {
+  animation: slideBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideBounce {
+  0% { transform: scale(1); }
+  40% { transform: translateY(-10px) scale(1.08); }
+  75% { transform: translateY(3px) scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+.playhouse-label {
+  position: absolute;
+  bottom: 4px;
+  left: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--playhouse-red);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid #fca5a5;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+
 /* Safari Lagoon Pond (Dolphin Habitat) */
 .safari-lagoon-pond {
   position: absolute;
-  bottom: 80px;
-  right: 4%;
-  width: 320px;
-  height: 160px;
-  pointer-events: auto; /* Clickable dolphin and pond ripples */
-  z-index: 28;
-  filter: drop-shadow(0 8px 16px rgba(2, 132, 199, 0.28));
+  bottom: 34px;
+  right: 3%;
+  width: 310px;
+  height: 155px;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(2, 132, 199, 0.25));
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  .playhouse-slide-habitat {
+    width: 155px;
+    height: 105px;
+    bottom: 66px; /* Safely clear of 62px mobile sticky bar */
+    left: 1.5%;
+  }
+
   .safari-lagoon-pond {
-    width: 230px;
-    height: 115px;
-    bottom: 70px;
-    right: 2%;
+    width: 185px;
+    height: 95px;
+    bottom: 64px; /* Safely clear of 62px mobile sticky bar */
+    right: 1.5%;
+  }
+
+  .playhouse-label,
+  .pond-label {
+    font-size: 0.64rem;
+    padding: 2px 7px;
   }
 }
 
@@ -236,6 +332,7 @@ body {
   left: 50%;
   top: 42%;
   transform: translate(-50%, -50%);
+  pointer-events: auto;
   cursor: pointer;
   z-index: 22;
   user-select: none;
@@ -243,15 +340,15 @@ body {
 }
 
 .pond-dolphin-actor svg {
-  width: 130px;
-  height: 76px;
+  width: 125px;
+  height: 74px;
   display: block;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .pond-dolphin-actor svg {
-    width: 95px;
-    height: 56px;
+    width: 82px;
+    height: 48px;
   }
 }
 
@@ -320,9 +417,9 @@ body {
   background: rgba(255, 255, 255, 0.95);
   color: #0369a1;
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 2px 10px;
   border-radius: var(--radius-full);
   border: 1.5px solid #7dd3fc;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
@@ -339,32 +436,17 @@ body {
   z-index: 12;
 }
 
+@media (max-width: 768px) {
+  .safari-ground-grass {
+    bottom: 52px; /* Visibly sits above mobile sticky bar */
+    height: 75px;
+  }
+}
+
 .grass-svg {
   width: 100%;
   height: 100%;
   filter: drop-shadow(0 -4px 8px rgba(0,0,0,0.08));
-}
-
-/* Floating Tropical Leaf Accents */
-.floating-leaf {
-  position: absolute;
-  font-size: 2rem;
-  opacity: 0.35;
-  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.06));
-  animation: floatLeaf 8s ease-in-out infinite alternate;
-}
-
-.leaf-1 { top: 12%; left: 3%; animation-delay: 0s; font-size: 2.2rem; }
-.leaf-2 { top: 26%; right: 4%; animation-delay: 1.5s; font-size: 2.4rem; }
-.leaf-3 { top: 52%; left: 2%; animation-delay: 3s; font-size: 2rem; }
-.leaf-4 { top: 70%; right: 3%; animation-delay: 2s; font-size: 1.8rem; }
-.leaf-5 { top: 86%; left: 5%; animation-delay: 4s; font-size: 2rem; }
-.leaf-6 { top: 38%; right: 6%; animation-delay: 2.5s; font-size: 1.8rem; }
-
-@keyframes floatLeaf {
-  0% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-12px) rotate(8deg); }
-  100% { transform: translateY(-20px) rotate(-6deg); }
 }
 
 /* ========================================================
@@ -385,8 +467,8 @@ body {
   user-select: none;
   touch-action: manipulation;
   filter: drop-shadow(0 8px 14px rgba(0,0,0,0.22));
-  transition: transform 0.2s ease, filter 0.2s ease;
-  will-change: transform, left, top;
+  transition: filter 0.2s ease;
+  will-change: transform;
 }
 
 .roaming-animal:hover {
@@ -555,6 +637,17 @@ body {
   z-index: 70;
 }
 
+/* Monkey hangs at top of screen, so render speech bubble BELOW it to stay in view */
+.roaming-monkey .animal-sound-bubble {
+  top: auto;
+  bottom: -34px;
+}
+
+/* Slide bubble sits clearly above slide */
+.playhouse-slide-actor .animal-sound-bubble {
+  top: -18px;
+}
+
 @keyframes bubblePopFade {
   0% { opacity: 0; transform: translateX(-50%) translateY(8px) scale(0.6); }
   20% { opacity: 1; transform: translateX(-50%) translateY(-6px) scale(1.1); }
@@ -580,11 +673,7 @@ body {
   touch-action: manipulation;
   transform-origin: bottom center;
   animation: floatUpward 14s linear forwards;
-  transition: transform 0.15s;
-}
-
-.floating-balloon:hover {
-  transform: scale(1.15);
+  will-change: transform;
 }
 
 .balloon-body {
@@ -595,7 +684,12 @@ body {
   border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
   position: relative;
   box-shadow: inset -4px -4px 8px rgba(0,0,0,0.18), 0 8px 16px rgba(0,0,0,0.2);
+  transition: transform 0.15s ease;
   touch-action: manipulation;
+}
+
+.balloon-body:hover {
+  transform: scale(1.14);
 }
 
 .balloon-body::after {
@@ -629,9 +723,17 @@ body {
   width: 2px;
   height: 32px;
   background: rgba(100, 100, 100, 0.4);
+  pointer-events: none;
 }
 
-.balloon-popping {
+/* Pause float height when popping and burst balloon body right in place */
+.floating-balloon.balloon-popping {
+  animation-play-state: paused;
+  pointer-events: none;
+}
+
+.floating-balloon.balloon-popping .balloon-body {
+  pointer-events: none;
   animation: popExplode 0.25s forwards !important;
 }
 
@@ -735,7 +837,7 @@ body {
 
 @media (max-width: 768px) {
   .hero-header {
-    padding-top: 50px; /* Leaves clear breathing space for canopy & monkey above title */
+    padding-top: 70px; /* Keeps canopy monkey cleanly above "Join The Safari Expedition" pill even during swing */
   }
 }
 
@@ -756,7 +858,7 @@ body {
   padding: 8px 22px;
   border-radius: var(--radius-full);
   box-shadow: var(--shadow-sm);
-  border: 2px dashed rgba(255, 255, 255, 0.6);
+  border: 2px dashed rgba(255, 255, 255, 0.65);
   text-decoration: none;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -780,12 +882,63 @@ body {
 .hero-content {
   position: relative;
   margin-bottom: 24px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   border-radius: var(--radius-lg);
-  padding: 24px 20px 20px;
+  padding: 28px 20px 22px;
   box-shadow: var(--shadow-md);
   border: 2px solid var(--safari-sand);
+  overflow: hidden;
+}
+
+/* Oversized PVR Play House Inspired Corner Button Clusters */
+.playhouse-buttons-cluster {
+  position: absolute;
+  top: 10px;
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.left-buttons { left: 14px; }
+.right-buttons { right: 14px; }
+
+.ph-btn {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.45), 0 2px 4px rgba(0,0,0,0.12);
+}
+
+.ph-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 -2px 0 rgba(255,255,255,0.6), 0 2px 0 rgba(255,255,255,0.6);
+}
+
+.ph-btn-red { background: var(--playhouse-red); }
+.ph-btn-yellow { background: var(--playhouse-yellow); width: 16px; height: 16px; }
+.ph-btn-blue { background: var(--playhouse-blue); }
+.ph-btn-green { background: var(--jungle-accent); width: 16px; height: 16px; }
+.ph-btn-orange { background: var(--playhouse-orange); }
+
+@media (max-width: 480px) {
+  .playhouse-buttons-cluster {
+    top: 8px;
+    gap: 4px;
+  }
+  .ph-btn { width: 11px; height: 11px; }
+  .ph-btn-yellow, .ph-btn-green { width: 12px; height: 12px; }
 }
 
 .chatterbox-pill {
@@ -798,6 +951,7 @@ body {
   font-weight: 700;
   padding: 5px 16px;
   border-radius: var(--radius-full);
+  margin-top: 8px;
   margin-bottom: 10px;
   box-shadow: 0 2px 6px rgba(201, 24, 74, 0.1);
 }
@@ -815,13 +969,13 @@ body {
 
 @media (max-width: 480px) {
   .main-title {
-    font-size: 2.1rem;
+    font-size: 2.05rem;
   }
 }
 
 .highlight-two {
   color: var(--safari-orange);
-  background: linear-gradient(135deg, #e76f51, #f4a261);
+  background: linear-gradient(135deg, #e63946, #fb8500);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -899,7 +1053,7 @@ body {
   transform: translateY(-2px);
 }
 
-/* Real Photo Spotlight Frame (Snug Frame with No Excess Side Space) */
+/* Real Photo Spotlight Frame (Snug Frame with Badge Below Face) */
 .photo-spotlight-wrapper {
   margin: 16px auto 10px;
   display: flex;
@@ -912,7 +1066,7 @@ body {
   background: var(--white);
   border: 4px solid var(--jungle-primary);
   border-radius: var(--radius-lg);
-  padding: 10px;
+  padding: 10px 10px 12px;
   box-shadow: var(--shadow-md);
   text-align: center;
 }
@@ -930,7 +1084,7 @@ body {
 .photo-display-box {
   width: 220px;
   height: 220px;
-  margin: 0 auto;
+  margin: 0 auto 8px;
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -947,21 +1101,20 @@ body {
   display: block;
 }
 
-.photo-badge {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(231, 111, 81, 0.95);
+.photo-badge-below {
+  display: inline-block;
+  background: linear-gradient(135deg, #e76f51, #f4a261);
   color: var(--white);
   font-family: var(--font-heading);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  padding: 4px 0;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 3px 8px rgba(231, 111, 81, 0.25);
 }
 
 /* ========================================================
-   6. COUNTDOWN SECTION
+   6. COUNTDOWN SECTION (PVR PLAY HOUSE SEATING & MARQUEE INSPIRATION)
    ======================================================== */
 .countdown-section {
   position: relative;
@@ -972,15 +1125,42 @@ body {
 }
 
 .countdown-card {
-  background: linear-gradient(135deg, #2d6a4f, #1b4332);
+  background: linear-gradient(145deg, #1b4332 0%, #1d3557 100%);
   color: var(--white);
   border-radius: var(--radius-md);
-  padding: 24px 18px;
+  padding: 20px 18px 22px;
   text-align: center;
   box-shadow: var(--shadow-md);
   position: relative;
   overflow: hidden;
-  border: 3px solid rgba(255, 255, 255, 0.2);
+  border: 3px solid rgba(255, 183, 3, 0.55);
+}
+
+.marquee-lights-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px 12px;
+  opacity: 0.9;
+}
+
+.m-bulb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffb703;
+  box-shadow: 0 0 8px #ffb703;
+  animation: bulbTwinkle 1.8s infinite alternate;
+}
+
+.m-bulb:nth-child(even) {
+  background: #ffd166;
+  animation-delay: 0.9s;
+}
+
+@keyframes bulbTwinkle {
+  0% { opacity: 0.45; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1.15); }
 }
 
 .countdown-title {
@@ -988,7 +1168,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .countdown-title h3 {
@@ -1016,14 +1196,21 @@ body {
 }
 
 .timer-box {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(4px);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   min-width: 65px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-bottom-width: 4px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.12);
 }
+
+/* Alternating PVR Play House Seat Color Accents */
+.timer-box.seat-red    { border-bottom-color: var(--playhouse-red); }
+.timer-box.seat-yellow { border-bottom-color: var(--playhouse-yellow); }
+.timer-box.seat-lime   { border-bottom-color: var(--jungle-accent); }
+.timer-box.seat-blue   { border-bottom-color: var(--playhouse-blue); }
 
 .timer-number {
   display: block;
@@ -1039,7 +1226,7 @@ body {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
   margin-top: 4px;
 }
 
@@ -1053,7 +1240,7 @@ body {
 
 .timer-footnote {
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
   margin-top: 14px;
 }
 
@@ -1344,6 +1531,19 @@ body {
 .rsvp-header p {
   color: var(--gray-subtext);
   font-size: 0.95rem;
+}
+
+.veg-menu-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1.5px solid #a7f3d0;
+  border-radius: var(--radius-full);
+  padding: 5px 14px;
+  font-size: 0.86rem;
 }
 
 .safari-form {
@@ -1977,12 +2177,18 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
   border-radius: var(--radius-sm);
   padding: 10px 14px;
   margin-bottom: 16px;
   font-size: 0.85rem;
+  color: #92400e;
+}
+
+.cloud-sync-info.is-connected {
+  background: #eff6ff;
+  border-color: #bfdbfe;
   color: #1e40af;
 }
 
@@ -2034,7 +2240,7 @@ body {
 }
 
 /* ========================================================
-   11. MOBILE STICKY RSVP BAR
+   11. MOBILE STICKY RSVP BAR (MOBILE ONLY)
    ======================================================== */
 .mobile-sticky-bar {
   position: fixed;
@@ -2050,6 +2256,12 @@ body {
   justify-content: space-between;
   z-index: 99;
   box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+}
+
+@media (min-width: 769px) {
+  .mobile-sticky-bar {
+    display: none; /* Hide mobile sticky bar on wide desktop screens so bottom savanna & animals are unobscured */
+  }
 }
 
 .sticky-info {
@@ -2089,12 +2301,13 @@ body {
   position: relative;
   z-index: 35;
   text-align: center;
-  padding: 24px 16px;
+  padding: 24px 16px 36px;
   color: var(--jungle-dark);
   font-size: 0.95rem;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(6px);
   margin-top: 20px;
+  margin-bottom: 110px; /* Leaves open savanna playground below when scrolled to bottom */
 }
 
 .safari-footer .copyright {
