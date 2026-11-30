@@ -16,17 +16,16 @@
 
 ## ✅ Master To-Do List
 
-### 1. Head Count & Invitations
+### 1. Head Count & Invitations (Kids-Only Party)
 - [ ] Finalize kids guest list (Current count: ___)
-- [ ] Finalize parents/adults guest list (Current count: ___)
 - [x] Create and launch digital invites & interactive RSVP website
-- [ ] Follow up for final headcount by December 5, 2026
+- [ ] Follow up for final kids headcount by December 5, 2026
 
-### 2. Catering & Menu (100% Pure Vegetarian)
-- [ ] Finalize snacks/starters (Toddler-friendly smileys/fries/paneer bites + Adult chaat counter)
-- [ ] Finalize main course (Vegetarian gravies, dal, breads, biryani, dessert) & beverages
-- [ ] Confirm plate count with caterer based on final RSVP
-- [ ] Arrange servingware (plates, cups, tissues, spoons)
+### 2. Catering & Menu (100% Pure Vegetarian Kids Feast)
+- [ ] Finalize kid-friendly pure veg snacks/treats (smileys, fries, mini paneer bites, fruit cups, juices)
+- [ ] Finalize main veg course & sweets for the kids
+- [ ] Confirm kids count with caterer based on final RSVP
+- [ ] Arrange kid-safe servingware (plates, cups, tissues, spoons)
 
 ### 3. Cake (1.5 kg)
 - [ ] Choose flavor & 2nd birthday safari theme design (1.5 kg)

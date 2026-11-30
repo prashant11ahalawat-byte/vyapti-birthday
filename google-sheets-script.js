@@ -11,12 +11,11 @@
  * 
  * 2. In Row 1, add these exact column headers:
  *    A1: Timestamp
- *    B1: Family Name
- *    C1: Phone / WhatsApp
+ *    B1: Child Name
+ *    C1: Parent Phone / WhatsApp
  *    D1: Attendance (Yes / Regretfully No)
  *    E1: Kids Count
- *    F1: Adults Count
- *    G1: Birthday Wish
+ *    F1: Birthday Wish
  * 
  * 3. In the Google Sheets top menu, click:
  *    Extensions > Apps Script
@@ -55,7 +54,6 @@ function doPost(e) {
       data.guestPhone || '',
       data.attendance || '',
       data.kidsCount || 0,
-      data.adultsCount || 0,
       data.wish || ''
     ]);
     
@@ -81,7 +79,7 @@ function doGet(e) {
       var wishes = [];
       for (var i = rows.length - 1; i >= 1; i--) {
         var row = rows[i];
-        var wishText = row[6] ? String(row[6]).trim() : '';
+        var wishText = row[5] ? String(row[5]).trim() : '';
         if (wishText) {
           wishes.push({
             author: String(row[1] || 'Safari Friend'),
@@ -113,8 +111,7 @@ function doGet(e) {
           guestPhone: String(r[2] || ''),
           attendance: String(r[3] || ''),
           kidsCount: Number(r[4] || 0),
-          adultsCount: Number(r[5] || 0),
-          wish: String(r[6] || '')
+          wish: String(r[5] || '')
         });
       }
       return ContentService

@@ -15,9 +15,9 @@ A colorful, interactive, mobile-friendly digital RSVP website for Vyapti Ahalawa
    - **Foreground Poppable Balloons:** Colorful balloons drift in front of the cards so guests can tap any balloon on mobile or desktop to pop it right in place with confetti!
    - **Party Popper & Sound Toggle:** Quick top-right controls to blast party confetti/fanfare or mute sound.
 
-3. **Cleaned Up RSVP Form:**
-   - Fixed **100% Pure Vegetarian Menu** note cleanly highlighted in the RSVP header.
-   - Clean stepper counters for kids and adults without extra subtext clutter.
+3. **Cleaned Up Kids-Only RSVP Form:**
+   - Clearly marked as a **Kids-Only Party** with a fixed **100% Pure Vegetarian Menu** note.
+   - Clean kids-only stepper counter (no adults headcount or extra subtext clutter).
    - Chatterbox-themed quick wishes + custom blessing box.
 
 4. **Public Guestbook vs Private Admin Split (Two-Way Google Sheets Sync):**

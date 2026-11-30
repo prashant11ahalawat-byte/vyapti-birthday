@@ -261,7 +261,9 @@ body {
 .playhouse-label {
   position: absolute;
   bottom: 4px;
-  left: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
   background: rgba(255, 255, 255, 0.95);
   color: var(--playhouse-red);
   font-family: var(--font-heading);
@@ -413,7 +415,9 @@ body {
 .pond-label {
   position: absolute;
   bottom: 6px;
-  right: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
   background: rgba(255, 255, 255, 0.95);
   color: #0369a1;
   font-family: var(--font-heading);
@@ -1644,14 +1648,8 @@ body {
 
 .counter-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 16px;
-}
-
-@media (max-width: 480px) {
-  .counter-row {
-    grid-template-columns: 1fr;
-  }
 }
 
 .counter-group {
@@ -2011,6 +2009,10 @@ body {
 .admin-pin-gate {
   text-align: center;
   padding: 20px 10px;
+}
+
+.admin-pin-gate.hidden {
+  display: none;
 }
 
 .pin-card {

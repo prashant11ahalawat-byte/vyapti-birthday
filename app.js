@@ -797,16 +797,16 @@ function initFormInteractions() {
     });
   });
 
-  // Number steppers for Kids & Adults
+  // Number stepper for Kids Count
   document.querySelectorAll('.stepper-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-target');
       const input = document.getElementById(targetId);
       if (!input) return;
 
-      const min = parseInt(input.getAttribute('min') || '0', 10);
-      const max = parseInt(input.getAttribute('max') || '15', 10);
-      let val = parseInt(input.value || '0', 10);
+      const min = parseInt(input.getAttribute('min') || '1', 10);
+      const max = parseInt(input.getAttribute('max') || '10', 10);
+      let val = parseInt(input.value || '1', 10);
 
       if (btn.classList.contains('plus')) {
         if (val < max) val++;
@@ -847,8 +847,7 @@ function initFormInteractions() {
 
     const attendance = form.querySelector('input[name="attendance"]:checked')?.value || 'Yes';
     const guestPhone = (document.getElementById('guestPhone')?.value || '').trim();
-    const kidsCount = attendance === 'Yes' ? parseInt(document.getElementById('kidsCount')?.value || '0', 10) : 0;
-    const adultsCount = attendance === 'Yes' ? parseInt(document.getElementById('adultsCount')?.value || '0', 10) : 0;
+    const kidsCount = attendance === 'Yes' ? parseInt(document.getElementById('kidsCount')?.value || '1', 10) : 0;
     const wish = (wishTextarea?.value || '').trim();
 
     const rsvpData = {
@@ -857,7 +856,6 @@ function initFormInteractions() {
       attendance,
       guestPhone,
       kidsCount,
-      adultsCount,
       wish,
       timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })
     };
@@ -908,29 +906,29 @@ function displaySuccess(rsvp) {
   successCard.classList.remove('hidden');
 
   if (rsvp.attendance === 'Yes') {
-    successMessageText.textContent = `Woohoo! We have reserved seats for ${rsvp.adultsCount} Adult(s) and ${rsvp.kidsCount} Kid(s)!`;
+    const kidLabel = rsvp.kidsCount === 1 ? '1 Kid' : `${rsvp.kidsCount} Kids`;
+    successMessageText.textContent = `Woohoo! We have reserved a spot for ${kidLabel} at Vyapti's Kids-Only Party!`;
     summaryBox.innerHTML = `
-      <div><strong>Guest / Family:</strong> ${escapeHtml(rsvp.guestName)}</div>
+      <div><strong>Child / Guest:</strong> ${escapeHtml(rsvp.guestName)}</div>
       <div><strong>Status:</strong> Attending with Joy! 🎉</div>
-      <div><strong>Party Count:</strong> ${rsvp.adultsCount} Adult(s) + ${rsvp.kidsCount} Kid(s)</div>
+      <div><strong>Kids Attending:</strong> ${kidLabel}</div>
       <div><strong>Venue:</strong> Party Hall, Hatha Coco Nest, Yamalur</div>
       ${rsvp.wish ? `<div><strong>Your Wish for Vyapti:</strong> <em>"${escapeHtml(rsvp.wish)}"</em></div>` : ''}
     `;
   } else {
     successMessageText.textContent = `Thank you for your loving wishes for Vyapti! You will be warmly missed! 💌`;
     summaryBox.innerHTML = `
-      <div><strong>Guest / Family:</strong> ${escapeHtml(rsvp.guestName)}</div>
-      <div><strong>Status:</strong> Celebrating from Afar 💛</div>
+      <div><strong>Child / Guest:</strong> ${escapeHtml(rsvp.guestName)}</div>
+      <div><strong>Status:</strong> Sending Wishes from Afar 💛</div>
       ${rsvp.wish ? `<div><strong>Your Wish for Vyapti:</strong> <em>"${escapeHtml(rsvp.wish)}"</em></div>` : ''}
     `;
   }
 
-  let waText = `Hi Anshu & Prashant! Here is our RSVP for Vyapti's 2nd Birthday Party (Dec 9 @ Hatha Coco Nest):\n\n`;
-  waText += `*Family:* ${rsvp.guestName}\n`;
-  waText += `*Status:* ${rsvp.attendance === 'Yes' ? 'Attending with joy! 🎉' : 'Regretfully cannot attend 💛'}\n`;
+  let waText = `Hi Anshu & Prashant! Here is our RSVP for Vyapti's 2nd Birthday Kids Party (Dec 9 @ Hatha Coco Nest):\n\n`;
+  waText += `*Child / Guest:* ${rsvp.guestName}\n`;
+  waText += `*Status:* ${rsvp.attendance === 'Yes' ? 'Attending with joy! 🎉' : 'Sending wishes from afar 💛'}\n`;
   if (rsvp.attendance === 'Yes') {
-    waText += `*Adults:* ${rsvp.adultsCount}\n`;
-    waText += `*Kids:* ${rsvp.kidsCount}\n`;
+    waText += `*Kids Attending:* ${rsvp.kidsCount}\n`;
   }
   if (rsvp.wish) {
     waText += `*Wish for Vyapti:* "${rsvp.wish}"\n`;
@@ -1156,12 +1154,10 @@ function renderAdminTable() {
   const rsvps = getCombinedAdminRsvps();
   const tableBody = document.getElementById('rsvpTableBody');
   const statTotalRSVPs = document.getElementById('statTotalRSVPs');
-  const statTotalAdults = document.getElementById('statTotalAdults');
   const statTotalKids = document.getElementById('statTotalKids');
 
   updateRsvpCounterBadge();
 
-  let totalAdults = 0;
   let totalKids = 0;
 
   if (statTotalRSVPs) statTotalRSVPs.textContent = rsvps.length;
@@ -1169,8 +1165,7 @@ function renderAdminTable() {
   if (!tableBody) return;
 
   if (rsvps.length === 0) {
-    tableBody.innerHTML = `<tr><td colspan="7" class="empty-state">No RSVPs recorded yet.</td></tr>`;
-    if (statTotalAdults) statTotalAdults.textContent = '0';
+    tableBody.innerHTML = `<tr><td colspan="6" class="empty-state">No RSVPs recorded yet.</td></tr>`;
     if (statTotalKids) statTotalKids.textContent = '0';
     return;
   }
@@ -1178,7 +1173,6 @@ function renderAdminTable() {
   let rowsHtml = '';
   rsvps.forEach(item => {
     if (item.attendance === 'Yes') {
-      totalAdults += (item.adultsCount || 0);
       totalKids += (item.kidsCount || 0);
     }
 
@@ -1188,7 +1182,6 @@ function renderAdminTable() {
         <td>${escapeHtml(item.guestPhone || '-')}</td>
         <td><span style="display:inline-block;padding:2px 8px;border-radius:12px;font-size:0.8rem;background:${item.attendance === 'Yes' ? '#d8f3dc;color:#1b4332' : '#fee2e2;color:#991b1b'}">${item.attendance === 'Yes' ? 'Attending' : 'Decline'}</span></td>
         <td>${item.kidsCount || 0}</td>
-        <td>${item.adultsCount || 0}</td>
         <td style="max-width:200px;font-size:0.85rem;">${escapeHtml(item.wish || '-')}</td>
         <td style="font-size:0.8rem;color:#777;">${escapeHtml(item.timestamp || '-')}</td>
       </tr>
@@ -1196,7 +1189,6 @@ function renderAdminTable() {
   });
 
   tableBody.innerHTML = rowsHtml;
-  if (statTotalAdults) statTotalAdults.textContent = totalAdults;
   if (statTotalKids) statTotalKids.textContent = totalKids;
 }
 
@@ -1207,13 +1199,12 @@ function exportToCsv() {
     return;
   }
 
-  const headers = ['Family Name', 'Phone', 'Attendance', 'Kids Count', 'Adults Count', 'Wish', 'Submission Time'];
+  const headers = ['Child Name', 'Parent Phone', 'Attendance', 'Kids Count', 'Wish', 'Submission Time'];
   const rows = rsvps.map(r => [
     `"${(r.guestName || '').replace(/"/g, '""')}"`,
     `"${(r.guestPhone || '').replace(/"/g, '""')}"`,
     `"${r.attendance || ''}"`,
     r.kidsCount || 0,
-    r.adultsCount || 0,
     `"${(r.wish || '').replace(/"/g, '""')}"`,
     `"${r.timestamp || ''}"`
   ]);

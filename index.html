@@ -360,7 +360,7 @@
         <div class="detail-text">
           <h4>Dress Code</h4>
           <p class="primary-detail dress-highlight">Safari / Jungle Chic 🌿🐾</p>
-          <p class="secondary-detail">Earthy tones, khakis, greens, florals, or fun animal prints! (Comfy shoes for chasing toddlers!)</p>
+          <p class="secondary-detail">Earthy tones, greens, florals, or cute animal prints — comfy clothes for the kiddos to run and play!</p>
         </div>
       </div>
     </div>
@@ -370,11 +370,11 @@
   <section class="rsvp-section" id="rsvp">
     <div class="rsvp-container">
       <div class="rsvp-header">
-        <div class="leaf-banner">🎟️ RSVP TO THE PLAYHOUSE SAFARI</div>
-        <h2>Will You Be Joining The Fun?</h2>
-        <p>Please let us know by <strong>December 5, 2026</strong> so we can ensure wonderful arrangements for your family!</p>
+        <div class="leaf-banner">🎟️ KIDS-ONLY PLAYHOUSE SAFARI</div>
+        <h2>Reserve Your Little One's Spot!</h2>
+        <p><strong>Kids-Only Party 🎈</strong> — Please RSVP by <strong>December 5, 2026</strong> so we can arrange treats, games & seats for the kiddos!</p>
         <div class="veg-menu-note" aria-label="All-Vegetarian Menu">
-          <span>🌱</span> <strong>All-Vegetarian Menu:</strong> Pure veg snacks & dinner feast for kids and adults!
+          <span>🌱</span> <strong>All-Vegetarian Menu:</strong> Pure veg snacks & dinner feast specially curated for kids!
         </div>
       </div>
 
@@ -382,66 +382,55 @@
         
         <!-- Attendance Toggle -->
         <div class="form-group attendance-group">
-          <label class="group-label">Are you attending? *</label>
+          <label class="group-label">Will your child be attending? *</label>
           <div class="attendance-options">
             <label class="radio-pill active" id="pillYes">
               <input type="radio" name="attendance" value="Yes" checked>
-              <span>🎉 YAY! We'll Be There!</span>
+              <span>🎉 YAY! Count Us In!</span>
             </label>
             <label class="radio-pill" id="pillNo">
               <input type="radio" name="attendance" value="Regretfully No">
-              <span>💌 Celebrating from afar</span>
+              <span>💌 Sending Wishes from Afar</span>
             </label>
           </div>
         </div>
 
-        <!-- Attending Fields Container -->
+        <!-- Guest / Child Name -->
+        <div class="form-group">
+          <label for="guestName">Child / Guest Name(s) *</label>
+          <input 
+            type="text" 
+            id="guestName" 
+            name="guestName" 
+            placeholder="e.g. Aarav & Ananya Sharma" 
+            required
+            autocomplete="name"
+          >
+          <span class="field-error" id="nameError">Please enter your child's name</span>
+        </div>
+
+        <!-- Parent Phone Number (WhatsApp) -->
+        <div class="form-group">
+          <label for="guestPhone">Parent's WhatsApp / Mobile Number</label>
+          <input 
+            type="tel" 
+            id="guestPhone" 
+            name="guestPhone" 
+            placeholder="e.g. +91 98765 43210" 
+            autocomplete="tel"
+          >
+        </div>
+
+        <!-- Attending Count Container (hidden if sending wishes from afar) -->
         <div id="attendingFields">
-          <!-- Guest Name -->
-          <div class="form-group">
-            <label for="guestName">Family / Guest Name(s) *</label>
-            <input 
-              type="text" 
-              id="guestName" 
-              name="guestName" 
-              placeholder="e.g. Rahul & Priya Sharma" 
-              required
-              autocomplete="name"
-            >
-            <span class="field-error" id="nameError">Please enter your family name</span>
-          </div>
-
-          <!-- Phone Number (WhatsApp) -->
-          <div class="form-group">
-            <label for="guestPhone">WhatsApp / Mobile Number</label>
-            <input 
-              type="tel" 
-              id="guestPhone" 
-              name="guestPhone" 
-              placeholder="e.g. +91 98765 43210" 
-              autocomplete="tel"
-            >
-          </div>
-
-          <!-- Guest Count Steppers -->
+          <!-- Kids Count Stepper -->
           <div class="counter-row">
-            <!-- Kids Counter -->
             <div class="form-group counter-group">
-              <label for="kidsCount">👶 Number of Kids</label>
+              <label for="kidsCount">🎈 Number of Kids Attending *</label>
               <div class="stepper-controls">
                 <button type="button" class="stepper-btn minus" data-target="kidsCount" aria-label="Decrease kids count">−</button>
-                <input type="number" id="kidsCount" name="kidsCount" value="1" min="0" max="10" readonly>
+                <input type="number" id="kidsCount" name="kidsCount" value="1" min="1" max="10" readonly>
                 <button type="button" class="stepper-btn plus" data-target="kidsCount" aria-label="Increase kids count">+</button>
-              </div>
-            </div>
-
-            <!-- Adults Counter -->
-            <div class="form-group counter-group">
-              <label for="adultsCount">🧑 Number of Adults *</label>
-              <div class="stepper-controls">
-                <button type="button" class="stepper-btn minus" data-target="adultsCount" aria-label="Decrease adults count">−</button>
-                <input type="number" id="adultsCount" name="adultsCount" value="2" min="1" max="10" readonly>
-                <button type="button" class="stepper-btn plus" data-target="adultsCount" aria-label="Increase adults count">+</button>
               </div>
             </div>
           </div>
@@ -475,7 +464,7 @@
       <div id="rsvpSuccessCard" class="success-card hidden" role="alert">
         <div class="success-badge">🎊 RSVP CONFIRMED! 🎊</div>
         <h3>Woohoo! You're on the Safari List! 🐾</h3>
-        <p class="success-message" id="successMessageText">Thank you! We can't wait to celebrate Vyapti's 2nd birthday with your family!</p>
+        <p class="success-message" id="successMessageText">Thank you! We can't wait to celebrate Vyapti's 2nd birthday with the kiddos!</p>
 
         <div class="summary-box" id="rsvpSummaryBox">
           <!-- Injected via app.js -->
@@ -537,33 +526,31 @@
       <div id="adminPrivateContent" class="admin-private-content hidden">
         <div class="dashboard-header">
           <div class="header-with-badge">
-            <h3>📋 Private RSVP Guest List (Vyapti's Birthday)</h3>
+            <h3>📋 Private Kids RSVP List (Vyapti's Birthday)</h3>
             <span class="admin-badge">Admin Mode Active</span>
           </div>
-          <p>Real-time guest list and catering counts.</p>
+          <p>Real-time kids guest list and headcount.</p>
         </div>
 
         <div class="stats-pills">
-          <div class="stat-pill"><span id="statTotalRSVPs">0</span> Families</div>
-          <div class="stat-pill"><span id="statTotalAdults">0</span> Adults 🧑</div>
-          <div class="stat-pill"><span id="statTotalKids">0</span> Kids 👶</div>
+          <div class="stat-pill"><span id="statTotalRSVPs">0</span> RSVPs</div>
+          <div class="stat-pill"><span id="statTotalKids">0</span> Total Kids 👶</div>
         </div>
 
         <div class="table-responsive">
           <table class="rsvp-table" id="rsvpTable">
             <thead>
               <tr>
-                <th>Family Name</th>
-                <th>Phone</th>
+                <th>Child Name(s)</th>
+                <th>Parent Phone</th>
                 <th>Status</th>
                 <th>Kids</th>
-                <th>Adults</th>
                 <th>Wish</th>
                 <th>Time</th>
               </tr>
             </thead>
             <tbody id="rsvpTableBody">
-              <tr><td colspan="7" class="empty-state">No RSVPs recorded yet.</td></tr>
+              <tr><td colspan="6" class="empty-state">No RSVPs recorded yet.</td></tr>
             </tbody>
           </table>
         </div>
