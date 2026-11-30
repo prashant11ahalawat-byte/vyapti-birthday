@@ -1,10 +1,11 @@
 /**
- * Vyapti Ahalawat's 2nd Birthday - "TWO WILD" Safari RSVP Application
+ * Vyapti Ahalawat's 2nd Birthday - "TWO SWEET" Candy & Ice Cream RSVP Application
  * Features:
- * - Full-body roaming animals with authentic walking/swimming cycles
- * - Interactive synthesized animal sounds, balloon pops & party horn
- * - Google Sheets cloud webhook sync & WhatsApp RSVP confirmations
- * - PIN-protected organizer dashboard
+ * - Candy Land & Ice Cream Parlor scenery with interactive slide & candy lagoon
+ * - Full-body roaming animals with authentic walking/swimming cycles & sounds
+ * - Foreground poppable balloons, slide whistle, & pooled canvas confetti
+ * - Google Sheets two-way sync & WhatsApp RSVP confirmations
+ * - PIN-protected organizer dashboard (Kids-Only party)
  */
 
 const CONFIG = {
@@ -452,8 +453,8 @@ const SOUND_BUBBLES = {
   bear: '🐻 Friendly Bear Hug!',
   pig: '🐷 Oink oink-snort!',
   monkey: '🐵 Ooh-ooh-aah!',
-  dolphin: '🐬 Splash & Chitter!',
-  slide: '🛝 Wheee! Slide Time!'
+  dolphin: '🐬 Splash in Candy Lagoon!',
+  slide: '🍦 Wheee! Ice Cream Slide!'
 };
 
 /** Bind accessible click and Enter/Space keyboard activation onto an interactive actor. */
@@ -540,22 +541,34 @@ function createRoamingAnimal(stage, config) {
   let dir = config.direction; // 1 = right, -1 = left
   let speed = config.speed * (0.85 + Math.random() * 0.3);
   let isPaused = false;
+  let minX = -width * 0.25;
+  let maxX = window.innerWidth - width * 0.6;
 
-  function calcY() {
+  function calcBounds() {
     height = el.offsetHeight || 90;
     width = el.offsetWidth || 140;
-    const isMobile = window.innerWidth <= 768;
+    const screenWidth = window.innerWidth;
+    const isMobile = screenWidth <= 768;
+
     if (config.habitat === 'canopy') {
-      // Anchored strictly along top canopy border so it never overlaps hero title on mobile
+      // Anchored strictly along top canopy border so it stays above hero badge and clear of top-right controls
       y = isMobile ? 4 : Math.max(10, Math.min(window.innerHeight * 0.035, 25));
+      minX = 6;
+      const fabBox = document.querySelector('.floating-fun-controls')?.getBoundingClientRect();
+      const safeRight = (fabBox && fabBox.left > 0) ? (fabBox.left - 8) : (screenWidth - 235);
+      maxX = Math.max(minX + 10, safeRight - width);
+      if (x > maxX) x = maxX;
+      if (x < minX) x = minX;
     } else {
-      // Lifted on mobile above the 62px sticky RSVP bar so grass & walking feet remain visible
+      // Lifted on mobile above the 62px sticky RSVP bar so frosted ground & walking feet remain visible
       const bottomOffset = (config.bottomOffset || 36) + (isMobile ? 54 : 0);
       y = Math.max(10, window.innerHeight - bottomOffset - height);
+      minX = -width * 0.25;
+      maxX = screenWidth - width * 0.6;
     }
   }
 
-  calcY();
+  calcBounds();
 
   function updateTransform() {
     // el is ONLY translated, NEVER flipped with scaleX so speech bubbles stay un-mirrored
@@ -566,7 +579,7 @@ function createRoamingAnimal(stage, config) {
   }
 
   function handleResize() {
-    calcY();
+    calcBounds();
   }
 
   window.addEventListener('resize', handleResize);
@@ -577,17 +590,9 @@ function createRoamingAnimal(stage, config) {
     if (!isPaused) {
       x += speed * dir;
 
-      const screenWidth = window.innerWidth;
-      const boundMargin = width * 0.6;
-      const isMobile = screenWidth <= 768;
-
-      // Turn around smoothly: canopy monkey turns around before top-right buttons
-      const rightMargin = (config.habitat === 'canopy') ? (isMobile ? 180 : 190) : boundMargin;
-      const leftMargin = (config.habitat === 'canopy') ? 8 : -width * 0.25;
-
-      if (dir === 1 && x > screenWidth - rightMargin) {
+      if (dir === 1 && x >= maxX) {
         dir = -1;
-      } else if (dir === -1 && x < leftMargin) {
+      } else if (dir === -1 && x <= minX) {
         dir = 1;
       }
 
@@ -647,7 +652,7 @@ function initPoppableBalloons() {
   if (!container) return;
 
   const colors = [
-    '#e63946', '#ffb703', '#52b788', '#219ebc', '#fb8500', '#ff70a6', '#8ac926', '#9d4edd'
+    '#ff70a6', '#ffb703', '#80ed99', '#38bdf8', '#ff9e64', '#e63946', '#cdb4db', '#4cc9f0'
   ];
 
   function createBalloon() {
@@ -924,16 +929,16 @@ function displaySuccess(rsvp) {
     `;
   }
 
-  let waText = `Hi Anshu & Prashant! Here is our RSVP for Vyapti's 2nd Birthday Kids Party (Dec 9 @ Hatha Coco Nest):\n\n`;
+  let waText = `Hi Anshu & Prashant! Here is our RSVP for Vyapti's 2nd Birthday Candy & Ice Cream Party (Dec 9 @ Hatha Coco Nest):\n\n`;
   waText += `*Child / Guest:* ${rsvp.guestName}\n`;
-  waText += `*Status:* ${rsvp.attendance === 'Yes' ? 'Attending with joy! 🎉' : 'Sending wishes from afar 💛'}\n`;
+  waText += `*Status:* ${rsvp.attendance === 'Yes' ? 'Attending with joy! 🍦🎉' : 'Sending wishes from afar 💛'}\n`;
   if (rsvp.attendance === 'Yes') {
     waText += `*Kids Attending:* ${rsvp.kidsCount}\n`;
   }
   if (rsvp.wish) {
     waText += `*Wish for Vyapti:* "${rsvp.wish}"\n`;
   }
-  waText += `\nCan't wait to celebrate! 🎂🎈`;
+  waText += `\nCan't wait to celebrate! 🧁🍭`;
 
   whatsappShareBtn.onclick = () => {
     const encoded = encodeURIComponent(waText);
@@ -1000,7 +1005,7 @@ function renderWishesGrid(wishes) {
     return;
   }
 
-  const icons = ['🌸', '✨', '🎈', '🦁', '👑', '💖', '🍭', '⭐'];
+  const icons = ['🍦', '🍭', '🧁', '🍬', '🍓', '👑', '🎂', '✨'];
 
   wishesGrid.innerHTML = wishes.map((item, idx) => `
     <div class="wish-card">
@@ -1028,7 +1033,7 @@ function addPublicWish(newWish) {
   const cardHtml = `
     <div class="wish-card" style="animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);">
       <div class="wish-card-header">
-        <div class="wish-avatar">✨</div>
+        <div class="wish-avatar">🍦</div>
         <div>
           <div class="wish-author">${escapeHtml(newWish.author)}</div>
           <div class="wish-date">${escapeHtml(newWish.date)}</div>
@@ -1291,8 +1296,8 @@ function initCalendarLink() {
   const calBtn = document.getElementById('addToCalendarBtn');
   if (!calBtn) return;
 
-  const eventTitle = encodeURIComponent("🎂 Vyapti Ahalawat's 2nd Birthday Party - TWO WILD!");
-  const eventDetails = encodeURIComponent("Celebrate Vyapti Ahalawat's 2nd Birthday!\n\nTheme: Jungle Safari Playhouse 🎬🌿\nMenu: 100% Pure Vegetarian Feast\nDress Code: Safari / Jungle Chic\nCake Cutting: 6:45 PM\nHosted by Anshu & Prashant (A-307)");
+  const eventTitle = encodeURIComponent("🎂 Vyapti Ahalawat's 2nd Birthday Party - TWO SWEET! 🍦");
+  const eventDetails = encodeURIComponent("Celebrate Vyapti Ahalawat's 2nd Birthday!\n\nTheme: Two Sweet Candy & Ice Cream Kids Party 🍦🍭\nMenu: 100% Pure Vegetarian Feast\nCake Cutting: 6:45 PM\nHosted by Anshu & Prashant (A-307)");
   const eventLocation = encodeURIComponent("Party Hall, Hatha Coco Nest, Kempapura Main Road, Yamalur, Bangalore - 560037");
   const startTime = "20261209T113000Z";
   const endTime = "20261209T150000Z";
@@ -1318,7 +1323,7 @@ function triggerConfetti(particleCount = 80, originX = null, originY = null) {
     canvas.height = window.innerHeight;
   }
 
-  const colors = ['#e63946', '#ffb703', '#52b788', '#219ebc', '#fb8500', '#ff70a6', '#f4a261'];
+  const colors = ['#ff4d6d', '#ffb703', '#80ed99', '#38bdf8', '#ff8fab', '#f4a261', '#cdb4db'];
   const cx = typeof originX === 'number' ? originX : window.innerWidth / 2;
   const cy = typeof originY === 'number' ? originY : window.innerHeight * 0.35;
   const spreadX = typeof originX === 'number' ? 40 : 220;

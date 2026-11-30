@@ -8,8 +8,8 @@
 * **Venue:** Party Hall, Hatha Coco Nest, Kempapura Main Road, Yamalur, Bangalore, Karnataka - 560037
 * **Host Address:** Anshu & Prashant, A-307, Hatha Coco Nest, Kempapura Main Road, Yamalur, Bangalore - 560037
 * **Contact Numbers:** 9557046638 (Prashant) / 9096898002 (Anshu)
-* **Theme:** "Two Wild" Jungle Safari (Our Naughty Little Chatterbox Turning Two! 🦁🌿)
-* **Catering:** 100% Pure Vegetarian Feast 🌱
+* **Theme:** "Two Sweet" Candy & Ice Cream (Our Naughty Little Chatterbox Turning Two! 🍦🍭)
+* **Catering:** 100% Pure Vegetarian Feast 🌱 (Kids-Only Party)
 * **Live RSVP Website:** https://prashant11ahalawat-byte.github.io/vyapti-birthday/
 
 ---
@@ -28,13 +28,13 @@
 - [ ] Arrange kid-safe servingware (plates, cups, tissues, spoons)
 
 ### 3. Cake (1.5 kg)
-- [ ] Choose flavor & 2nd birthday safari theme design (1.5 kg)
+- [ ] Choose flavor & 2nd birthday Candy & Ice Cream theme design (1.5 kg)
 - [ ] Place order with bakery
 - [ ] Confirm delivery/pickup time for December 9 (by 4:00 PM)
 - [ ] Buy cake knife, number "2" candle, and sparklers
 
 ### 4. Decoration
-- [ ] Finalize safari backdrop, balloon arch, and table decor
+- [ ] Finalize pastel Candy & Ice Cream backdrop, balloon arch, and sweet table decor
 - [ ] Book decorator or order DIY decor supplies
 - [ ] Arrange welcome board & photo booth props
 

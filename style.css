@@ -1,34 +1,34 @@
 /* ========================================================
-   VYAPTI AHALAWAT'S 2ND BIRTHDAY - CARTOONY SAFARI LANDSCAPE
-   Layered Scenery, Tree Canopy, Lagoon Pond & Habitat Animals
+   VYAPTI AHALAWAT'S 2ND BIRTHDAY - TWO SWEET CANDY & ICE CREAM THEME
+   Layered Scenery, Candy Swirl Canopy, Sugarberry Lagoon & Party Animals
    ======================================================== */
 
 :root {
-  --jungle-dark: #1b4332;
-  --jungle-primary: #2d6a4f;
-  --jungle-leaf: #40916c;
-  --jungle-accent: #52b788;
-  --jungle-light: #d8f3dc;
-  --safari-cream: #fefae0;
-  --safari-sand: #faedcd;
-  --safari-gold: #f4a261;
-  --safari-orange: #e76f51;
-  --sun-yellow: #ffb703;
+  --jungle-dark: #4a1942;        /* Cocoa-Berry Dark Ink (High contrast on cream/white) */
+  --jungle-primary: #d6336c;     /* Strawberry Sorbet Berry */
+  --jungle-leaf: #e64980;        /* Raspberry Swirl */
+  --jungle-accent: #52b788;      /* Pistachio Mint Accent */
+  --jungle-light: #ffe5ec;       /* Soft Cotton Candy Pink */
+  --safari-cream: #fffaf3;       /* Warm Vanilla Bean Cream */
+  --safari-sand: #ffd6e0;        /* Strawberry Milkshake Pastel */
+  --safari-gold: #f4a261;        /* Waffle Cone Caramel */
+  --safari-orange: #e63946;      /* Cherry Glaze */
+  --sun-yellow: #ffb703;         /* Buttercream / Lemon Drop */
   --berry-pink: #ff70a6;
-  --sky-blue: #3a86ff;
+  --sky-blue: #38bdf8;
   --water-blue: #0284c7;
   --water-light: #38bdf8;
-  /* PVR Play House Theatre Accent Palette */
+  /* Candy & Playhouse Pop Accents */
   --playhouse-red: #e63946;
   --playhouse-yellow: #ffb703;
   --playhouse-blue: #219ebc;
-  --playhouse-lime: #70e000;
+  --playhouse-lime: #52b788;
   --playhouse-orange: #fb8500;
-  --playhouse-navy: #1d3557;
+  --playhouse-navy: #432818;
   --white: #ffffff;
-  --dark-text: #212529;
-  --gray-subtext: #495057;
-  --gray-border: #e9ecef;
+  --dark-text: #2b1d28;
+  --gray-subtext: #594454;
+  --gray-border: #f3e5eb;
   --card-bg: #ffffff;
   
   --font-heading: 'Fredoka', cursive, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -39,9 +39,9 @@
   --radius-lg: 32px;
   --radius-full: 9999px;
   
-  --shadow-sm: 0 4px 12px rgba(45, 106, 79, 0.08);
-  --shadow-md: 0 8px 24px rgba(45, 106, 79, 0.12);
-  --shadow-lg: 0 16px 36px rgba(45, 106, 79, 0.16);
+  --shadow-sm: 0 4px 12px rgba(214, 51, 108, 0.08);
+  --shadow-md: 0 8px 24px rgba(214, 51, 108, 0.12);
+  --shadow-lg: 0 16px 36px rgba(74, 25, 66, 0.14);
   --shadow-float: 0 12px 28px rgba(0, 0, 0, 0.1);
 }
 
@@ -62,11 +62,11 @@ body {
   line-height: 1.6;
   color: var(--dark-text);
   background-color: var(--safari-cream);
-  /* Subtle multi-color PVR Play House confetti polka-dot pattern on warm cream */
+  /* Subtle pastel ice-cream sprinkles pattern on warm vanilla cream */
   background-image: 
-    radial-gradient(rgba(230, 57, 70, 0.16) 2px, transparent 2px),
+    radial-gradient(rgba(255, 112, 166, 0.22) 2px, transparent 2px),
     radial-gradient(rgba(255, 183, 3, 0.22) 2px, transparent 2px),
-    radial-gradient(rgba(33, 158, 188, 0.16) 2px, transparent 2px),
+    radial-gradient(rgba(56, 189, 248, 0.18) 2px, transparent 2px),
     radial-gradient(rgba(82, 183, 136, 0.2) 2px, var(--safari-cream) 2px);
   background-size: 56px 56px;
   background-position: 0 0, 28px 14px, 14px 36px, 42px 42px;
@@ -83,7 +83,7 @@ body {
 }
 
 /* ========================================================
-   1. CARTOONY SAFARI & JUNGLE LANDSCAPE ENVIRONMENT
+   1. CANDY & ICE CREAM LANDSCAPE ENVIRONMENT
    ======================================================== */
 .safari-landscape-bg {
   position: fixed;
@@ -93,14 +93,14 @@ body {
   overflow: hidden;
 }
 
-/* Warm, Gentle Safari Sky Gradient */
+/* Soft Cotton-Candy & Vanilla Sky Gradient */
 .safari-sky {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 48vh;
-  background: linear-gradient(180deg, rgba(250, 237, 205, 0.5) 0%, rgba(254, 250, 224, 0.2) 65%, transparent 100%);
+  background: linear-gradient(180deg, rgba(255, 229, 236, 0.55) 0%, rgba(255, 250, 243, 0.25) 65%, transparent 100%);
 }
 
 .safari-sun {
@@ -110,8 +110,8 @@ body {
   width: 85px;
   height: 85px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fefae0 25%, #f4a261 80%, #e76f51 100%);
-  box-shadow: 0 0 35px rgba(244, 162, 97, 0.35);
+  background: radial-gradient(circle, #fff8e1 25%, #ffd166 75%, #ff8fab 100%);
+  box-shadow: 0 0 35px rgba(255, 183, 3, 0.35);
   animation: sunGlow 4s infinite alternate ease-in-out;
 }
 
@@ -1018,7 +1018,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #2d6a4f, #1b4332);
+  background: linear-gradient(135deg, #e64980, #c2255c);
   color: var(--white);
   font-family: var(--font-heading);
   font-size: 1.1rem;
@@ -1026,13 +1026,13 @@ body {
   text-decoration: none;
   padding: 12px 28px;
   border-radius: var(--radius-full);
-  box-shadow: 0 6px 18px rgba(45, 106, 79, 0.35);
+  box-shadow: 0 6px 18px rgba(214, 51, 108, 0.32);
   transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .cta-primary-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(45, 106, 79, 0.45);
+  box-shadow: 0 10px 24px rgba(214, 51, 108, 0.42);
 }
 
 .cta-popper-btn {
@@ -1129,7 +1129,7 @@ body {
 }
 
 .countdown-card {
-  background: linear-gradient(145deg, #1b4332 0%, #1d3557 100%);
+  background: linear-gradient(145deg, #6d2859 0%, #432818 100%);
   color: var(--white);
   border-radius: var(--radius-md);
   padding: 20px 18px 22px;
@@ -1137,7 +1137,7 @@ body {
   box-shadow: var(--shadow-md);
   position: relative;
   overflow: hidden;
-  border: 3px solid rgba(255, 183, 3, 0.55);
+  border: 3px solid rgba(255, 183, 3, 0.6);
 }
 
 .marquee-lights-row {
@@ -1336,11 +1336,9 @@ body {
 }
 
 .date-bg { background: #e0f2fe; }
-.time-bg { background: #fef3c7; }
-.venue-bg { background: #dcfce7; }
-.host-bg { background: #fef9c3; }
-.contact-bg { background: #e0e7ff; }
-.dress-bg { background: #ffedd5; }
+.venue-bg { background: #ffe5ec; }
+.host-bg { background: #fef3c7; }
+.contact-bg { background: #d8f3dc; }
 
 .detail-text {
   flex: 1;
@@ -1469,23 +1467,6 @@ body {
   background: #bbf7d0;
 }
 
-.venue-card,
-.host-card,
-.contact-card,
-.dress-code-card {
-  grid-column: 1 / -1;
-}
-
-.dress-code-card {
-  background: linear-gradient(to right, rgba(255, 250, 243, 0.95), rgba(255, 255, 255, 0.95));
-  border: 2px dashed var(--safari-gold);
-}
-
-.dress-highlight {
-  color: var(--safari-orange) !important;
-  font-size: 1.1rem !important;
-}
-
 /* ========================================================
    8. INTERACTIVE RSVP FORM SECTION
    ======================================================== */
@@ -1503,7 +1484,7 @@ body {
   border-radius: var(--radius-lg);
   padding: 32px 24px;
   box-shadow: var(--shadow-lg);
-  border: 3px solid var(--jungle-accent);
+  border: 3px solid #ff8fab;
   position: relative;
 }
 
@@ -1748,14 +1729,14 @@ body {
   padding: 16px 24px;
   border-radius: var(--radius-full);
   border: none;
-  background: linear-gradient(135deg, #2d6a4f, #1b4332);
+  background: linear-gradient(135deg, #e64980, #c2255c);
   color: var(--white);
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(45, 106, 79, 0.35);
+  box-shadow: 0 8px 20px rgba(214, 51, 108, 0.32);
   transition: transform 0.15s, box-shadow 0.15s;
   min-height: 58px;
   touch-action: manipulation;
@@ -1763,7 +1744,7 @@ body {
 
 .submit-rsvp-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(45, 106, 79, 0.45);
+  box-shadow: 0 12px 24px rgba(214, 51, 108, 0.42);
 }
 
 .submit-rsvp-btn:active {
