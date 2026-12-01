@@ -2149,6 +2149,22 @@ body {
   background: #fdfdfd;
 }
 
+.delete-rsvp-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+}
+
+.delete-rsvp-btn:hover {
+  background: #fecaca;
+  transform: scale(1.06);
+}
+
 .empty-state {
   text-align: center;
   color: var(--gray-subtext);

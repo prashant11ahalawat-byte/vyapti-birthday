@@ -967,7 +967,7 @@ function displaySuccess(rsvp) {
 /* ========================================================
    7. PUBLIC BIRTHDAY WISHES WALL
    ======================================================== */
-function mergeLocalAndCloudWishes(cloudWishes, localRsvps) {
+function mergeLocalAndCloudWishes(cloudWishes, localRsvps, cloudLoaded = false) {
   const seen = new Set();
   const combined = [];
 
@@ -978,12 +978,13 @@ function mergeLocalAndCloudWishes(cloudWishes, localRsvps) {
     combined.push(item);
   }
 
+  cloudWishes.forEach(w => pushUnique(w));
   localRsvps.forEach(r => {
-    if (r.wish && r.wish.trim()) {
+    if (cloudLoaded && r && r.syncedToCloud === true) return;
+    if (r && r.wish && r.wish.trim()) {
       pushUnique({ author: r.guestName, wish: r.wish, date: r.timestamp || 'Recently' });
     }
   });
-  cloudWishes.forEach(w => pushUnique(w));
   return combined;
 }
 
@@ -992,7 +993,7 @@ function initPublicWishesWall() {
   if (!wishesGrid) return;
 
   const storedRsvps = getStoredRsvps();
-  const localWishes = mergeLocalAndCloudWishes([], storedRsvps);
+  const localWishes = mergeLocalAndCloudWishes([], storedRsvps, false);
   renderWishesGrid(localWishes);
 
   const cloudUrl = getCloudApiUrl();
@@ -1006,7 +1007,7 @@ function initPublicWishesWall() {
     })
     .then(payload => {
       if (payload && payload.status === 'success' && Array.isArray(payload.wishes)) {
-        renderWishesGrid(mergeLocalAndCloudWishes(payload.wishes, getStoredRsvps()));
+        renderWishesGrid(mergeLocalAndCloudWishes(payload.wishes, getStoredRsvps(), true));
       }
     })
     .catch(err => console.warn('Could not load cloud wishes:', err));
@@ -1071,8 +1072,42 @@ function addPublicWish(newWish) {
    8. PRIVATE ORGANIZER ADMIN DASHBOARD (PIN PROTECTED)
    ======================================================== */
 let cloudAdminRsvpsCache = null;
+let activeAdminPin = '';
+
+function pruneDeletedSyncedLocalRsvps(cloudRsvps) {
+  const cloudIdSet = new Set((cloudRsvps || []).map(r => r && r.id).filter(Boolean));
+  const local = getStoredRsvps();
+  const filtered = local.filter(item => {
+    if (!item) return false;
+    if (item.syncedToCloud !== true) return true;
+    return Boolean(item.id && cloudIdSet.has(item.id));
+  });
+  if (filtered.length !== local.length) {
+    try {
+      localStorage.setItem(CONFIG.LOCAL_STORAGE_RSVP_KEY, JSON.stringify(filtered));
+    } catch (e) {
+      console.error('Failed to prune localStorage:', e);
+    }
+  }
+}
+
+function removeLocalRsvpByIdOrMatch(rsvpId, guestName) {
+  const local = getStoredRsvps();
+  const filtered = local.filter(item => {
+    if (!item) return false;
+    if (rsvpId && item.id === rsvpId) return false;
+    if (!rsvpId && guestName && (item.guestName || '').trim() === guestName.trim()) return false;
+    return true;
+  });
+  try {
+    localStorage.setItem(CONFIG.LOCAL_STORAGE_RSVP_KEY, JSON.stringify(filtered));
+  } catch (e) {
+    console.error('Failed to update localStorage:', e);
+  }
+}
 
 function unlockAndLoadAdmin(pinGate, privateContent, pinErrorMsg, enteredPin) {
+  activeAdminPin = enteredPin;
   pinGate.classList.add('hidden');
   privateContent.classList.remove('hidden');
   pinErrorMsg.classList.add('hidden');
@@ -1099,6 +1134,7 @@ function unlockAndLoadAdmin(pinGate, privateContent, pinErrorMsg, enteredPin) {
     .then(payload => {
       if (payload && payload.status === 'success' && Array.isArray(payload.rsvps)) {
         cloudAdminRsvpsCache = payload.rsvps;
+        pruneDeletedSyncedLocalRsvps(payload.rsvps);
         renderAdminTable();
       }
     })
@@ -1107,7 +1143,7 @@ function unlockAndLoadAdmin(pinGate, privateContent, pinErrorMsg, enteredPin) {
 
 function getCombinedAdminRsvps() {
   const local = getStoredRsvps();
-  if (!Array.isArray(cloudAdminRsvpsCache) || cloudAdminRsvpsCache.length === 0) {
+  if (!Array.isArray(cloudAdminRsvpsCache)) {
     return local;
   }
   const seen = new Set();
@@ -1126,8 +1162,48 @@ function getCombinedAdminRsvps() {
     merged.push(item);
   }
   cloudAdminRsvpsCache.forEach(pushUnique);
-  local.forEach(pushUnique);
+  local.filter(item => item && item.syncedToCloud !== true).forEach(pushUnique);
   return merged;
+}
+
+async function handleDeleteRsvp(rsvpId, guestName, btn) {
+  if (!confirm(`Remove RSVP entry for "${guestName || 'this guest'}"?`)) return;
+
+  const cloudUrl = getCloudApiUrl();
+  const isCloudWorker = Boolean(cloudUrl && !cloudUrl.includes('script.google.com'));
+  if (btn) btn.disabled = true;
+
+  try {
+    if (isCloudWorker && rsvpId) {
+      const sep = cloudUrl.includes('?') ? '&' : '?';
+      const res = await fetch(`${cloudUrl}${sep}action=delete`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Organizer-Pin': activeAdminPin
+        },
+        body: JSON.stringify({ id: rsvpId })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      if (payload?.status !== 'success') throw new Error(payload?.message || 'Delete failed');
+    }
+
+    if (Array.isArray(cloudAdminRsvpsCache)) {
+      cloudAdminRsvpsCache = cloudAdminRsvpsCache.filter(r => {
+        if (rsvpId && r.id) return r.id !== rsvpId;
+        return (r.guestName || '').trim() !== (guestName || '').trim();
+      });
+    }
+    removeLocalRsvpByIdOrMatch(rsvpId, guestName);
+    renderAdminTable();
+    initPublicWishesWall();
+  } catch (err) {
+    console.warn('Could not delete RSVP:', err);
+    alert('Could not delete entry from cloud. Please try again.');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 function initAdminDashboard() {
@@ -1141,6 +1217,7 @@ function initAdminDashboard() {
   const lockBtn = document.getElementById('lockDashboardBtn');
   const exportBtn = document.getElementById('exportCsvBtn');
   const clearBtn = document.getElementById('clearAllRsvpsBtn');
+  const tableBody = document.getElementById('rsvpTableBody');
 
   toggleBtn?.addEventListener('click', () => {
     const isHidden = dashboard.classList.contains('hidden');
@@ -1170,6 +1247,7 @@ function initAdminDashboard() {
   });
 
   lockBtn?.addEventListener('click', () => {
+    activeAdminPin = '';
     privateContent.classList.add('hidden');
     pinGate.classList.remove('hidden');
     if (pinInput) pinInput.value = '';
@@ -1183,6 +1261,12 @@ function initAdminDashboard() {
       renderAdminTable();
       initPublicWishesWall();
     }
+  });
+
+  tableBody?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.delete-rsvp-btn');
+    if (!btn) return;
+    handleDeleteRsvp(btn.dataset.rsvpId || '', btn.dataset.rsvpName || '', btn);
   });
 
   updateRsvpCounterBadge();
@@ -1209,7 +1293,7 @@ function renderAdminTable() {
   if (!tableBody) return;
 
   if (rsvps.length === 0) {
-    tableBody.innerHTML = `<tr><td colspan="6" class="empty-state">No RSVPs recorded yet.</td></tr>`;
+    tableBody.innerHTML = `<tr><td colspan="7" class="empty-state">No RSVPs recorded yet.</td></tr>`;
     if (statTotalKids) statTotalKids.textContent = '0';
     return;
   }
@@ -1228,6 +1312,7 @@ function renderAdminTable() {
         <td>${item.kidsCount || 0}</td>
         <td style="max-width:200px;font-size:0.85rem;">${escapeHtml(item.wish || '-')}</td>
         <td style="font-size:0.8rem;color:#777;">${escapeHtml(item.timestamp || '-')}</td>
+        <td><button type="button" class="delete-rsvp-btn" data-rsvp-id="${escapeHtml(item.id || '')}" data-rsvp-name="${escapeHtml(item.guestName || '')}" title="Delete RSVP">🗑️</button></td>
       </tr>
     `;
   });

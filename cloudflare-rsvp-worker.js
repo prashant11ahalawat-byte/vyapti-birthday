@@ -6,6 +6,7 @@
  *   GET  /?action=wishes       -> Public birthday wishes (no phone numbers or headcounts)
  *   GET  /?action=admin        -> Full RSVP list (requires ORGANIZER_PIN secret via X-Organizer-Pin header or ?pin=)
  *   POST /                     -> Save / upsert a guest RSVP into Cloudflare D1
+ *   POST /?action=delete       -> Delete an RSVP by id (requires ORGANIZER_PIN secret)
  *
  * Required Bindings:
  *   - DB (D1 Database: vyapti-birthday-rsvps)
@@ -110,6 +111,23 @@ export default {
           data = JSON.parse(rawBody);
         } catch {
           return jsonResponse({ status: 'error', message: 'Malformed JSON body' }, 400);
+        }
+
+        if (action === 'delete' || url.pathname === '/delete') {
+          const providedPin = request.headers.get('X-Organizer-Pin') || url.searchParams.get('pin') || '';
+          const valid = await verifyOrganizerPin(providedPin, env.ORGANIZER_PIN);
+          if (!valid) {
+            return jsonResponse({ status: 'error', message: 'Unauthorized' }, 401);
+          }
+
+          const deleteId = String(data.id || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+          if (!deleteId) {
+            return jsonResponse({ status: 'error', message: 'RSVP id is required' }, 400);
+          }
+
+          await env.DB.prepare('DELETE FROM rsvps WHERE id = ?1').bind(deleteId).run();
+          console.log(JSON.stringify({ message: 'rsvp_deleted', id: deleteId }));
+          return jsonResponse({ status: 'success', deletedId: deleteId });
         }
 
         const guestName = String(data.guestName || '').trim().slice(0, 120);
