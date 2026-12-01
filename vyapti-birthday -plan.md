@@ -11,7 +11,7 @@
 * **Tagline:** Our Naughty Little Chatterbox Turning Two! 🎂🎈
 * **Catering:** 100% Pure Vegetarian 🌱 (Kids-Only Party)
 * **Live RSVP Website:** https://prashant11ahalawat-byte.github.io/vyapti-birthday/
-* **RSVP Google Sheet:** https://docs.google.com/spreadsheets/d/1VJuAAaxiNJ8IbE2mjumrM6b_77bvUCNAav-MSh7bVeE/edit
+* **Cloud RSVP Backend:** Cloudflare Worker (`vyapti-rsvp-api.vyapti-rsvp.workers.dev`) + D1 (`vyapti-birthday-rsvps`)
 
 ---
 

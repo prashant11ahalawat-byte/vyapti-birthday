@@ -19,12 +19,12 @@ A colorful, interactive, mobile-friendly digital RSVP website for Vyapti Ahalawa
    - Clean kids-only stepper counter (no adults headcount, no dress code clutter).
    - Chatterbox-themed quick wishes + custom blessing box.
 
-4. **Public Guestbook vs Private Admin Split (Two-Way Google Sheets Sync):**
-   - **Public Birthday Wishes Wall:** Loads everyone's wishes cleanly across phones once your Google Apps Script URL is connected in `CONFIG.GOOGLE_SHEETS_WEB_APP_URL`.
-   - **Private Organizer View (PIN Protected):** Headcounts, guest contact numbers, live cloud sync status, and CSV export stay locked behind the Organizer PIN.
+4. **Public Guestbook vs Private Admin Split (Live Cloudflare D1 Cloud Sync):**
+   - **Public Birthday Wishes Wall:** Loads everyone's wishes cleanly across phones via Cloudflare Workers + D1 (`cloudflare-rsvp-worker.js`).
+   - **Private Organizer View (PIN Protected):** Headcounts, guest contact numbers, live cloud sync status, and CSV export stay locked behind the Organizer PIN (`ORGANIZER_PIN` verified server-side on Cloudflare Workers).
 
-5. **Cloud Sync (Google Sheets & WhatsApp):**
-   - Includes `google-sheets-script.js` for free, 2-minute setup to stream all RSVPs straight into your personal Google Sheet!
+5. **Cloud Sync (Cloudflare Workers + D1 & WhatsApp):**
+   - Deployed at `https://vyapti-rsvp-api.vyapti-rsvp.workers.dev` backed by Cloudflare D1 (`vyapti-birthday-rsvps`) so every mobile/desktop RSVP saves centrally in real time!
    - 1-tap WhatsApp confirmation button pre-filled with the RSVP details to send directly to Mom & Dad.
 
 ---

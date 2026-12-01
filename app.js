@@ -15,10 +15,14 @@ const CONFIG = {
   LOCAL_STORAGE_SOUND_KEY: 'vyapti_sound_enabled_v3',
   PRIMARY_PHONE: '919557046638',
   SECONDARY_PHONE: '919096898002',
-  // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL HERE:
-  // e.g. 'https://script.google.com/macros/s/AKfycbx.../exec'
-  GOOGLE_SHEETS_WEB_APP_URL: '' 
+  // Live Cloudflare Worker + D1 Cloud RSVP API (replaces Google Apps Script)
+  CLOUD_RSVP_API_URL: 'https://vyapti-rsvp-api.vyapti-rsvp.workers.dev',
+  GOOGLE_SHEETS_WEB_APP_URL: ''
 };
+
+function getCloudApiUrl() {
+  return (CONFIG.CLOUD_RSVP_API_URL || CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim();
+}
 
 let soundEnabled = true;
 let audioCtx = null;
@@ -932,7 +936,7 @@ function displaySuccess(rsvp) {
     `;
   }
 
-  const hasCloudUrl = Boolean((CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim());
+  const hasCloudUrl = Boolean(getCloudApiUrl());
   if (whatsappHintNote) {
     if (hasCloudUrl) {
       whatsappHintNote.classList.add('hidden');
@@ -991,12 +995,15 @@ function initPublicWishesWall() {
   const localWishes = mergeLocalAndCloudWishes([], storedRsvps);
   renderWishesGrid(localWishes);
 
-  const cloudUrl = (CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim();
+  const cloudUrl = getCloudApiUrl();
   if (!cloudUrl) return;
 
   const sep = cloudUrl.includes('?') ? '&' : '?';
   fetch(`${cloudUrl}${sep}action=wishes&_ts=${Date.now()}`, { cache: 'no-store' })
-    .then(res => res.json())
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
     .then(payload => {
       if (payload && payload.status === 'success' && Array.isArray(payload.wishes)) {
         renderWishesGrid(mergeLocalAndCloudWishes(payload.wishes, getStoredRsvps()));
@@ -1072,12 +1079,23 @@ function unlockAndLoadAdmin(pinGate, privateContent, pinErrorMsg, enteredPin) {
   renderAdminTable();
   triggerConfetti(40);
 
-  const cloudUrl = (CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim();
+  const cloudUrl = getCloudApiUrl();
   if (!cloudUrl) return;
 
   const sep = cloudUrl.includes('?') ? '&' : '?';
-  fetch(`${cloudUrl}${sep}action=admin&pin=${encodeURIComponent(enteredPin)}&_ts=${Date.now()}`, { cache: 'no-store' })
-    .then(res => res.json())
+  const isGoogleScript = cloudUrl.includes('script.google.com');
+  const fetchUrl = isGoogleScript
+    ? `${cloudUrl}${sep}action=admin&pin=${encodeURIComponent(enteredPin)}&_ts=${Date.now()}`
+    : `${cloudUrl}${sep}action=admin&_ts=${Date.now()}`;
+  const fetchOptions = isGoogleScript
+    ? { cache: 'no-store' }
+    : { cache: 'no-store', headers: { 'X-Organizer-Pin': enteredPin } };
+
+  fetch(fetchUrl, fetchOptions)
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
     .then(payload => {
       if (payload && payload.status === 'success' && Array.isArray(payload.rsvps)) {
         cloudAdminRsvpsCache = payload.rsvps;
@@ -1163,7 +1181,7 @@ function initAdminDashboard() {
     if (confirm('Are you sure you want to clear cached RSVPs from this browser?')) {
       localStorage.removeItem(CONFIG.LOCAL_STORAGE_RSVP_KEY);
       renderAdminTable();
-      renderWishesGrid(mergeLocalAndCloudWishes([], []));
+      initPublicWishesWall();
     }
   });
 
@@ -1254,15 +1272,15 @@ function updateCloudStatusBanner() {
   const text = document.getElementById('cloudSyncText');
   if (!box || !text) return;
 
-  const hasCloudUrl = Boolean((CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim());
+  const hasCloudUrl = Boolean(getCloudApiUrl());
   if (hasCloudUrl) {
     box.classList.add('is-connected');
     if (icon) icon.textContent = '☁️';
-    text.innerHTML = '<strong>Google Sheet Connected:</strong> RSVPs & Birthday Wishes sync across devices automatically.';
+    text.innerHTML = '<strong>Cloud Sync Connected:</strong> RSVPs &amp; Birthday Wishes automatically save and sync across all phones and devices.';
   } else {
     box.classList.remove('is-connected');
     if (icon) icon.textContent = '💾';
-    text.innerHTML = '<strong>Local Browser Mode:</strong> Currently saved in this browser only. Paste your Google Apps Script URL into <code>CONFIG.GOOGLE_SHEETS_WEB_APP_URL</code> in <code>app.js</code> (see <code>google-sheets-script.js</code>) to collect everyone\'s RSVPs across phones.';
+    text.innerHTML = '<strong>Local Browser Mode:</strong> Currently saved in this browser only.';
   }
 }
 
@@ -1309,28 +1327,40 @@ function markRsvpSynced(rsvpId) {
 }
 
 function syncToCloud(rsvpData) {
-  const cloudUrl = (CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim();
+  const cloudUrl = getCloudApiUrl();
   if (!cloudUrl) {
-    console.log('No Google Sheets Web App URL provided; RSVP is cached locally and ready via WhatsApp button.');
+    console.log('No cloud API URL provided; RSVP is cached locally and ready via WhatsApp button.');
     return;
   }
   if (rsvpData?.id && activeCloudSyncIds.has(rsvpData.id)) return;
   if (rsvpData?.id) activeCloudSyncIds.add(rsvpData.id);
 
+  const isGoogleScript = cloudUrl.includes('script.google.com');
+
   try {
     fetch(cloudUrl, {
       method: 'POST',
-      mode: 'no-cors',
+      mode: isGoogleScript ? 'no-cors' : 'cors',
       keepalive: true,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(rsvpData)
-    }).then(() => {
-      markRsvpSynced(rsvpData?.id);
-      if (rsvpData?.id) activeCloudSyncIds.delete(rsvpData.id);
-      console.log('Successfully posted RSVP to Google Sheet webhook!');
+    }).then(async res => {
+      if (isGoogleScript) {
+        markRsvpSynced(rsvpData?.id);
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      if (payload?.status === 'success') {
+        markRsvpSynced(rsvpData?.id);
+        console.log('Successfully saved RSVP to cloud backend!');
+      } else {
+        throw new Error(payload?.message || 'Unexpected response');
+      }
     }).catch(err => {
-      if (rsvpData?.id) activeCloudSyncIds.delete(rsvpData.id);
       console.warn('Cloud sync error:', err);
+    }).finally(() => {
+      if (rsvpData?.id) activeCloudSyncIds.delete(rsvpData.id);
     });
   } catch (err) {
     if (rsvpData?.id) activeCloudSyncIds.delete(rsvpData.id);
@@ -1339,7 +1369,7 @@ function syncToCloud(rsvpData) {
 }
 
 function retryPendingCloudSync() {
-  const cloudUrl = (CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim();
+  const cloudUrl = getCloudApiUrl();
   if (!cloudUrl) return;
   const pending = getStoredRsvps().filter(item => item && item.syncedToCloud !== true);
   pending.forEach(item => syncToCloud(item));
