@@ -6,65 +6,70 @@
  * 
  * 📋 2-MINUTE SETUP INSTRUCTIONS:
  * ----------------------------
- * 1. Open Google Sheets (https://sheets.new) and title the sheet:
- *    "Vyapti 2nd Birthday RSVPs"
+ * 1. Open your pre-created Google Sheet ("Vyapti 2nd Birthday RSVPs"):
+ *    https://docs.google.com/spreadsheets/d/1VJuAAaxiNJ8IbE2mjumrM6b_77bvUCNAav-MSh7bVeE/edit
+ *    (Already formatted with Row 1 headers:
+ *     Timestamp | Child Name | Parent Phone / WhatsApp | Attendance (Yes / Regretfully No) | Kids Count | Birthday Wish)
  * 
- * 2. In Row 1, add these exact column headers:
- *    A1: Timestamp
- *    B1: Child Name
- *    C1: Parent Phone / WhatsApp
- *    D1: Attendance (Yes / Regretfully No)
- *    E1: Kids Count
- *    F1: Birthday Wish
- * 
- * 3. In the Google Sheets top menu, click:
+ * 2. In the Google Sheets top menu, click:
  *    Extensions > Apps Script
  * 
- * 4. Delete any template code inside the editor, paste the script below,
+ * 3. Delete any template code inside the editor, paste this entire file,
  *    and click the floppy disk Save icon 💾.
  * 
- * 5. Click the blue "Deploy" button (top right) > "New deployment":
+ * 4. Click the blue "Deploy" button (top right) > "New deployment":
  *    - Select type (gear icon): "Web app"
  *    - Description: "RSVP Webhook"
  *    - Execute as: "Me"
  *    - Who has access: "Anyone" (Required so your RSVP website can submit to it)
  *    - Click "Deploy" (Grant permissions if prompted by Google).
  * 
- * 6. Copy the generated "Web app URL" (starts with: https://script.google.com/macros/s/.../exec).
+ * 5. Copy the generated "Web app URL" (starts with: https://script.google.com/macros/s/.../exec).
  * 
- * 7. Open `app.js` in your birthday folder, paste that URL into `GOOGLE_SHEETS_WEB_APP_URL`:
+ * 6. Paste that URL into `CONFIG.GOOGLE_SHEETS_WEB_APP_URL` in `app.js`:
  *    GOOGLE_SHEETS_WEB_APP_URL: 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec'
  * 
- * 8. Commit & Push to GitHub:
- *    git add . && git commit -m "Connected Google Sheets webhook" && git push
+ * 7. Commit & Push to GitHub:
+ *    git add app.js && git commit -m "Connected Google Sheets webhook" && git push
  * 
  * Done! Every RSVP will now instantly create a new row in your personal Google Sheet!
  */
 
 var ORGANIZER_PIN = '2026';
 
+/** Preserve leading zeros, '+91', dates, and formula-like text cleanly as plain text cells. */
+function safeSheetText_(val) {
+  var str = String(val || '').trim();
+  return str ? "'" + str : '';
+}
+
 function doPost(e) {
+  var lock = LockService.getScriptLock();
   try {
+    lock.tryLock(10000);
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
     var data = JSON.parse(e.postData.contents);
-    
+    var ts = data.timestamp || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
     sheet.appendRow([
-      data.timestamp || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-      data.guestName || '',
-      data.guestPhone || '',
-      data.attendance || '',
-      data.kidsCount || 0,
-      data.wish || ''
+      safeSheetText_(ts),
+      safeSheetText_(data.guestName),
+      safeSheetText_(data.guestPhone),
+      safeSheetText_(data.attendance),
+      Number(data.kidsCount || 0),
+      safeSheetText_(data.wish)
     ]);
-    
+
     return ContentService
       .createTextOutput(JSON.stringify({ status: "success" }))
       .setMimeType(ContentService.MimeType.JSON);
-      
+
   } catch (error) {
     return ContentService
       .createTextOutput(JSON.stringify({ status: "error", message: error.toString() }))
       .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    try { lock.releaseLock(); } catch (ignore) {}
   }
 }
 
@@ -82,7 +87,7 @@ function doGet(e) {
         var wishText = row[5] ? String(row[5]).trim() : '';
         if (wishText) {
           wishes.push({
-            author: String(row[1] || 'Safari Friend'),
+            author: String(row[1] || 'Birthday Friend'),
             wish: wishText,
             date: String(row[0] || '')
           });

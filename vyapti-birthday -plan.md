@@ -8,9 +8,10 @@
 * **Venue:** Party Hall, Hatha Coco Nest, Kempapura Main Road, Yamalur, Bangalore, Karnataka - 560037
 * **Host Address:** Anshu & Prashant, A-307, Hatha Coco Nest, Kempapura Main Road, Yamalur, Bangalore - 560037
 * **Contact Numbers:** 9557046638 (Prashant) / 9096898002 (Anshu)
-* **Theme:** "Two Sweet" Candy & Ice Cream (Our Naughty Little Chatterbox Turning Two! 🍦🍭)
-* **Catering:** 100% Pure Vegetarian Feast 🌱 (Kids-Only Party)
+* **Tagline:** Our Naughty Little Chatterbox Turning Two! 🎂🎈
+* **Catering:** 100% Pure Vegetarian 🌱 (Kids-Only Party)
 * **Live RSVP Website:** https://prashant11ahalawat-byte.github.io/vyapti-birthday/
+* **RSVP Google Sheet:** https://docs.google.com/spreadsheets/d/1VJuAAaxiNJ8IbE2mjumrM6b_77bvUCNAav-MSh7bVeE/edit
 
 ---
 
@@ -21,20 +22,19 @@
 - [x] Create and launch digital invites & interactive RSVP website
 - [ ] Follow up for final kids headcount by December 5, 2026
 
-### 2. Catering & Menu (100% Pure Vegetarian Kids Feast)
-- [ ] Finalize kid-friendly pure veg snacks/treats (smileys, fries, mini paneer bites, fruit cups, juices)
-- [ ] Finalize main veg course & sweets for the kids
+### 2. Catering & Menu (100% Pure Vegetarian Kids Menu)
+- [ ] Finalize kid-friendly pure veg food & refreshments for the kids
 - [ ] Confirm kids count with caterer based on final RSVP
 - [ ] Arrange kid-safe servingware (plates, cups, tissues, spoons)
 
 ### 3. Cake (1.5 kg)
-- [ ] Choose flavor & 2nd birthday Candy & Ice Cream theme design (1.5 kg)
+- [ ] Choose flavor & 2nd birthday design (1.5 kg)
 - [ ] Place order with bakery
 - [ ] Confirm delivery/pickup time for December 9 (by 4:00 PM)
 - [ ] Buy cake knife, number "2" candle, and sparklers
 
 ### 4. Decoration
-- [ ] Finalize pastel Candy & Ice Cream backdrop, balloon arch, and sweet table decor
+- [ ] Finalize pastel backdrop, balloon arch, and party decor
 - [ ] Book decorator or order DIY decor supplies
 - [ ] Arrange welcome board & photo booth props
 

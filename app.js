@@ -1,7 +1,7 @@
 /**
- * Vyapti Ahalawat's 2nd Birthday - "TWO SWEET" Candy & Ice Cream RSVP Application
+ * Vyapti Ahalawat's 2nd Birthday - Interactive Kids Party RSVP Application
  * Features:
- * - Candy Land & Ice Cream Parlor scenery with interactive slide & candy lagoon
+ * - Pastel birthday scenery with interactive playhouse slide & splash lagoon
  * - Full-body roaming animals with authentic walking/swimming cycles & sounds
  * - Foreground poppable balloons, slide whistle, & pooled canvas confetti
  * - Google Sheets two-way sync & WhatsApp RSVP confirmations
@@ -39,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAdminDashboard();
   initCalendarLink();
   updateCloudStatusBanner();
+  retryPendingCloudSync();
 });
 
 /* ========================================================
@@ -453,8 +454,8 @@ const SOUND_BUBBLES = {
   bear: '🐻 Friendly Bear Hug!',
   pig: '🐷 Oink oink-snort!',
   monkey: '🐵 Ooh-ooh-aah!',
-  dolphin: '🐬 Splash in Candy Lagoon!',
-  slide: '🍦 Wheee! Ice Cream Slide!'
+  dolphin: '🐬 Splash in the Lagoon!',
+  slide: '🎪 Wheee! Playhouse Slide!'
 };
 
 /** Bind accessible click and Enter/Space keyboard activation onto an interactive actor. */
@@ -753,7 +754,7 @@ function initCountdown() {
       if (hoursEl) hoursEl.textContent = '00';
       if (minutesEl) minutesEl.textContent = '00';
       if (secondsEl) secondsEl.textContent = '00';
-      if (footnoteEl) footnoteEl.textContent = "🎉 IT'S PARTY DAY! Happy 2nd Birthday Vyapti! 🦁🎂";
+      if (footnoteEl) footnoteEl.textContent = "🎉 IT'S PARTY DAY! Happy 2nd Birthday Vyapti! 🎂🎈";
       return;
     }
 
@@ -862,7 +863,8 @@ function initFormInteractions() {
       guestPhone,
       kidsCount,
       wish,
-      timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })
+      timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }),
+      syncedToCloud: false
     };
 
     saveRsvp(rsvpData);
@@ -905,6 +907,7 @@ function displaySuccess(rsvp) {
   const successCard = document.getElementById('rsvpSuccessCard');
   const summaryBox = document.getElementById('rsvpSummaryBox');
   const successMessageText = document.getElementById('successMessageText');
+  const whatsappHintNote = document.getElementById('whatsappHintNote');
   const whatsappShareBtn = document.getElementById('whatsappShareBtn');
 
   form.style.display = 'none';
@@ -929,16 +932,27 @@ function displaySuccess(rsvp) {
     `;
   }
 
-  let waText = `Hi Anshu & Prashant! Here is our RSVP for Vyapti's 2nd Birthday Candy & Ice Cream Party (Dec 9 @ Hatha Coco Nest):\n\n`;
+  const hasCloudUrl = Boolean((CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim());
+  if (whatsappHintNote) {
+    if (hasCloudUrl) {
+      whatsappHintNote.classList.add('hidden');
+      whatsappHintNote.textContent = '';
+    } else {
+      whatsappHintNote.textContent = '📲 Important: Tap the green WhatsApp button below to send your RSVP directly to Anshu & Prashant!';
+      whatsappHintNote.classList.remove('hidden');
+    }
+  }
+
+  let waText = `Hi Anshu & Prashant! Here is our RSVP for Vyapti's 2nd Birthday Party (Dec 9 @ Hatha Coco Nest):\n\n`;
   waText += `*Child / Guest:* ${rsvp.guestName}\n`;
-  waText += `*Status:* ${rsvp.attendance === 'Yes' ? 'Attending with joy! 🍦🎉' : 'Sending wishes from afar 💛'}\n`;
+  waText += `*Status:* ${rsvp.attendance === 'Yes' ? 'Attending with joy! 🎉' : 'Sending wishes from afar 💛'}\n`;
   if (rsvp.attendance === 'Yes') {
     waText += `*Kids Attending:* ${rsvp.kidsCount}\n`;
   }
   if (rsvp.wish) {
     waText += `*Wish for Vyapti:* "${rsvp.wish}"\n`;
   }
-  waText += `\nCan't wait to celebrate! 🧁🍭`;
+  waText += `\nCan't wait to celebrate! 🎂🎈`;
 
   whatsappShareBtn.onclick = () => {
     const encoded = encodeURIComponent(waText);
@@ -981,7 +995,7 @@ function initPublicWishesWall() {
   if (!cloudUrl) return;
 
   const sep = cloudUrl.includes('?') ? '&' : '?';
-  fetch(`${cloudUrl}${sep}action=wishes`)
+  fetch(`${cloudUrl}${sep}action=wishes&_ts=${Date.now()}`, { cache: 'no-store' })
     .then(res => res.json())
     .then(payload => {
       if (payload && payload.status === 'success' && Array.isArray(payload.wishes)) {
@@ -1005,7 +1019,7 @@ function renderWishesGrid(wishes) {
     return;
   }
 
-  const icons = ['🍦', '🍭', '🧁', '🍬', '🍓', '👑', '🎂', '✨'];
+  const icons = ['🎈', '🎂', '🧁', '🎉', '🌟', '👑', '💕', '✨'];
 
   wishesGrid.innerHTML = wishes.map((item, idx) => `
     <div class="wish-card">
@@ -1033,7 +1047,7 @@ function addPublicWish(newWish) {
   const cardHtml = `
     <div class="wish-card" style="animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);">
       <div class="wish-card-header">
-        <div class="wish-avatar">🍦</div>
+        <div class="wish-avatar">🎂</div>
         <div>
           <div class="wish-author">${escapeHtml(newWish.author)}</div>
           <div class="wish-date">${escapeHtml(newWish.date)}</div>
@@ -1062,7 +1076,7 @@ function unlockAndLoadAdmin(pinGate, privateContent, pinErrorMsg, enteredPin) {
   if (!cloudUrl) return;
 
   const sep = cloudUrl.includes('?') ? '&' : '?';
-  fetch(`${cloudUrl}${sep}action=admin&pin=${encodeURIComponent(enteredPin)}`)
+  fetch(`${cloudUrl}${sep}action=admin&pin=${encodeURIComponent(enteredPin)}&_ts=${Date.now()}`, { cache: 'no-store' })
     .then(res => res.json())
     .then(payload => {
       if (payload && payload.status === 'success' && Array.isArray(payload.rsvps)) {
@@ -1081,13 +1095,20 @@ function getCombinedAdminRsvps() {
   const seen = new Set();
   const merged = [];
   function pushUnique(item) {
-    const key = `${(item.guestName || '').trim().toLowerCase()}::${(item.guestPhone || '').trim()}::${(item.timestamp || '').trim()}`;
+    const phoneDigits = String(item.guestPhone || '').replace(/\D+/g, '');
+    const key = [
+      (item.guestName || '').trim().toLowerCase(),
+      phoneDigits,
+      (item.attendance || '').trim().toLowerCase(),
+      String(item.kidsCount || 0),
+      (item.wish || '').trim().toLowerCase()
+    ].join('::');
     if (seen.has(key)) return;
     seen.add(key);
     merged.push(item);
   }
-  local.forEach(pushUnique);
   cloudAdminRsvpsCache.forEach(pushUnique);
+  local.forEach(pushUnique);
   return merged;
 }
 
@@ -1255,6 +1276,8 @@ function getStoredRsvps() {
   }
 }
 
+const activeCloudSyncIds = new Set();
+
 function saveRsvp(rsvp) {
   const rsvps = getStoredRsvps();
   rsvps.unshift(rsvp);
@@ -1266,27 +1289,60 @@ function saveRsvp(rsvp) {
   updateRsvpCounterBadge();
 }
 
+function markRsvpSynced(rsvpId) {
+  if (!rsvpId) return;
+  const rsvps = getStoredRsvps();
+  let updated = false;
+  rsvps.forEach(item => {
+    if (item.id === rsvpId && !item.syncedToCloud) {
+      item.syncedToCloud = true;
+      updated = true;
+    }
+  });
+  if (updated) {
+    try {
+      localStorage.setItem(CONFIG.LOCAL_STORAGE_RSVP_KEY, JSON.stringify(rsvps));
+    } catch (e) {
+      console.error('Failed to update sync flag in localStorage:', e);
+    }
+  }
+}
+
 function syncToCloud(rsvpData) {
   const cloudUrl = (CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim();
   if (!cloudUrl) {
     console.log('No Google Sheets Web App URL provided; RSVP is cached locally and ready via WhatsApp button.');
     return;
   }
+  if (rsvpData?.id && activeCloudSyncIds.has(rsvpData.id)) return;
+  if (rsvpData?.id) activeCloudSyncIds.add(rsvpData.id);
 
   try {
     fetch(cloudUrl, {
       method: 'POST',
       mode: 'no-cors',
+      keepalive: true,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(rsvpData)
     }).then(() => {
+      markRsvpSynced(rsvpData?.id);
+      if (rsvpData?.id) activeCloudSyncIds.delete(rsvpData.id);
       console.log('Successfully posted RSVP to Google Sheet webhook!');
     }).catch(err => {
+      if (rsvpData?.id) activeCloudSyncIds.delete(rsvpData.id);
       console.warn('Cloud sync error:', err);
     });
   } catch (err) {
+    if (rsvpData?.id) activeCloudSyncIds.delete(rsvpData.id);
     console.warn('Cloud sync failed:', err);
   }
+}
+
+function retryPendingCloudSync() {
+  const cloudUrl = (CONFIG.GOOGLE_SHEETS_WEB_APP_URL || '').trim();
+  if (!cloudUrl) return;
+  const pending = getStoredRsvps().filter(item => item && item.syncedToCloud !== true);
+  pending.forEach(item => syncToCloud(item));
 }
 
 /* ========================================================
@@ -1296,8 +1352,8 @@ function initCalendarLink() {
   const calBtn = document.getElementById('addToCalendarBtn');
   if (!calBtn) return;
 
-  const eventTitle = encodeURIComponent("🎂 Vyapti Ahalawat's 2nd Birthday Party - TWO SWEET! 🍦");
-  const eventDetails = encodeURIComponent("Celebrate Vyapti Ahalawat's 2nd Birthday!\n\nTheme: Two Sweet Candy & Ice Cream Kids Party 🍦🍭\nMenu: 100% Pure Vegetarian Feast\nCake Cutting: 6:45 PM\nHosted by Anshu & Prashant (A-307)");
+  const eventTitle = encodeURIComponent("🎂 Vyapti Ahalawat's 2nd Birthday Party! 🎈");
+  const eventDetails = encodeURIComponent("Celebrate Vyapti Ahalawat's 2nd Birthday Kids Party!\n\nMenu: 100% Pure Vegetarian\nCake Cutting: 6:45 PM\nHosted by Anshu & Prashant (A-307)");
   const eventLocation = encodeURIComponent("Party Hall, Hatha Coco Nest, Kempapura Main Road, Yamalur, Bangalore - 560037");
   const startTime = "20261209T113000Z";
   const endTime = "20261209T150000Z";
