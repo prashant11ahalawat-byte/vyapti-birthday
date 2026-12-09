@@ -9,7 +9,7 @@
  */
 
 const CONFIG = {
-  TARGET_DATE_ISO: '2026-12-09T17:00:00+05:30',
+  TARGET_DATE_ISO: '2026-12-09T18:30:00+05:30',
   ADMIN_PIN: '2026',
   LOCAL_STORAGE_RSVP_KEY: 'vyapti_birthday_rsvps_v3',
   LOCAL_STORAGE_SOUND_KEY: 'vyapti_sound_enabled_v3',
@@ -1468,10 +1468,10 @@ function initCalendarLink() {
   if (!calBtn) return;
 
   const eventTitle = encodeURIComponent("🎂 Vyapti Ahalawat's 2nd Birthday Party! 🎈");
-  const eventDetails = encodeURIComponent("Celebrate Vyapti Ahalawat's 2nd Birthday Kids Party!\n\nMenu: 100% Pure Vegetarian\nCake Cutting: 6:45 PM\nHosted by Anshu & Prashant (A-307)");
+  const eventDetails = encodeURIComponent("Celebrate Vyapti Ahalawat's 2nd Birthday Kids Party!\n\nTime: 6:30 PM - 8:00 PM IST\nMenu: 100% Pure Vegetarian\nHosted by Anshu & Prashant (A-307)");
   const eventLocation = encodeURIComponent("Party Hall, Hatha Coco Nest, Kempapura Main Road, Yamalur, Bangalore - 560037");
-  const startTime = "20261209T113000Z";
-  const endTime = "20261209T150000Z";
+  const startTime = "20261209T130000Z";
+  const endTime = "20261209T143000Z";
 
   calBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&dates=${startTime}/${endTime}&details=${eventDetails}&location=${eventLocation}`;
   calBtn.target = "_blank";
